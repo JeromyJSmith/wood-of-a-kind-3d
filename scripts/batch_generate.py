@@ -145,8 +145,7 @@ def install_safe_rasterizer():
 
 
 def fast_pre_simplify(vertices_t: torch.Tensor, faces_t: torch.Tensor, target_faces: int, work_dir: Path):
-    """Decimate BEFORE o_voxel.to_glb; if non-manifold edges block decimation above 1.25x target,
-    run fast Blender OpenVDB Voxel Remesh (0.0028) so xatlas finishes in ~6s with 100% solid geometry."""
+    """Pure in-memory quadric decimation BEFORE o_voxel.to_glb (ZERO Blender remeshing, ZERO hole carving)."""
     import o_voxel.postprocess_cpu as pp_cpu
 
     v_np = vertices_t.detach().cpu().numpy().astype(np.float32)
@@ -162,35 +161,6 @@ def fast_pre_simplify(vertices_t: torch.Tensor, faces_t: torch.Tensor, target_fa
         f"  Pre-simplified {len(f_np):,} -> {len(tm.faces):,} faces ({len(tm.vertices):,} verts) in {time.time() - t0:.1f}s",
         flush=True,
     )
-
-    if len(tm.faces) > int(target_faces * 1.25):
-        t_rm = time.time()
-        in_ply = work_dir / "_remesh_in.ply"
-        out_ply = work_dir / "_remesh_out.ply"
-        tm.export(str(in_ply))
-        subprocess.run(
-            [
-                "blender",
-                "--background",
-                "--python",
-                str(ROOT / "scripts/remesh_watertight.py"),
-                "--",
-                str(in_ply),
-                str(out_ply),
-                "0.0028",
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-        )
-        rm = trimesh.load(str(out_ply), force="mesh")
-        in_ply.unlink(missing_ok=True)
-        out_ply.unlink(missing_ok=True)
-        tm = pp_cpu._simplify_mesh(rm, target_faces)
-        print(
-            f"  OpenVDB remesh + simplify -> {len(tm.faces):,} clean manifold faces ({len(tm.vertices):,} verts) in {time.time() - t_rm:.1f}s",
-            flush=True,
-        )
-
     return (
         torch.from_numpy(np.asarray(tm.vertices, dtype=np.float32)),
         torch.from_numpy(np.asarray(tm.faces, dtype=np.int64)),
