@@ -2286,10 +2286,10 @@
           <span class="sp-chip"><i class="sp-swatch" style="background:#3e5832;"></i>E. Hemlock · 2 cm spray</span>
         </div>
         <div class="decomp-telemetry">
-          <div class="decomp-stat"><span>Soil Moisture</span><strong id="tel-moisture">36%</strong></div>
-          <div class="decomp-stat"><span>Litter C:N Ratio</span><strong id="tel-cn">62 : 1</strong></div>
-          <div class="decomp-stat"><span>Mineral N (NH₄⁺ / NO₃⁻)</span><strong id="tel-nitrogen">Low · Immobilized</strong></div>
-          <div class="decomp-stat"><span>Fungal State</span><strong id="tel-mycelium">Dormant Spores</strong></div>
+          <div class="decomp-stat"><span>Season · Litter Depth</span><strong id="tel-moisture">OCT · 9.4 cm (Loose Oᵢ)</strong></div>
+          <div class="decomp-stat"><span>Litter C:N Ratio</span><strong id="tel-cn">58 : 1</strong></div>
+          <div class="decomp-stat"><span>Nitrogen Flux</span><strong id="tel-nitrogen">Microbial Immobilization</strong></div>
+          <div class="decomp-stat"><span>Decomposer Guild</span><strong id="tel-mycelium">Sugar &amp; Cellulose Fungi</strong></div>
         </div>
         <div class="decomp-phase-bar">
           <span class="decomp-phase-text" id="decomp-phase-text">Autumn canopy abscission — Sugar Maple, Red Oak, Paper Birch &amp; White Pine needles build the O_i litter layer…</span>
@@ -4624,10 +4624,11 @@
       let seed = 1947;
       const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
-      // 8 AUTHENTIC MAINE ACADIAN FOREST SPECIES WITH REAL BOTANICAL CM LENGTHS & AUTUMN COLOR MORPHS
+      // 8 AUTHENTIC MAINE ACADIAN FOREST SPECIES WITH REAL BOTANICAL CM LENGTHS,
+      // HUBBARD BROOK / ACADIA ANNUAL DECAY CONSTANTS k (yr^-1), & AUTUMN COLOR MORPHS
       const SPECIES = [
         {
-          id: "red_oak", name: "Northern Red Oak", cmMin: 14, cmMax: 20, decayRate: 0.46, weight: 16,
+          id: "red_oak", name: "Northern Red Oak", cmMin: 14, cmMax: 20, k: 0.30, weight: 17,
           palettes: [
             ["#b2361f", "#7d1f14", "#4d1710"],
             ["#9d2d1f", "#6b2318", "#471a12"],
@@ -4635,7 +4636,7 @@
           ],
         },
         {
-          id: "sugar_maple", name: "Sugar Maple", cmMin: 10, cmMax: 15, decayRate: 1.38, weight: 22,
+          id: "sugar_maple", name: "Sugar Maple", cmMin: 10, cmMax: 15, k: 0.56, weight: 23,
           palettes: [
             ["#e85a1e", "#c92d18", "#7e1c10"],
             ["#f08c1e", "#d64516", "#8c2b12"],
@@ -4643,7 +4644,7 @@
           ],
         },
         {
-          id: "red_maple", name: "Red Maple", cmMin: 7, cmMax: 11, decayRate: 1.48, weight: 18,
+          id: "red_maple", name: "Red Maple", cmMin: 7, cmMax: 11, k: 0.52, weight: 18,
           palettes: [
             ["#d62222", "#9e1418", "#5e0e12"],
             ["#e03c22", "#b31b1b", "#6e1312"],
@@ -4651,7 +4652,7 @@
           ],
         },
         {
-          id: "beech", name: "American Beech", cmMin: 8, cmMax: 13, decayRate: 0.68, weight: 14,
+          id: "beech", name: "American Beech", cmMin: 8, cmMax: 13, k: 0.34, weight: 15,
           palettes: [
             ["#cc8f3c", "#965d24", "#5c3917"],
             ["#ba7b34", "#824f1f", "#523215"],
@@ -4659,7 +4660,7 @@
           ],
         },
         {
-          id: "yellow_birch", name: "Yellow Birch", cmMin: 8, cmMax: 11, decayRate: 1.72, weight: 12,
+          id: "yellow_birch", name: "Yellow Birch", cmMin: 8, cmMax: 11, k: 0.46, weight: 12,
           palettes: [
             ["#eab324", "#c48418", "#784f12"],
             ["#dfa01e", "#b57614", "#6e4710"],
@@ -4667,7 +4668,7 @@
           ],
         },
         {
-          id: "paper_birch", name: "Paper Birch", cmMin: 5, cmMax: 9, decayRate: 1.92, weight: 12,
+          id: "paper_birch", name: "Paper Birch", cmMin: 5, cmMax: 9, k: 0.44, weight: 12,
           palettes: [
             ["#f5d23b", "#d6a422", "#876316"],
             ["#eed049", "#c79a24", "#7a5b16"],
@@ -4675,7 +4676,7 @@
           ],
         },
         {
-          id: "white_pine", name: "Eastern White Pine", cmMin: 8, cmMax: 12, decayRate: 0.34, weight: 14,
+          id: "white_pine", name: "Eastern White Pine", cmMin: 8, cmMax: 12, k: 0.22, weight: 15,
           palettes: [
             ["#5d7a3c", "#3e5428", "#2d3b1e"],
             ["#8e7834", "#695224", "#473517"],
@@ -4683,7 +4684,7 @@
           ],
         },
         {
-          id: "hemlock", name: "Eastern Hemlock", cmMin: 4.5, cmMax: 7, decayRate: 0.38, weight: 8,
+          id: "hemlock", name: "Eastern Hemlock", cmMin: 4.5, cmMax: 7, k: 0.20, weight: 8,
           palettes: [
             ["#436132", "#2d4521", "#1f3017"],
             ["#6b6e30", "#4d4c21", "#333116"],
@@ -5029,43 +5030,80 @@
         }
       }
 
-      // 340 BOTANICALLY SCALED MAINE LEAVES FORMING A DENSE MULTI-LAYER AUTUMN LITTER BLANKET!
-      const LEAF_COUNT = 340;
-      const leaves = Array.from({ length: LEAF_COUNT }, (_, i) => {
-        const spIdx = SPECIES_POOL[Math.floor(rand() * SPECIES_POOL.length)];
+      // 680 WALL-TO-WALL, BOTANICALLY SCALED MAINE LEAVES!
+      // 140 prior-year compressed O_e base leaves ALREADY carpet the floor edge-to-edge (zero bare soil!),
+      // plus 540 fresh vibrant Maine autumn leaves cascading in dense gusts (OCT) to build a 9.5 cm fluffy O_i
+      // blanket that Maine winter snowpack (NOV-MAR) physically crushes and compacts into a dense 3 cm wet O_e mat!
+      const PRIOR_LEAVES = Array.from({ length: 140 }, (_, i) => {
+        // Prior-year survivors skew toward slow-decay Red Oak, Beech, White Pine & Hemlock
+        const slowPool = [0, 0, 0, 3, 3, 6, 6, 7];
+        const spIdx = slowPool[Math.floor(rand() * slowPool.length)];
         const sp = SPECIES[spIdx];
-        const layer = Math.floor((i / LEAF_COUNT) * 11); // 11 rich overlapping vertical strata!
         const cm = sp.cmMin + rand() * (sp.cmMax - sp.cmMin);
         return {
           spIdx,
           colorIdx: Math.floor(rand() * 3),
           cm,
-          decayRate: sp.decayRate * (0.85 + rand() * 0.3),
-          xNorm: 0.015 + rand() * 0.97,
-          // Staggered multi-wave autumn leaf-drop gusts
-          startT: (layer * 0.025) + rand() * 0.065,
-          fallDur: 0.075 + rand() * 0.075,
-          swayAmp: 14 + rand() * 32,
-          swayFreq: 1.6 + rand() * 2.4,
-          rotLand: (rand() - 0.5) * Math.PI * 1.4,
-          tiltY: 0.42 + rand() * 0.34, // natural foreshortening when lying flat on forest floor!
-          stackLift: layer * 4.4 + rand() * 4.5, // builds a real 48px-thick colorful leaf mat!
+          xNorm: -0.02 + ((i + rand() * 0.85) / 140) * 1.04,
+          yOff: rand() * 14,
+          rot: (rand() - 0.5) * Math.PI * 1.8,
+          tiltY: 0.34 + rand() * 0.22,
+          baseStage: 2 + (rand() > 0.62 ? 1 : 0),
         };
       });
 
-      // Rain droplets & leached dissolved N ions (NH4+ / NO3-)
-      const raindrops = Array.from({ length: 64 }, () => ({
+      const LEAF_COUNT = 540;
+      const leaves = Array.from({ length: LEAF_COUNT }, (_, i) => {
+        const spIdx = SPECIES_POOL[Math.floor(rand() * SPECIES_POOL.length)];
+        const sp = SPECIES[spIdx];
+        const strata = 15;
+        const layer = Math.floor((i / LEAF_COUNT) * strata); // 15 dense overlapping vertical strata!
+        const colInLayer = i % Math.ceil(LEAF_COUNT / strata);
+        const layerSize = Math.ceil(LEAF_COUNT / strata);
+        // Stratified jittered X guarantees 100% edge-to-edge wall-to-wall ground coverage with zero bald spots!
+        const xNorm = -0.02 + ((colInLayer + rand() * 0.92) / layerSize) * 1.04;
+        const cm = sp.cmMin + rand() * (sp.cmMax - sp.cmMin);
+        return {
+          spIdx,
+          colorIdx: Math.floor(rand() * 3),
+          cm,
+          k: sp.k * (0.88 + rand() * 0.24),
+          layerFrac: layer / (strata - 1), // 0 = bottom touching wet duff, 1 = top surface
+          xNorm,
+          // Fast lush autumn leaf-drop across OCT (p = 0.00..0.24)
+          startT: (layer / strata) * 0.16 + rand() * 0.035,
+          fallDur: 0.045 + rand() * 0.045,
+          swayAmp: 12 + rand() * 26,
+          swayFreq: 1.8 + rand() * 2.4,
+          rotLand: (rand() - 0.5) * Math.PI * 1.6,
+          // Loose freshly fallen leaves sit tilted & fluffy; snowpack crushes them flat!
+          tiltLoose: 0.54 + rand() * 0.32,
+          tiltCompact: 0.26 + rand() * 0.18,
+          looseLift: 3 + (layer / (strata - 1)) * 56 + rand() * 4, // ~62px fluffy O_i blanket!
+          compactLift: 1 + (layer / (strata - 1)) * 18 + rand() * 2, // crushed down to ~20px dense mat!
+        };
+      });
+
+      // Rain droplets, winter snowflakes & leached dissolved N ions (NH4+ / NO3-)
+      const raindrops = Array.from({ length: 70 }, () => ({
         xNorm: rand(),
         phase: rand(),
-        speed: 1.5 + rand() * 1.1,
+        speed: 1.6 + rand() * 1.1,
         len: 10 + rand() * 9,
       }));
-      const nIons = Array.from({ length: 42 }, () => ({
-        xNorm: 0.08 + rand() * 0.84,
+      const snowflakes = Array.from({ length: 85 }, () => ({
+        xNorm: rand(),
         phase: rand(),
-        speed: 0.55 + rand() * 0.45,
+        speed: 0.55 + rand() * 0.55,
+        r: 1.4 + rand() * 2.1,
+        drift: 8 + rand() * 18,
       }));
-      // Glacial granite cobbles embedded in the Maine B_s mineral horizon
+      const nIons = Array.from({ length: 48 }, () => ({
+        xNorm: 0.05 + rand() * 0.90,
+        phase: rand(),
+        speed: 0.52 + rand() * 0.45,
+      }));
+      // Glacial granite cobbles embedded in the Maine B_hs mineral horizon
       const cobbles = Array.from({ length: 28 }, () => ({
         xNorm: 0.04 + rand() * 0.92,
         yOff: rand(),
@@ -5078,64 +5116,64 @@
       // CAUSAL MYCELIUM NETWORK -> RHIZOMORPH CORDS -> HYPHAL KNOTS (PRIMORDIA) -> FULL-COLOR MAINE MUSHROOMS
       // Every single mushroom grows strictly out of a rhizomorph tip that arrived first!
       const fruitingSites = [
-        { x: 0.14, yBase: 0.555, stemH: 42, capW: 24, capH: 15, tilt: -0.14, arriveT: 0.53, kind: "chanterelle" },
-        { x: 0.175, yBase: 0.562, stemH: 28, capW: 17, capH: 11, tilt: 0.16, arriveT: 0.56, kind: "chanterelle" },
-        { x: 0.27, yBase: 0.552, stemH: 54, capW: 30, capH: 18, tilt: -0.09, arriveT: 0.50, kind: "agaric" },
-        { x: 0.305, yBase: 0.560, stemH: 34, capW: 20, capH: 12, tilt: 0.15, arriveT: 0.54, kind: "agaric" },
-        { x: 0.405, yBase: 0.482, stemH: 64, capW: 36, capH: 22, tilt: -0.08, arriveT: 0.47, kind: "honey" },
-        { x: 0.45, yBase: 0.476, stemH: 42, capW: 24, capH: 15, tilt: 0.14, arriveT: 0.52, kind: "honey" },
-        { x: 0.535, yBase: 0.474, stemH: 72, capW: 40, capH: 24, tilt: 0.04, arriveT: 0.48, kind: "honey" },
-        { x: 0.59, yBase: 0.484, stemH: 46, capW: 27, capH: 16, tilt: 0.18, arriveT: 0.54, kind: "agaric" },
-        { x: 0.72, yBase: 0.552, stemH: 48, capW: 28, capH: 17, tilt: -0.12, arriveT: 0.52, kind: "chanterelle" },
-        { x: 0.755, yBase: 0.560, stemH: 32, capW: 19, capH: 12, tilt: 0.14, arriveT: 0.56, kind: "chanterelle" },
-        { x: 0.855, yBase: 0.555, stemH: 52, capW: 29, capH: 18, tilt: -0.06, arriveT: 0.55, kind: "agaric" },
+        { x: 0.12, yBase: 0.568, stemH: 44, capW: 25, capH: 15, tilt: -0.14, arriveT: 0.64, kind: "chanterelle" },
+        { x: 0.16, yBase: 0.574, stemH: 30, capW: 18, capH: 11, tilt: 0.15, arriveT: 0.67, kind: "chanterelle" },
+        { x: 0.26, yBase: 0.565, stemH: 54, capW: 30, capH: 18, tilt: -0.09, arriveT: 0.61, kind: "agaric" },
+        { x: 0.295, yBase: 0.572, stemH: 36, capW: 20, capH: 12, tilt: 0.14, arriveT: 0.65, kind: "agaric" },
+        { x: 0.40, yBase: 0.505, stemH: 64, capW: 36, capH: 22, tilt: -0.08, arriveT: 0.59, kind: "honey" },
+        { x: 0.445, yBase: 0.498, stemH: 44, capW: 25, capH: 15, tilt: 0.13, arriveT: 0.63, kind: "honey" },
+        { x: 0.535, yBase: 0.496, stemH: 72, capW: 40, capH: 24, tilt: 0.04, arriveT: 0.60, kind: "honey" },
+        { x: 0.595, yBase: 0.506, stemH: 46, capW: 27, capH: 16, tilt: 0.18, arriveT: 0.65, kind: "agaric" },
+        { x: 0.72, yBase: 0.565, stemH: 50, capW: 29, capH: 17, tilt: -0.12, arriveT: 0.63, kind: "chanterelle" },
+        { x: 0.755, yBase: 0.574, stemH: 33, capW: 19, capH: 12, tilt: 0.14, arriveT: 0.67, kind: "chanterelle" },
+        { x: 0.865, yBase: 0.568, stemH: 54, capW: 30, capH: 18, tilt: -0.06, arriveT: 0.66, kind: "agaric" },
       ];
 
       // Rich branching white saprotrophic mycelial web weaving through O_e duff & O_a dark humus
       const hyphae = [];
       function addHyphaBranch(x0, y0, angle, len, depth, tStart, thickness) {
         if (depth <= 0 || len < 0.012) return;
-        const x1 = Math.max(0.02, Math.min(0.98, x0 + Math.cos(angle) * len));
-        const y1 = Math.max(0.51, Math.min(0.91, y0 + Math.sin(angle) * len * 1.45));
+        const x1 = Math.max(0.015, Math.min(0.985, x0 + Math.cos(angle) * len));
+        const y1 = Math.max(0.525, Math.min(0.91, y0 + Math.sin(angle) * len * 1.45));
         const cx = (x0 + x1) * 0.5 + (rand() - 0.5) * 0.028;
         const cy = (y0 + y1) * 0.5 + (rand() - 0.5) * 0.026;
-        hyphae.push({ x0, y0, cx, cy, x1, y1, tStart, dur: 0.072, thickness });
-        const kids = depth >= 3 ? 2 : (rand() > 0.25 ? 2 : 1);
+        hyphae.push({ x0, y0, cx, cy, x1, y1, tStart, dur: 0.075, thickness });
+        const kids = depth >= 3 ? 2 : (rand() > 0.22 ? 2 : 1);
         for (let k = 0; k < kids; k++) {
           const da = (k === 0 ? -1 : 1) * (0.28 + rand() * 0.48);
-          addHyphaBranch(x1, y1, angle + da, len * (0.68 + rand() * 0.18), depth - 1, tStart + 0.042, thickness * 0.75);
+          addHyphaBranch(x1, y1, angle + da, len * (0.68 + rand() * 0.18), depth - 1, tStart + 0.04, thickness * 0.75);
         }
       }
-      // 16 dense mycelial colonization hubs spanning the full soil width
-      for (let i = 0; i < 16; i++) {
-        const sx = 0.07 + (i / 15) * 0.86;
-        const sy = 0.65 + (rand() - 0.5) * 0.05;
-        addHyphaBranch(sx, sy, Math.PI * 0.5 + (rand() - 0.5) * 1.3, 0.052 + rand() * 0.024, 4, 0.26 + rand() * 0.07, 1.85);
-        // Upward exploratory hyphae colonizing the underside of the wet leaf mat
-        addHyphaBranch(sx, sy, -Math.PI * 0.5 + (rand() - 0.5) * 0.9, 0.036 + rand() * 0.018, 3, 0.31 + rand() * 0.08, 1.35);
+      // 18 dense mycelial colonization hubs spanning the full soil width
+      for (let i = 0; i < 18; i++) {
+        const sx = 0.04 + (i / 17) * 0.92;
+        const sy = 0.67 + (rand() - 0.5) * 0.04;
+        addHyphaBranch(sx, sy, Math.PI * 0.5 + (rand() - 0.5) * 1.3, 0.052 + rand() * 0.024, 4, 0.38 + rand() * 0.07, 1.9);
+        // Upward saprotrophic hyphae binding the underside of the compacted O_e leaf mat!
+        addHyphaBranch(sx, sy, -Math.PI * 0.5 + (rand() - 0.5) * 0.95, 0.038 + rand() * 0.018, 3, 0.42 + rand() * 0.08, 1.45);
       }
 
       // Thick primary rhizomorph cords climbing directly from mycelial web to each mushroom primordium!
       const rhizomorphs = fruitingSites.map((site) => {
         const startX = site.x + (rand() - 0.5) * 0.06;
-        const startY = 0.74 + rand() * 0.07;
+        const startY = 0.75 + rand() * 0.06;
         const midX = (startX + site.x) * 0.5 + (rand() - 0.5) * 0.035;
         const midY = (startY + site.yBase) * 0.5;
         return {
           x0: startX, y0: startY, cx: midX, cy: midY, x1: site.x, y1: site.yBase,
-          tStart: site.arriveT - 0.16, tEnd: site.arriveT,
+          tStart: site.arriveT - 0.14, tEnd: site.arriveT,
         };
       });
 
-      const spores = Array.from({ length: 68 }, (_, i) => {
+      const spores = Array.from({ length: 74 }, (_, i) => {
         const src = fruitingSites[i % fruitingSites.length];
         return {
           x0: src.x,
           y0: src.yBase,
           stemH: src.stemH,
-          driftX: (rand() - 0.5) * 68,
+          driftX: (rand() - 0.5) * 70,
           riseH: 45 + rand() * 105,
-          delay: 0.72 + rand() * 0.18,
+          delay: 0.80 + rand() * 0.14,
           r: 1.2 + rand() * 1.1,
         };
       });
@@ -5299,9 +5337,11 @@
         ctx.restore();
       }
 
-      const CYCLE_SEC = 22.0;
+      const CYCLE_SEC = 26.0;
       let paused = false;
-      let elapsed = 0;
+      // Start at p = 0.14 (mid-October!) so the visitor immediately lands on hundreds of vibrant Maine leaves
+      // already blanketing the ground with more actively cascading in!
+      let elapsed = CYCLE_SEC * 0.14;
       let lastTs = 0;
 
       btnToggle.addEventListener("click", () => {
@@ -5332,55 +5372,86 @@
         }
         const p = elapsed / CYCLE_SEC;
 
-        // Live scientific soil telemetry
-        const moist = Math.round(38 + Math.min(1, p / 0.34) * 46 - Math.max(0, p - 0.86) * 35);
-        const cn = Math.round(64 - Math.min(1, Math.max(0, (p - 0.20) / 0.56)) * 41);
-        elMoisture.textContent = `${moist}%`;
-        elCN.textContent = `${cn} : 1`;
-        if (p < 0.26) {
-          elNitrogen.textContent = "Low · Locked in Litter";
-          elMycelium.textContent = "Dormant Spores";
-          stageTag.textContent = "STAGE I · O_i AUTUMN LITTERFALL";
-          phaseText.textContent = "Hundreds of to-scale Maine leaves—Red Oak, Sugar & Red Maple, Beech, Birches, White Pine & Hemlock—carpet the wet floor & nurse log.";
-        } else if (p < 0.49) {
-          elNitrogen.textContent = "Leaching → O_e Duff";
-          elMycelium.textContent = "Hyphae Colonizing";
-          stageTag.textContent = "STAGE II · DIFFERENTIAL DECAY & N-RELEASE";
-          phaseText.textContent = "Paper Birch & Maples soak, perforate & skeletonize first, dropping C:N and leaching nitrogen while tannin-heavy Red Oak & Pine persist above white-rot hyphae.";
-        } else if (p < 0.78) {
+        // Real physical compaction driven by autumn rain + Maine winter snowpack (NOV–MAR, p=0.22..0.44)
+        const rainComp = Math.max(0, Math.min(1, (p - 0.19) / 0.14)) * 0.28;
+        const snowComp = Math.max(0, Math.min(1, (p - 0.26) / 0.18)) * 0.72;
+        const compaction = Math.min(1, rainComp + snowComp);
+        // Snowpack accumulation rises DEC–FEB (p=0.26..0.38) and melts in MAR–APR (p=0.38..0.46)
+        const snowDepthFrac = p > 0.25 && p < 0.47
+          ? Math.sin(Math.min(1, (p - 0.25) / 0.22) * Math.PI)
+          : 0;
+        // Post-melt microbial & fungal decomposition progression (p=0.32..0.95)
+        const decayGlobal = Math.max(0, Math.min(1, (p - 0.30) / 0.60));
+        // Real Acadian litter depth (cm): builds to ~9.5 cm loose O_i in Oct -> crushes to ~2.8 cm dense O_e mat!
+        const litterBuild = Math.min(1, p / 0.21);
+        const depthCm = (1.6 + litterBuild * 8.1 * (1 - compaction * 0.68) - decayGlobal * 0.8).toFixed(1);
+        // Real Hubbard Brook / Acadia C:N progression: ~58:1 fresh -> drops as CO2 respires & N concentrates -> ~21:1 humus
+        const cn = Math.round(58 - Math.min(1, Math.max(0, (p - 0.34) / 0.54)) * 37);
+
+        if (p < 0.24) {
+          elMoisture.textContent = `OCT · ${depthCm} cm (Loose Oᵢ)`;
+          elCN.textContent = `${cn} : 1`;
+          elNitrogen.textContent = "Locked in Fresh Litter";
+          elMycelium.textContent = "Early Sugar & Cellulose Fungi";
+          stageTag.textContent = "STAGE I · OCT AUTUMN LITTERFALL (Oᵢ)";
+          phaseText.textContent = "Hundreds of full-color, to-scale Maine leaves—Red Oak, Sugar & Red Maple, Beech, Birches, White Pine & Hemlock—blanket the forest floor 9+ cm deep.";
+        } else if (p < 0.46) {
+          elMoisture.textContent = `DEC–MAR · ${depthCm} cm (Compacting)`;
+          elCN.textContent = `${cn} : 1`;
+          elNitrogen.textContent = "Microbial N Immobilization";
+          elMycelium.textContent = "Subnivean Psychrophilic Fungi";
+          stageTag.textContent = "STAGE II · RAIN & SNOWPACK COMPACTION";
+          phaseText.textContent = "Wet autumn rain and Maine winter snowpack physically crush the 9.5 cm loose Oᵢ blanket down to a dense, tightly-laminated 3 cm wet mat; insulated subnivean fungi persist underneath.";
+        } else if (p < 0.64) {
+          elMoisture.textContent = `APR–JUN · ${depthCm} cm (Dense Oₑ)`;
+          elCN.textContent = `${cn} : 1`;
+          elNitrogen.textContent = "Immobilization → Net N Release";
+          elMycelium.textContent = "White-Rot Ligninases (Oₑ/Oₐ)";
+          stageTag.textContent = "STAGE III · DIFFERENTIAL DECAY (M = M₀e⁻ᵏᵗ)";
+          phaseText.textContent = "Spring melt accelerates decay: Sugar Maple (k=0.56) & Birches (k=0.45) flatten and skeletonize into dark Oₑ duff while tannin-rich Red Oak (k=0.30) & waxy White Pine (k=0.22) persist above white-rot hyphae.";
+        } else if (p < 0.85) {
+          elMoisture.textContent = `JUL–AUG · ${depthCm} cm (Hypha-Bound)`;
+          elCN.textContent = `${cn} : 1`;
           elNitrogen.textContent = "Peak NH₄⁺ / NO₃⁻ Cycling";
-          elMycelium.textContent = "Rhizomorphs → Primordia";
-          stageTag.textContent = "STAGE III · MYCELIAL KNOTS & FRUITING";
-          phaseText.textContent = "Luminous mycelium weaves through the darkened O_a humus; primary rhizomorph cords climb to primordial knots that push Chanterelles, Honey Agarics & Turkey Tail upward.";
+          elMycelium.textContent = "Mycelial Mat → Primordia";
+          stageTag.textContent = "STAGE IV · MYCELIAL MAT & FRUITING";
+          phaseText.textContent = "Dense luminous mycelium binds the compacted Oₑ leaf mat & thickened Oₐ mor humus; primary rhizomorph cords climb to primordial knots that push Chanterelles, Honey Agarics & Turkey Tail upward.";
         } else {
-          elNitrogen.textContent = "Humus O_a Enriched";
+          elMoisture.textContent = `SEP · ${depthCm} cm (Enriched Oₐ)`;
+          elCN.textContent = `${cn} : 1`;
+          elNitrogen.textContent = "Humus Oₐ Enriched";
           elMycelium.textContent = "Basidiospore Dispersal";
-          stageTag.textContent = "STAGE IV · SPORE DISPERSAL & RENEWAL";
-          phaseText.textContent = "Mature caps release pale basidiospore clouds over the thickened black-chocolate O_a humus and pale Maine Spodosol E horizon, seeding the next cycle.";
+          stageTag.textContent = "STAGE V · SPORE DISPERSAL & RENEWAL";
+          phaseText.textContent = "Mature fruiting bodies release basidiospores over the compacted, fungus-bound Acadian Spodosol before October abscission begins the next annual litter layer.";
         }
 
         // True botanical scale: 1 cm -> px (responsive)
-        const pxPerCm = Math.max(2.2, Math.min(3.9, W / 265));
-        const floorY = H * 0.56;
-        const duffY = H * 0.655;
-        const decayGlobal = Math.max(0, Math.min(1, (p - 0.20) / 0.54));
+        const pxPerCm = Math.max(2.3, Math.min(3.9, W / 260));
+        const floorY = H * 0.58;
+        const duffY = H * 0.675;
         const humusThickness = H * (0.055 + decayGlobal * 0.095);
         const humusBottomY = duffY + humusThickness;
-        const albicBottomY = Math.min(H - 34, humusBottomY + H * 0.055);
+        const albicBottomY = Math.min(H - 34, humusBottomY + H * 0.052);
         const logLeft = W * 0.34;
         const logRight = W * 0.66;
-        const logTop = floorY - 40;
+        const logTop = floorY - 38;
         const logBot = floorY + 12;
 
-        // 0. MISTY ACADIAN AUTUMN SKY & DISTANT SPRUCE RIDGE BACKDROP
+        // 0. MISTY ACADIAN SKY & DISTANT SPRUCE RIDGE (shifts slightly cooler during winter snowpack)
         const skyGrad = ctx.createLinearGradient(0, 0, 0, floorY);
-        skyGrad.addColorStop(0, "#e9dfd0");
-        skyGrad.addColorStop(0.58, "#f5eee0");
-        skyGrad.addColorStop(1, "#e2d4bc");
+        if (snowDepthFrac > 0.05) {
+          skyGrad.addColorStop(0, "#dde2e6");
+          skyGrad.addColorStop(0.6, "#eef0f1");
+          skyGrad.addColorStop(1, "#dad8d0");
+        } else {
+          skyGrad.addColorStop(0, "#e9dfd0");
+          skyGrad.addColorStop(0.58, "#f5eee0");
+          skyGrad.addColorStop(1, "#e2d4bc");
+        }
         ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, W, floorY + 10);
+        ctx.fillRect(0, 0, W, floorY + 12);
 
-        // Subtle misty conifer silhouette on distant horizon (gives depth so fall colors pop!)
+        // Subtle misty conifer ridge silhouette
         ctx.save();
         ctx.fillStyle = "rgba(88, 76, 62, 0.09)";
         ctx.beginPath();
@@ -5394,22 +5465,19 @@
         ctx.fill();
         ctx.restore();
 
-        // 1. AUTHENTIC MAINE SPODOSOL SOIL HORIZONS (O_e Duff -> O_a Humus -> E Albic -> B_s Spodic Till)
-        // O_e Fermenting Duff (rich wet peat-mahogany)
+        // 1. AUTHENTIC MAINE SPODOSOL SOIL PROFILE (O_e Duff -> O_a Mor Humus -> E Albic -> B_hs Spodic Till)
         const oeGrad = ctx.createLinearGradient(0, floorY, 0, duffY);
-        oeGrad.addColorStop(0, "#634025");
-        oeGrad.addColorStop(1, "#452916");
+        oeGrad.addColorStop(0, "#5e3b21");
+        oeGrad.addColorStop(1, "#3f2412");
         ctx.fillStyle = oeGrad;
         ctx.fillRect(0, floorY, W, duffY - floorY);
 
-        // O_a Dark Humus (velvety black-chocolate organic soil, thickening visibly as leaves decompose!)
         const oaGrad = ctx.createLinearGradient(0, duffY, 0, humusBottomY);
-        oaGrad.addColorStop(0, "#331c0e");
-        oaGrad.addColorStop(1, "#1e1008");
+        oaGrad.addColorStop(0, "#2f190c");
+        oaGrad.addColorStop(1, "#190c05");
         ctx.fillStyle = oaGrad;
         ctx.fillRect(0, duffY, W, humusThickness);
 
-        // E Albic / Eluvial Horizon (classic pale leached quartz band of Maine coniferous Spodosols!)
         const eGrad = ctx.createLinearGradient(0, humusBottomY, 0, albicBottomY);
         eGrad.addColorStop(0, "#8f8476");
         eGrad.addColorStop(0.55, "#b3a898");
@@ -5417,14 +5485,13 @@
         ctx.fillStyle = eGrad;
         ctx.fillRect(0, humusBottomY, W, albicBottomY - humusBottomY);
 
-        // B_s Spodic Mineral Horizon (warm rusty iron-oxide Maine glacial till)
         const bsGrad = ctx.createLinearGradient(0, albicBottomY, 0, H);
         bsGrad.addColorStop(0, "#8c5328");
         bsGrad.addColorStop(1, "#5c3318");
         ctx.fillStyle = bsGrad;
         ctx.fillRect(0, albicBottomY, W, H - albicBottomY);
 
-        // Glacial granite cobbles inside B_s mineral till
+        // Glacial granite cobbles inside B_hs mineral till
         ctx.save();
         for (let i = 0; i < cobbles.length; i++) {
           const cb = cobbles[i];
@@ -5436,33 +5503,7 @@
         }
         ctx.restore();
 
-        // 2. COASTAL MAINE RAIN & LEACHED NITROGEN IONS (NH4+ / NO3-)
-        if (p > 0.05 && p < 0.64) {
-          const rainA = Math.sin(Math.min(1, (p - 0.05) / 0.59) * Math.PI) * 0.36;
-          ctx.strokeStyle = `rgba(116, 134, 146, ${rainA.toFixed(2)})`;
-          ctx.lineWidth = 0.95;
-          ctx.beginPath();
-          raindrops.forEach(r => {
-            const ry = ((p * r.speed * 4.5 + r.phase) % 1) * (floorY + 12);
-            const rx = r.xNorm * W - ry * 0.14;
-            ctx.moveTo(rx, ry);
-            ctx.lineTo(rx - 2.6, ry + r.len);
-          });
-          ctx.stroke();
-        }
-        if (p > 0.20 && p < 0.80) {
-          const ionA = Math.sin(Math.min(1, (p - 0.20) / 0.60) * Math.PI) * 0.68;
-          ctx.fillStyle = `rgba(154, 212, 138, ${ionA.toFixed(2)})`;
-          nIons.forEach(n => {
-            const ny = floorY + ((p * n.speed * 3.2 + n.phase) % 1) * (humusBottomY - floorY + 24);
-            const nx = n.xNorm * W + Math.sin(ny * 0.06) * 4;
-            ctx.beginPath();
-            ctx.arc(nx, ny, 1.9, 0, Math.PI * 2);
-            ctx.fill();
-          });
-        }
-
-        // 3. MOSSY FALLEN NURSE LOG (rich bark, emerald Maine moss cushions, white-rot softening underneath)
+        // 2. FALLEN MOSSY NURSE LOG
         ctx.save();
         const logGrad = ctx.createLinearGradient(0, logTop, 0, logBot + 8);
         logGrad.addColorStop(0, "#6e472b");
@@ -5481,7 +5522,6 @@
         ctx.lineWidth = 1.6;
         ctx.stroke();
 
-        // Bark grain furrows
         ctx.strokeStyle = `rgba(26, 12, 6, ${(0.55 - decayGlobal * 0.15).toFixed(2)})`;
         ctx.lineWidth = 1.05;
         for (let g = 0; g < 5; g++) {
@@ -5491,7 +5531,6 @@
           ctx.bezierCurveTo(W * 0.44, gy - 4 + g * 1.5, W * 0.56, gy + 5 - g * 1.5, logRight - 14, gy + 1);
           ctx.stroke();
         }
-        // Emerald-olive Acadian Hypnum moss cushions draping the top of the nurse log
         ctx.fillStyle = "rgba(82, 114, 48, 0.85)";
         for (let m = 0; m < 7; m++) {
           const mx = logLeft + 24 + (m / 6) * (logRight - logLeft - 48);
@@ -5502,11 +5541,135 @@
         }
         ctx.restore();
 
-        // 4. LUMINOUS WHITE SAPROTROPHIC MYCELIUM WEB & PRIMARY RHIZOMORPH CORDS (GROWS FIRST!)
-        if (p > 0.24) {
+        // 3. PRIOR-YEAR COMPRESSED O_e LEAF BASE (140 dark decaying leaves ALREADY covering 100% of floor!)
+        for (let i = 0; i < PRIOR_LEAVES.length; i++) {
+          const pl = PRIOR_LEAVES[i];
+          const px = pl.xNorm * W;
+          const py = floorY + 2 + pl.yOff + decayGlobal * 8;
+          const drawLen = pl.cm * pxPerCm * 0.92;
+          const spr = buildLeafSprite(pl.spIdx, pl.colorIdx, pl.baseStage);
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(pl.rot);
+          ctx.scale(1, pl.tiltY);
+          ctx.globalAlpha = 0.92 - decayGlobal * 0.25;
+          ctx.drawImage(spr, -drawLen * 0.5, -drawLen * 0.5, drawLen, drawLen);
+          ctx.restore();
+        }
+
+        // 4. 540 VIBRANT FULL-COLOR, TRUE-TO-SCALE MAINE LEAVES FALLING, PILING DEEP & COMPACTING!
+        // Real Olson decay M(t)/M(0) = e^(-kt): leaves NEVER vanish into thin air; they flatten, compact,
+        // darken, perforate, skeletonize at species-specific rates, and compress down into fibrous O_e duff!
+        for (let i = 0; i < leaves.length; i++) {
+          const lf = leaves[i];
+          const fallP = Math.max(0, Math.min(1, (p - lf.startT) / lf.fallDur));
+          if (fallP <= 0) continue;
+
+          const xBase = lf.xNorm * W;
+          const onLog = xBase > logLeft + 6 && xBase < logRight - 6;
+          // Loose autumn lift (~62px deep!) crushes smoothly down into a dense ~20px laminated mat under snowpack!
+          const curLift = lf.looseLift * (1 - compaction) + lf.compactLift * compaction;
+          // Bottom strata settle further into the dark O_e duff as spring/summer decay progresses
+          const baseGroundY = onLog ? logTop + 8 : floorY + 6;
+          const restY = baseGroundY - curLift + decayGlobal * (12 + (1 - lf.layerFrac) * 14);
+          const y = -58 + (restY + 58) * (1 - Math.pow(1 - fallP, 2.2));
+          const x = xBase + Math.sin(fallP * Math.PI * lf.swayFreq + i) * lf.swayAmp * (1 - fallP * 0.82);
+          const rot = lf.rotLand + Math.sin(fallP * 5.2 + i) * 1.15 * (1 - fallP);
+
+          // Real Olson exponential mass loss: bottom wet strata touching soil decay faster than dry top leaves!
+          const timeYears = fallP >= 1 ? Math.max(0, (p - (lf.startT + lf.fallDur)) * 2.35) : 0;
+          const depthBoost = 1.35 - lf.layerFrac * 0.55; // bottom leaves touching wet O_e decay ~2.4x faster!
+          const massRemaining = Math.exp(-lf.k * depthBoost * timeYears);
+          const localDecay = Math.max(0, Math.min(0.96, 1 - massRemaining));
+
+          const drawLen = lf.cm * pxPerCm * (1 - localDecay * 0.14);
+          const curTilt = lf.tiltLoose * (1 - compaction) + lf.tiltCompact * compaction;
+          const scaleY = fallP < 1 ? (0.72 + Math.abs(Math.cos(fallP * 6 + i)) * 0.28) : curTilt;
+
+          // Smooth crossfade through the 4 physiological decay stages (NEVER skipped — stays matted in O_e!)
+          const stageFloat = localDecay * 3.0;
+          const stA = Math.min(3, Math.floor(stageFloat));
+          const stB = Math.min(3, stA + 1);
+          const blend = stageFloat - stA;
+
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.scale(1, scaleY);
+          const sprA = buildLeafSprite(lf.spIdx, lf.colorIdx, stA);
+          ctx.globalAlpha = 1 - blend * 0.82;
+          ctx.drawImage(sprA, -drawLen * 0.5, -drawLen * 0.5, drawLen, drawLen);
+          if (stB !== stA && blend > 0.04) {
+            const sprB = buildLeafSprite(lf.spIdx, lf.colorIdx, stB);
+            ctx.globalAlpha = blend;
+            ctx.drawImage(sprB, -drawLen * 0.5, -drawLen * 0.5, drawLen, drawLen);
+          }
+          ctx.restore();
+        }
+
+        // 5. WINTER SNOWPACK BLANKET (DEC–MAR) PHYSICALLY COMPRESSING THE O_i LEAF CARPET!
+        if (snowDepthFrac > 0.02) {
+          ctx.save();
+          const packH = 38 * snowDepthFrac;
+          const topSurfaceY = floorY - (20 + (1 - compaction) * 32);
+          const sGrad = ctx.createLinearGradient(0, topSurfaceY - packH, 0, topSurfaceY + 8);
+          sGrad.addColorStop(0, `rgba(248, 250, 252, ${(0.88 * snowDepthFrac).toFixed(2)})`);
+          sGrad.addColorStop(1, `rgba(218, 226, 234, ${(0.72 * snowDepthFrac).toFixed(2)})`);
+          ctx.fillStyle = sGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, topSurfaceY + 6);
+          for (let x = 0; x <= W; x += 24) {
+            const mound = (x > logLeft - 14 && x < logRight + 14) ? -22 : 0;
+            ctx.lineTo(x, topSurfaceY - packH + mound + Math.sin(x * 0.02) * 4);
+          }
+          ctx.lineTo(W, topSurfaceY + 6);
+          ctx.closePath();
+          ctx.fill();
+          // Falling Maine winter snow
+          ctx.fillStyle = `rgba(255, 255, 255, ${(0.85 * snowDepthFrac).toFixed(2)})`;
+          snowflakes.forEach(sf => {
+            const sy = ((p * sf.speed * 5 + sf.phase) % 1) * (topSurfaceY + 8);
+            const sx = sf.xNorm * W + Math.sin(sy * 0.04 + sf.phase * 10) * sf.drift;
+            ctx.beginPath();
+            ctx.arc(sx, sy, sf.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+
+        // 6. COASTAL AUTUMN/SPRING RAIN & LEACHED NITROGEN IONS (NH4+ / NO3-)
+        if ((p > 0.16 && p < 0.29) || (p > 0.42 && p < 0.68)) {
+          const rainA = p < 0.30
+            ? Math.sin(Math.min(1, (p - 0.16) / 0.13) * Math.PI) * 0.38
+            : Math.sin(Math.min(1, (p - 0.42) / 0.26) * Math.PI) * 0.34;
+          ctx.strokeStyle = `rgba(116, 134, 146, ${rainA.toFixed(2)})`;
+          ctx.lineWidth = 0.95;
+          ctx.beginPath();
+          raindrops.forEach(r => {
+            const ry = ((p * r.speed * 4.5 + r.phase) % 1) * (floorY + 12);
+            const rx = r.xNorm * W - ry * 0.14;
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 2.6, ry + r.len);
+          });
+          ctx.stroke();
+        }
+        if (p > 0.36 && p < 0.88) {
+          const ionA = Math.sin(Math.min(1, (p - 0.36) / 0.52) * Math.PI) * 0.72;
+          ctx.fillStyle = `rgba(154, 212, 138, ${ionA.toFixed(2)})`;
+          nIons.forEach(n => {
+            const ny = floorY + ((p * n.speed * 3.2 + n.phase) % 1) * (humusBottomY - floorY + 24);
+            const nx = n.xNorm * W + Math.sin(ny * 0.06) * 4;
+            ctx.beginPath();
+            ctx.arc(nx, ny, 1.9, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // 7. LUMINOUS WHITE SAPROTROPHIC MYCELIUM MAT & PRIMARY RHIZOMORPHS
+        // Drawn weaving across O_a dark humus & binding the compacted lower O_e leaf mat!
+        if (p > 0.36) {
           ctx.save();
           ctx.lineCap = "round";
-          // Fine glowing cream-white hyphae weaving through dark chocolate O_e / O_a humus
           for (let i = 0; i < hyphae.length; i++) {
             const h = hyphae[i];
             const g = Math.max(0, Math.min(1, (p - h.tStart) / h.dur));
@@ -5518,14 +5681,13 @@
             const gy = (1 - g) * (1 - g) * y0 + 2 * (1 - g) * g * cy + g * g * y1;
             const mcx = x0 + (cx - x0) * g;
             const mcy = y0 + (cy - y0) * g;
-            ctx.strokeStyle = "rgba(250, 242, 224, 0.24)";
+            ctx.strokeStyle = "rgba(250, 242, 224, 0.28)";
             ctx.lineWidth = h.thickness + 1.8;
             ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mcx, mcy, gx, gy); ctx.stroke();
-            ctx.strokeStyle = "rgba(248, 240, 220, 0.82)";
-            ctx.lineWidth = h.thickness * 0.78;
+            ctx.strokeStyle = "rgba(248, 240, 220, 0.86)";
+            ctx.lineWidth = h.thickness * 0.82;
             ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mcx, mcy, gx, gy); ctx.stroke();
           }
-          // Thick primary rhizomorph cords climbing directly up into every fruiting knot!
           for (let i = 0; i < rhizomorphs.length; i++) {
             const rz = rhizomorphs[i];
             const g = Math.max(0, Math.min(1, (p - rz.tStart) / Math.max(0.01, rz.tEnd - rz.tStart)));
@@ -5537,8 +5699,8 @@
             const gy = (1 - g) * (1 - g) * y0 + 2 * (1 - g) * g * cy + g * g * y1;
             const mcx = x0 + (cx - x0) * g;
             const mcy = y0 + (cy - y0) * g;
-            ctx.strokeStyle = "rgba(252, 246, 230, 0.94)";
-            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = "rgba(252, 246, 230, 0.96)";
+            ctx.lineWidth = 2.5;
             ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mcx, mcy, gx, gy); ctx.stroke();
             ctx.strokeStyle = "rgba(182, 146, 98, 0.55)";
             ctx.lineWidth = 0.85;
@@ -5547,73 +5709,26 @@
           ctx.restore();
         }
 
-        // 5. 340 FULL-COLOR, TRUE-TO-SCALE MAINE LEAVES FALLING, STACKING DEEP & DECOMPOSING BY SPECIES!
-        for (let i = 0; i < leaves.length; i++) {
-          const lf = leaves[i];
-          const fallP = Math.max(0, Math.min(1, (p - lf.startT) / lf.fallDur));
-          if (fallP <= 0) continue;
-
-          const xBase = lf.xNorm * W;
-          const onLog = xBase > logLeft + 8 && xBase < logRight - 8;
-          // Deep, dense, mounded leaf blanket compresses as moisture & decay increase!
-          const restY = (onLog ? logTop + 8 : floorY + 8) - lf.stackLift * (1 - decayGlobal * 0.70);
-          const y = -52 + (restY + 52) * (1 - Math.pow(1 - fallP, 2.2));
-          const x = xBase + Math.sin(fallP * Math.PI * lf.swayFreq + i) * lf.swayAmp * (1 - fallP * 0.80);
-          const rot = lf.rotLand + Math.sin(fallP * 5.2 + i) * 1.15 * (1 - fallP);
-
-          // Species-specific differential decay!
-          const timeOnGround = Math.max(0, p - (lf.startT + lf.fallDur));
-          const localDecay = fallP >= 1 ? Math.min(1.05, timeOnGround * lf.decayRate * 1.38) : 0;
-          if (localDecay >= 1.0) continue;
-
-          // Physical size strictly proportional to true botanical cm length!
-          const drawLen = lf.cm * pxPerCm * (1 - localDecay * 0.14);
-          const scaleY = fallP < 1 ? (0.72 + Math.abs(Math.cos(fallP * 6 + i)) * 0.28) : lf.tiltY;
-          const sinkY = localDecay * 22;
-
-          // Smooth crossfade between the 4 pre-rendered physiological decay stages (0->1->2->3)
-          const stageFloat = localDecay * 3.0;
-          const stA = Math.min(3, Math.floor(stageFloat));
-          const stB = Math.min(3, stA + 1);
-          const blend = stageFloat - stA;
-          const fadeOut = localDecay > 0.82 ? Math.max(0, 1 - (localDecay - 0.82) / 0.18) : 1;
-
-          ctx.save();
-          ctx.translate(x, y + sinkY);
-          ctx.rotate(rot);
-          ctx.scale(1, scaleY);
-          const sprA = buildLeafSprite(lf.spIdx, lf.colorIdx, stA);
-          ctx.globalAlpha = fadeOut * (1 - blend * 0.85);
-          ctx.drawImage(sprA, -drawLen * 0.5, -drawLen * 0.5, drawLen, drawLen);
-          if (stB !== stA && blend > 0.04) {
-            const sprB = buildLeafSprite(lf.spIdx, lf.colorIdx, stB);
-            ctx.globalAlpha = fadeOut * blend;
-            ctx.drawImage(sprB, -drawLen * 0.5, -drawLen * 0.5, drawLen, drawLen);
-          }
-          ctx.restore();
-        }
-
-        // 6. PRIMORDIA PINNING & FULL-COLOR MAINE FRUITING BODIES STRICTLY FROM MYCELIAL KNOTS!
+        // 8. PRIMORDIA PINNING & FULL-COLOR MAINE FRUITING BODIES STRICTLY FROM MYCELIAL KNOTS!
         for (let i = 0; i < fruitingSites.length; i++) {
           const s = fruitingSites[i];
           const pinP = Math.max(0, Math.min(1, (p - s.arriveT) / 0.055));
-          const fruP = Math.max(0, Math.min(1, (p - (s.arriveT + 0.042)) / 0.16));
+          const fruP = Math.max(0, Math.min(1, (p - (s.arriveT + 0.04)) / 0.14));
           if (pinP <= 0) continue;
           drawFruitingMushroom(s.x * W, s.yBase * H, s.stemH, s.capW, s.capH, s.tilt, s.kind, pinP, fruP);
         }
-        // Multi-banded Turkey Tail (Trametes versicolor) brackets fanning along colonized nurse log
-        const ttG = Math.max(0, Math.min(1, (p - 0.54) / 0.18));
+        const ttG = Math.max(0, Math.min(1, (p - 0.64) / 0.16));
         if (ttG > 0) {
           drawTurkeyTailCluster(logLeft + 28, logTop + 26, 1.05, ttG);
-          drawTurkeyTailCluster(logRight - 30, logTop + 28, 0.92, Math.max(0, (p - 0.59) / 0.18));
+          drawTurkeyTailCluster(logRight - 30, logTop + 28, 0.92, Math.max(0, (p - 0.68) / 0.16));
         }
 
-        // 7. LUMINOUS BASIDIOSPORE PLUMES DRIFTING ON AUTUMN BREEZES
-        if (p > 0.71) {
+        // 9. LUMINOUS BASIDIOSPORE PLUMES DRIFTING ON AUTUMN BREEZES
+        if (p > 0.79) {
           ctx.save();
           for (let i = 0; i < spores.length; i++) {
             const sp = spores[i];
-            const spP = Math.max(0, Math.min(1, (p - sp.delay) / 0.24));
+            const spP = Math.max(0, Math.min(1, (p - sp.delay) / 0.18));
             if (spP <= 0) continue;
             const sx = sp.x0 * W + Math.sin(spP * 5.2 + i) * 14 + sp.driftX * spP;
             const sy = sp.y0 * H - sp.stemH - 8 - sp.riseH * spP;
@@ -5629,15 +5744,15 @@
           ctx.restore();
         }
 
-        // 8. CRISP SOIL HORIZON LABELS (LEFT) & TRUE 10 CM BOTANICAL SCALE BAR (TOP-RIGHT)
+        // 10. CRISP SOIL HORIZON LABELS (LEFT) & TRUE 10 CM BOTANICAL SCALE BAR (TOP-RIGHT)
         ctx.save();
         ctx.font = '500 9.5px "IBM Plex Mono", monospace';
         const horizonLabels = [
-          { y: floorY - 14, lbl: "O_i  LITTER", col: "#3a180d", bg: "rgba(252,251,248,0.78)" },
-          { y: floorY + (duffY - floorY) * 0.58, lbl: "O_e  DUFF", col: "#f6eee0", bg: "rgba(42,22,10,0.58)" },
-          { y: duffY + humusThickness * 0.58, lbl: "O_a  HUMUS", col: "#f6eee0", bg: "rgba(22,10,4,0.65)" },
-          { y: humusBottomY + (albicBottomY - humusBottomY) * 0.65, lbl: "E    ALBIC", col: "#2b160c", bg: "rgba(235,228,216,0.72)" },
-          { y: Math.min(H - 12, albicBottomY + 20), lbl: "B_s  SPODIC", col: "#f6eee0", bg: "rgba(62,32,14,0.60)" },
+          { y: floorY - 22, lbl: "O_i  LITTER", col: "#3a180d", bg: "rgba(252,251,248,0.84)" },
+          { y: floorY + (duffY - floorY) * 0.58, lbl: "O_e  DUFF", col: "#f6eee0", bg: "rgba(42,22,10,0.68)" },
+          { y: duffY + humusThickness * 0.58, lbl: "O_a  HUMUS", col: "#f6eee0", bg: "rgba(22,10,4,0.74)" },
+          { y: humusBottomY + (albicBottomY - humusBottomY) * 0.65, lbl: "E    ALBIC", col: "#2b160c", bg: "rgba(235,228,216,0.78)" },
+          { y: Math.min(H - 12, albicBottomY + 20), lbl: "B_hs SPODIC", col: "#f6eee0", bg: "rgba(62,32,14,0.68)" },
         ];
         horizonLabels.forEach(hz => {
           const tw = ctx.measureText(hz.lbl).width;
@@ -5647,11 +5762,10 @@
           ctx.fillText(hz.lbl, 13, hz.y);
         });
 
-        // Botanical 10 cm Scale Bar (top-right)
         const barW = 10 * pxPerCm;
         const bx = W - barW - 18;
         const by = 22;
-        ctx.fillStyle = "rgba(252, 251, 248, 0.80)";
+        ctx.fillStyle = "rgba(252, 251, 248, 0.84)";
         ctx.fillRect(bx - 10, by - 14, barW + 20, 26);
         ctx.strokeStyle = "#3a180d";
         ctx.lineWidth = 1.4;
