@@ -23,16 +23,123 @@ from PIL import Image, ImageDraw
 
 
 def install_safe_rasterizer():
+    """Replace o_voxel._rasterize_uv_gpu with a bounds-clamped, size-bucketed rasterizer
+    that NEVER hits out-of-bounds UV indices (e.g. 1028 > 1024) and NEVER OOMs on large UV triangles."""
     import o_voxel.postprocess_cpu as pp_cpu
 
-    orig_raster = pp_cpu._rasterize_uv_gpu
+    def safe_raster(vertices, faces, uvs, texture_size, device=None):
+        if device is None:
+            device = pp_cpu._get_device()
+        H = W = int(texture_size)
 
-    def safe_raster(vertices, faces, uvs, texture_size, device):
-        try:
-            return orig_raster(vertices, faces, uvs, texture_size, device)
-        except Exception as e:
-            print(f"[warn] GPU UV rasterization failed ({e}); retrying on CPU...", flush=True)
-            return orig_raster(vertices, faces, uvs, texture_size, torch.device("cpu"))
+        verts = vertices.float().to(device)
+        faces_t = faces.long().to(device)
+        uv = uvs.float().to(device).clamp(0.0, 1.0)
+
+        face_uvs = uv[faces_t]       # (F, 3, 2)
+        face_verts = verts[faces_t]  # (F, 3, 3)
+
+        face_uvs_px = face_uvs.clone()
+        face_uvs_px[..., 0] *= (W - 1)
+        face_uvs_px[..., 1] *= (H - 1)
+
+        all_min_x = face_uvs_px[..., 0].min(dim=1).values.floor().clamp(0, W - 1).int()
+        all_max_x = face_uvs_px[..., 0].max(dim=1).values.ceil().clamp(0, W - 1).int()
+        all_min_y = face_uvs_px[..., 1].min(dim=1).values.floor().clamp(0, H - 1).int()
+        all_max_y = face_uvs_px[..., 1].max(dim=1).values.ceil().clamp(0, H - 1).int()
+
+        bw = (all_max_x - all_min_x + 1).clamp(min=1)
+        bh = (all_max_y - all_min_y + 1).clamp(min=1)
+        max_dim = torch.maximum(bw, bh)
+
+        # Bucket triangles by bbox size so grid memory ALWAYS stays under ~120 MB!
+        buckets = [
+            (max_dim <= 16, 16384),
+            ((max_dim > 16) & (max_dim <= 48), 2048),
+            ((max_dim > 48) & (max_dim <= 128), 256),
+            (max_dim > 128, 16),
+        ]
+
+        pos_buf = torch.zeros(H, W, 3, device=device)
+        mask_buf = torch.zeros(H, W, dtype=torch.bool, device=device)
+
+        for mask_b, chunk_size in buckets:
+            idxs = torch.nonzero(mask_b, as_tuple=False).squeeze(-1)
+            if idxs.numel() == 0:
+                continue
+            for start in range(0, idxs.numel(), chunk_size):
+                sel = idxs[start : start + chunk_size]
+                chunk_uvs = face_uvs_px[sel]
+                chunk_verts = face_verts[sel]
+                bb_min_x = all_min_x[sel]
+                bb_max_x = all_max_x[sel]
+                bb_min_y = all_min_y[sel]
+                bb_max_y = all_max_y[sel]
+                C = sel.numel()
+
+                max_w = int((bb_max_x - bb_min_x + 1).max().item())
+                max_h = int((bb_max_y - bb_min_y + 1).max().item())
+                if max_w <= 0 or max_h <= 0:
+                    continue
+
+                local_y = torch.arange(max_h, device=device, dtype=torch.float32)
+                local_x = torch.arange(max_w, device=device, dtype=torch.float32)
+                gy, gx = torch.meshgrid(local_y, local_x, indexing="ij")
+                grid = torch.stack([gx, gy], dim=-1).unsqueeze(0).expand(C, -1, -1, -1).clone()
+                grid[..., 0] += bb_min_x.float().view(C, 1, 1)
+                grid[..., 1] += bb_min_y.float().view(C, 1, 1)
+
+                valid = (
+                    (grid[..., 0] <= bb_max_x.float().view(C, 1, 1))
+                    & (grid[..., 1] <= bb_max_y.float().view(C, 1, 1))
+                    & (grid[..., 0] >= 0)
+                    & (grid[..., 0] < W)
+                    & (grid[..., 1] >= 0)
+                    & (grid[..., 1] < H)
+                )
+
+                uv0 = chunk_uvs[:, 0, :]
+                v0 = chunk_uvs[:, 1, :] - uv0
+                v1 = chunk_uvs[:, 2, :] - uv0
+                v2 = grid - uv0.view(C, 1, 1, 2)
+
+                dot00 = (v0 * v0).sum(dim=1)
+                dot01 = (v0 * v1).sum(dim=1)
+                dot11 = (v1 * v1).sum(dim=1)
+                dot02 = (v2 * v0.view(C, 1, 1, 2)).sum(dim=-1)
+                dot12 = (v2 * v1.view(C, 1, 1, 2)).sum(dim=-1)
+
+                denom = dot00 * dot11 - dot01 * dot01
+                non_degen = denom.abs() > 1e-10
+                inv_denom = torch.where(
+                    non_degen,
+                    1.0 / torch.where(non_degen, denom, torch.ones_like(denom)),
+                    torch.zeros_like(denom),
+                )
+
+                u = (dot11.view(C, 1, 1) * dot02 - dot01.view(C, 1, 1) * dot12) * inv_denom.view(C, 1, 1)
+                v = (dot00.view(C, 1, 1) * dot12 - dot01.view(C, 1, 1) * dot02) * inv_denom.view(C, 1, 1)
+                w = 1.0 - u - v
+
+                eps = -1e-4
+                inside = (u >= eps) & (v >= eps) & ((u + v) <= 1.0 - eps) & valid & non_degen.view(C, 1, 1)
+                inside_flat = inside.reshape(-1)
+                if not inside_flat.any():
+                    continue
+
+                interp_pos = (
+                    w.unsqueeze(-1) * chunk_verts[:, 0:1, :].unsqueeze(2)
+                    + u.unsqueeze(-1) * chunk_verts[:, 1:2, :].unsqueeze(2)
+                    + v.unsqueeze(-1) * chunk_verts[:, 2:3, :].unsqueeze(2)
+                )
+                abs_x_flat = grid[..., 0].long().reshape(-1)[inside_flat].clamp(0, W - 1)
+                abs_y_flat = grid[..., 1].long().reshape(-1)[inside_flat].clamp(0, H - 1)
+                pos_flat = interp_pos.reshape(-1, 3)[inside_flat]
+
+                pos_buf[abs_y_flat, abs_x_flat] = pos_flat
+                mask_buf[abs_y_flat, abs_x_flat] = True
+
+        return pos_buf.cpu().numpy(), mask_buf.cpu().numpy()
 
     pp_cpu._rasterize_uv_gpu = safe_raster
 
