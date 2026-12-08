@@ -1177,27 +1177,56 @@
       color: var(--bg);
       border-color: var(--ink);
     }
-    .audio-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-      padding: 0 2px;
+    /* One-Line Tree-Trunk Sound Visualizer inside 3D stage footer */
+    .trunk-eq-canvas {
+      width: 68px;
+      height: 28px;
+      display: block;
     }
-    .audio-bars span {
-      width: 2.5px;
-      height: 4px;
-      background: var(--ink-muted);
-      transition: height 0.2s ease;
+
+    /* One-Line Forest Floor Decomposition & Mushroom Emergence Time-Lapse */
+    .decomp-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 36px;
+      overflow: hidden;
     }
-    .stage-music-player.is-playing .audio-bars span {
-      animation: eq-bounce 0.8s ease-in-out infinite alternate;
+    .decomp-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(252, 251, 248, 0.8);
     }
-    .stage-music-player.is-playing .audio-bars span:nth-child(2) { animation-delay: 0.18s; }
-    .stage-music-player.is-playing .audio-bars span:nth-child(3) { animation-delay: 0.36s; }
-    @keyframes eq-bounce {
-      from { height: 3px; }
-      to   { height: 12px; }
+    .decomp-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(230px, 32vw, 320px);
+      background: radial-gradient(circle at 50% 35%, #fcfbf8 0%, #f9f6f0 68%, #f0e8d9 100%);
+    }
+    #decomp-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .decomp-phase-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(252, 251, 248, 0.82);
+    }
+    .decomp-phase-text {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-muted);
     }
     .audio-dock-title {
       letter-spacing: 0.08em;
@@ -2081,7 +2110,7 @@
       <div class="stage-footer">
         <p class="stage-subtitle" id="active-subtitle"></p>
         <div class="stage-music-player" id="stage-music-player" aria-label="Wood of a Kind Studio Soundtrack">
-          <div class="audio-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+          <canvas class="trunk-eq-canvas" id="trunk-eq-canvas" width="136" height="56" aria-hidden="true"></canvas>
           <button type="button" id="dock-prev" aria-label="Previous track">‹</button>
           <button type="button" id="dock-play">♪ Play Music</button>
           <button type="button" id="dock-next" aria-label="Next track">›</button>
@@ -2141,6 +2170,27 @@
         <div class="eyebrow">Mount Desert Island · 44.33° N · Acadian Ecotone</div>
         <h2>Meeting the Forest Halfway</h2>
         <p>Every piece of Wood of a Kind begins in the biology of Downeast Maine—where the boreal spruce-fir canopy collides with northern hardwoods on glaciated granite.</p>
+      </div>
+
+      <!-- One-Line Earthen Time-Lapse: Falling Leaves -> Mycelium Decomposition -> Mushrooms & Nurse-Log Rebirth -->
+      <div class="decomp-stage" aria-label="One-line forest decomposition and mushroom emergence time-lapse">
+        <div class="decomp-topbar">
+          <div class="stage-piece-meta">
+            <span class="stage-piece-cat">Saprotrophic Ecology · One-Line Time-Lapse</span>
+            <h3 class="stage-piece-title" style="font-size:19px;">Fall, Breakdown &amp; Fruiting</h3>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="topbar-tool-btn active" id="btn-decomp-toggle">Pause</button>
+            <button type="button" class="topbar-tool-btn" id="btn-decomp-replay">Restart Cycle</button>
+          </div>
+        </div>
+        <div class="decomp-canvas-wrap">
+          <canvas id="decomp-canvas"></canvas>
+        </div>
+        <div class="decomp-phase-bar">
+          <span class="decomp-phase-text" id="decomp-phase-text">Autumn canopy fall — birch and oak leaves drift onto a fallen nurse log…</span>
+          <span class="tracks-label" id="decomp-stage-tag" style="margin:0;">STAGE I · LEAF FALL</span>
+        </div>
       </div>
 
       <div class="stewardship-grid">
@@ -4285,6 +4335,460 @@
       renderOpsBody();
       openDrawer("ops-drawer");
     });
+
+    /* =========================================================================
+       One-Line Tree-Trunk Audio Visualizer (#trunk-eq-canvas)
+       Each equalizer bar is a hand-drawn single-line gnarly tree trunk with
+       flared roots and tiny pulsing mushroom caps on musical peaks.
+       ========================================================================= */
+    (function initTrunkEqualizer() {
+      const cvs = document.getElementById("trunk-eq-canvas");
+      if (!cvs) return;
+      const ctx = cvs.getContext("2d");
+      const W = cvs.width, H = cvs.height;
+      const trunks = 7;
+      let audioCtx = null, analyser = null, freqData = null;
+
+      function ensureAnalyser() {
+        if (analyser) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+          const src = audioCtx.createMediaElementSource(bgAudio);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          src.connect(analyser);
+          analyser.connect(audioCtx.destination);
+        } catch (_) {
+          analyser = null;
+        }
+      }
+      bgAudio.addEventListener("play", () => {
+        ensureAnalyser();
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      });
+
+      const levels = new Float32Array(trunks).fill(0.18);
+      function drawTrunkBar(x, baseY, h, sway, seed, active) {
+        ctx.beginPath();
+        // Continuous single line: left flared root -> curved trunk -> forked crown/mushroom -> right trunk -> right root
+        const topY = baseY - h;
+        const wBase = 5.2;
+        const wTop = 2.0;
+        const midY = baseY - h * 0.52;
+        const bend = Math.sin(seed * 2.1 + sway) * (2.6 + h * 0.05);
+
+        ctx.moveTo(x - wBase - 2.5, baseY);
+        ctx.quadraticCurveTo(x - wBase * 0.65, baseY - h * 0.18, x - wTop + bend * 0.7, midY);
+        ctx.quadraticCurveTo(x - wTop + bend, topY + 4, x + bend * 0.85, topY);
+
+        // Sprouting one-line mushroom cap or leafy canopy tuft on taller beats
+        if (h > 21) {
+          const capR = Math.min(7.5, 3.8 + (h - 21) * 0.14);
+          ctx.bezierCurveTo(x + bend - capR, topY + 2, x + bend - capR * 0.9, topY - capR * 0.75, x + bend, topY - capR * 0.85);
+          ctx.bezierCurveTo(x + bend + capR * 0.9, topY - capR * 0.75, x + bend + capR, topY + 2, x + bend * 0.85 + 1.5, topY + 1);
+        } else {
+          ctx.lineTo(x + bend * 0.85 + 2.2, topY + 2.5);
+        }
+
+        ctx.quadraticCurveTo(x + wTop + bend, topY + 6, x + wTop + bend * 0.65, midY);
+        ctx.quadraticCurveTo(x + wBase * 0.7, baseY - h * 0.18, x + wBase + 2.5, baseY);
+        ctx.strokeStyle = active ? "#3a180d" : "rgba(74, 44, 21, 0.52)";
+        ctx.lineWidth = active ? 1.65 : 1.25;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.stroke();
+      }
+
+      function tick(ts) {
+        const t = ts * 0.001;
+        const playing = !bgAudio.paused && Boolean(bgAudio.src);
+        if (playing && analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+        }
+        ctx.clearRect(0, 0, W, H);
+
+        // Continuous earthen ground horizon line
+        ctx.beginPath();
+        ctx.moveTo(4, H - 6);
+        for (let gx = 4; gx <= W - 4; gx += 12) {
+          ctx.lineTo(gx, H - 6 + Math.sin(gx * 0.08 + t * 0.4) * 1.1);
+        }
+        ctx.strokeStyle = "rgba(74, 44, 21, 0.35)";
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        for (let i = 0; i < trunks; i++) {
+          let target = 0.22 + 0.06 * Math.sin(t * 1.4 + i * 1.1);
+          if (playing) {
+            const binVal = (analyser && freqData) ? (freqData[2 + i * 2] / 255) : 0;
+            const synthBeat = 0.42 + 0.38 * Math.abs(Math.sin(t * (3.1 + i * 0.45) + i * 1.3));
+            target = Math.max(0.24, binVal > 0.03 ? (binVal * 0.85 + 0.18) : synthBeat);
+          }
+          levels[i] += (target - levels[i]) * 0.18;
+          const x = 14 + i * ((W - 28) / (trunks - 1));
+          const h = 9 + levels[i] * (H - 22);
+          drawTrunkBar(x, H - 6, h, t * (playing ? 2.4 : 0.6), i + 1, playing);
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* =========================================================================
+       One-Line Forest Floor Decomposition & Mushroom Emergence Time-Lapse
+       Falling leaves -> underground mycelium breakdown -> mushrooms & rebirth
+       ========================================================================= */
+    (function initDecompositionTimelapse() {
+      const cvs = document.getElementById("decomp-canvas");
+      if (!cvs) return;
+      const ctx = cvs.getContext("2d");
+      const phaseText = document.getElementById("decomp-phase-text");
+      const stageTag = document.getElementById("decomp-stage-tag");
+      const btnToggle = document.getElementById("btn-decomp-toggle");
+      const btnReplay = document.getElementById("btn-decomp-replay");
+
+      let W = 900, H = 300;
+      function resize() {
+        const rect = cvs.getBoundingClientRect();
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = Math.max(320, Math.round(rect.width));
+        H = Math.max(210, Math.round(rect.height));
+        cvs.width = W * dpr;
+        cvs.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      // Deterministic PRNG for organic leaves, mycelium branches, mushrooms & spores
+      let seed = 913;
+      const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+      const leaves = Array.from({ length: 28 }, (_, i) => ({
+        xNorm: 0.08 + rand() * 0.84,
+        startT: rand() * 0.22,
+        fallDur: 0.14 + rand() * 0.12,
+        swayAmp: 14 + rand() * 22,
+        swayFreq: 2.2 + rand() * 2.5,
+        rotBase: (rand() - 0.5) * 1.4,
+        size: 8 + rand() * 7,
+        kind: i % 3, // 0: birch, 1: oak, 2: maple
+        landOffY: (rand() - 0.5) * 16,
+      }));
+
+      // Recursive underground mycelium threads branching from beneath the nurse log
+      const hyphae = [];
+      function spawnHypha(x0, y0, angle, len, depth, delay) {
+        if (depth <= 0 || len < 8) return;
+        const x1 = x0 + Math.cos(angle) * len;
+        const y1 = y0 + Math.sin(angle) * len;
+        const cx = (x0 + x1) * 0.5 + (rand() - 0.5) * 14;
+        const cy = (y0 + y1) * 0.5 + (rand() - 0.5) * 10;
+        hyphae.push({ x0, y0, cx, cy, x1, y1, depth, delay });
+        const branches = depth > 2 ? 2 : (rand() > 0.35 ? 2 : 1);
+        for (let b = 0; b < branches; b++) {
+          const da = (b === 0 ? -1 : 1) * (0.28 + rand() * 0.42) + (rand() - 0.5) * 0.18;
+          spawnHypha(x1, y1, angle + da, len * (0.68 + rand() * 0.14), depth - 1, delay + 0.055);
+        }
+      }
+      // Build hyphae in normalized [0..1] coords under the log (groundY ~ 0.64)
+      for (let i = 0; i < 8; i++) {
+        const rx = 0.22 + (i / 7) * 0.56;
+        spawnHypha(rx, 0.64, Math.PI * 0.5 + (rand() - 0.5) * 0.7, 0.075 + rand() * 0.03, 4, 0.24 + rand() * 0.08);
+      }
+
+      // Mushrooms popping out along the top of the nurse log & humus bed
+      const mushrooms = [
+        { xNorm: 0.27, stemH: 42, capW: 24, capH: 15, tilt: -0.18, delay: 0.50 },
+        { xNorm: 0.31, stemH: 28, capW: 16, capH: 11, tilt: -0.06, delay: 0.54 },
+        { xNorm: 0.42, stemH: 58, capW: 34, capH: 21, tilt: -0.08, delay: 0.48 },
+        { xNorm: 0.47, stemH: 36, capW: 21, capH: 13, tilt: 0.14, delay: 0.56 },
+        { xNorm: 0.55, stemH: 64, capW: 38, capH: 23, tilt: 0.05, delay: 0.51 },
+        { xNorm: 0.60, stemH: 34, capW: 19, capH: 12, tilt: 0.22, delay: 0.59 },
+        { xNorm: 0.68, stemH: 48, capW: 28, capH: 17, tilt: -0.10, delay: 0.55 },
+        { xNorm: 0.73, stemH: 26, capW: 15, capH: 10, tilt: 0.18, delay: 0.61 },
+      ];
+
+      const spores = Array.from({ length: 34 }, () => ({
+        xNorm: 0.24 + rand() * 0.52,
+        driftX: (rand() - 0.5) * 32,
+        riseH: 45 + rand() * 95,
+        delay: 0.72 + rand() * 0.18,
+      }));
+
+      function drawOneLineLeaf(x, y, size, rot, kind, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = "#4a2c15";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        // Single continuous stroke: stem -> left blade -> tip -> right blade -> center midrib
+        ctx.moveTo(0, size * 0.9);
+        if (kind === 1) {
+          // Lobed oak leaf
+          ctx.bezierCurveTo(-size * 0.9, size * 0.5, -size * 0.35, 0, -size * 0.85, -size * 0.35);
+          ctx.quadraticCurveTo(-size * 0.3, -size * 0.7, 0, -size);
+          ctx.quadraticCurveTo(size * 0.3, -size * 0.7, size * 0.85, -size * 0.35);
+          ctx.bezierCurveTo(size * 0.35, 0, size * 0.9, size * 0.5, 0, size * 0.6);
+        } else {
+          // Pointed birch / beech leaf
+          ctx.bezierCurveTo(-size * 0.85, size * 0.35, -size * 0.75, -size * 0.45, 0, -size);
+          ctx.bezierCurveTo(size * 0.75, -size * 0.45, size * 0.85, size * 0.35, 0, size * 0.6);
+        }
+        ctx.lineTo(0, -size * 0.72); // central vein
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawOneLineMushroom(x, baseY, stemH, capW, capH, tilt, growth) {
+        if (growth <= 0.01) return;
+        const g = Math.min(1, growth);
+        const ease = 1 - Math.pow(1 - g, 3);
+        const h = stemH * ease;
+        const cw = capW * Math.max(0.15, Math.min(1, (g - 0.15) / 0.85));
+        const ch = capH * Math.max(0.15, Math.min(1, (g - 0.15) / 0.85));
+
+        ctx.save();
+        ctx.translate(x, baseY);
+        ctx.rotate(tilt * ease);
+        ctx.strokeStyle = "#3a180d";
+        ctx.lineWidth = 1.55;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        // Soft warm wood-cap tint
+        ctx.fillStyle = "rgba(186, 134, 72, 0.22)";
+        ctx.beginPath();
+        ctx.moveTo(-cw, -h);
+        ctx.bezierCurveTo(-cw * 0.9, -h - ch * 1.15, cw * 0.9, -h - ch * 1.15, cw, -h);
+        ctx.quadraticCurveTo(0, -h + ch * 0.28, -cw, -h);
+        ctx.fill();
+
+        // Single unbroken contour: base -> left stem -> cap underside -> dome -> right cap -> right stem -> base
+        ctx.beginPath();
+        ctx.moveTo(-4.5, 2);
+        ctx.quadraticCurveTo(-3.2, -h * 0.5, -2.5, -h + 2);
+        ctx.lineTo(-cw, -h);
+        ctx.bezierCurveTo(-cw * 0.92, -h - ch * 1.18, cw * 0.92, -h - ch * 1.18, cw, -h);
+        ctx.quadraticCurveTo(0, -h + ch * 0.3, -cw * 0.88, -h + 0.5);
+        ctx.moveTo(2.5, -h + 2);
+        ctx.quadraticCurveTo(3.4, -h * 0.5, 4.8, 2);
+        ctx.stroke();
+
+        // Delicate underside gill strokes when unfurled
+        if (g > 0.55) {
+          ctx.strokeStyle = "rgba(74, 44, 21, 0.45)";
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          for (let k = -2; k <= 2; k++) {
+            ctx.moveTo(k * (cw * 0.24), -h + 1.5);
+            ctx.lineTo(k * (cw * 0.36), -h + ch * 0.18);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      const CYCLE_SEC = 15.0;
+      let paused = false;
+      let elapsed = 0;
+      let lastTs = 0;
+
+      btnToggle.addEventListener("click", () => {
+        paused = !paused;
+        btnToggle.textContent = paused ? "Play" : "Pause";
+        btnToggle.classList.toggle("active", !paused);
+      });
+      btnReplay.addEventListener("click", () => {
+        elapsed = 0;
+        paused = false;
+        btnToggle.textContent = "Pause";
+        btnToggle.classList.add("active");
+      });
+
+      function render(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.08, (ts - lastTs) / 1000);
+        lastTs = ts;
+        if (!paused) elapsed = (elapsed + dt) % CYCLE_SEC;
+        const p = elapsed / CYCLE_SEC; // 0..1 cycle progress
+
+        // Update ecological narrative caption
+        if (p < 0.26) {
+          stageTag.textContent = "STAGE I · AUTUMN LEAF FALL";
+          phaseText.textContent = "Birch and oak leaves drift down onto a storm-felled Maine nurse log…";
+        } else if (p < 0.52) {
+          stageTag.textContent = "STAGE II · MYCELIUM DECOMPOSITION";
+          phaseText.textContent = "Underground fungal hyphae branch through the leaf litter, breaking lignin and wood fibers into rich humus…";
+        } else if (p < 0.82) {
+          stageTag.textContent = "STAGE III · MUSHROOM FRUITING & REBIRTH";
+          phaseText.textContent = "Mushrooms erupt from the softened nurse log as nutrients cycle back upward into new forest life…";
+        } else {
+          stageTag.textContent = "STAGE IV · SPORE DRIFT & RENEWAL";
+          phaseText.textContent = "Microscopic spores lift on coastal air — decay turning effortlessly into tomorrow’s canopy.";
+        }
+
+        ctx.clearRect(0, 0, W, H);
+        const groundY = H * 0.64;
+        const logLeft = W * 0.20;
+        const logRight = W * 0.80;
+        const logTop = groundY - 26;
+        const logBot = groundY + 12;
+
+        // Breakdown amount: 0 before p=0.25, smoothly rises to 1 by p=0.75
+        const decay = Math.max(0, Math.min(1, (p - 0.24) / 0.48));
+        // Soft cycle reset fade at very end (0.95 -> 1.0)
+        const cycleAlpha = p > 0.94 ? Math.max(0, 1 - (p - 0.94) / 0.06) : (p < 0.04 ? p / 0.04 : 1);
+        ctx.save();
+        ctx.globalAlpha = cycleAlpha;
+
+        // 1. FOREST FLOOR HORIZON LINE (soft earthen undulating contour)
+        ctx.beginPath();
+        ctx.moveTo(0, groundY + 6);
+        for (let x = 0; x <= W; x += 24) {
+          const y = groundY + 6 + Math.sin(x * 0.014) * 5 + Math.cos(x * 0.031) * 2.5;
+          ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "rgba(74, 44, 21, 0.48)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // 2. FALLEN NURSE LOG (one-line bark & wood grain; bottom dissolves into broken humus fibers during decay!)
+        ctx.save();
+        ctx.fillStyle = `rgba(107, 68, 35, ${(0.12 - decay * 0.05).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(logLeft, logTop + 8);
+        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logTop - 6, logRight, logTop + 10);
+        ctx.quadraticCurveTo(logRight + 10, (logTop + logBot) * 0.5, logRight - 4, logBot);
+        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logBot + 5, logLeft + 4, logBot);
+        ctx.quadraticCurveTo(logLeft - 10, (logTop + logBot) * 0.5, logLeft, logTop + 8);
+        ctx.fill();
+
+        // Top silhouette of nurse log stays legible; underside breaks into dashed decomposing fibers as decay increases!
+        ctx.strokeStyle = "#3a180d";
+        ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        ctx.moveTo(logLeft + 2, logBot - 2);
+        ctx.quadraticCurveTo(logLeft - 10, (logTop + logBot) * 0.5, logLeft, logTop + 8);
+        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logTop - 6, logRight, logTop + 10);
+        ctx.quadraticCurveTo(logRight + 10, (logTop + logBot) * 0.5, logRight - 4, logBot);
+        ctx.stroke();
+
+        // Decomposing underside of log — solid at start, breaking into porous humus segments
+        ctx.save();
+        if (decay > 0.05) ctx.setLineDash([Math.max(2, 16 * (1 - decay)), 3 + decay * 9]);
+        ctx.strokeStyle = `rgba(74, 44, 21, ${(0.85 - decay * 0.45).toFixed(2)})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(logLeft + 4, logBot);
+        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logBot + 5, logRight - 4, logBot);
+        ctx.stroke();
+        ctx.restore();
+
+        // Longitudinal wood grain lines inside the nurse log softening over time
+        ctx.strokeStyle = `rgba(74, 44, 21, ${(0.46 - decay * 0.16).toFixed(2)})`;
+        ctx.lineWidth = 0.95;
+        for (let g = 0; g < 3; g++) {
+          ctx.beginPath();
+          const gy = logTop + 11 + g * 8;
+          if (decay > 0.2) ctx.setLineDash([Math.max(4, 28 * (1 - decay * 0.7)), 2 + decay * 7]);
+          ctx.moveTo(logLeft + 14, gy);
+          ctx.bezierCurveTo(W * 0.38, gy - 4 + g * 2, W * 0.62, gy + 5 - g * 2, logRight - 14, gy + 1);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // 3. UNDERGROUND SAPROTROPHIC MYCELIUM WEB (grows beneath the log & breaks down litter)
+        if (p > 0.22) {
+          ctx.save();
+          ctx.lineCap = "round";
+          for (let i = 0; i < hyphae.length; i++) {
+            const h = hyphae[i];
+            const grow = Math.max(0, Math.min(1, (p - h.delay) / 0.14));
+            if (grow <= 0) continue;
+            const x0 = h.x0 * W, y0 = h.y0 * H;
+            const cx = h.cx * W, cy = h.cy * H;
+            const x1 = h.x1 * W, y1 = h.y1 * H;
+            // Interpolate partial quadratic bezier for live growing tip
+            const gx = (1 - grow) * (1 - grow) * x0 + 2 * (1 - grow) * grow * cx + grow * grow * x1;
+            const gy = (1 - grow) * (1 - grow) * y0 + 2 * (1 - grow) * grow * cy + grow * grow * y1;
+            const mcx = x0 + (cx - x0) * grow;
+            const mcy = y0 + (cy - y0) * grow;
+
+            ctx.strokeStyle = h.depth >= 3 ? "rgba(58, 24, 13, 0.55)" : "rgba(107, 68, 35, 0.38)";
+            ctx.lineWidth = 0.55 + h.depth * 0.26;
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.quadraticCurveTo(mcx, mcy, gx, gy);
+            ctx.stroke();
+          }
+          // Fine dissolving humus particles beneath the log
+          if (decay > 0.1) {
+            ctx.fillStyle = `rgba(74, 44, 21, ${(decay * 0.34).toFixed(2)})`;
+            for (let d = 0; d < 42; d++) {
+              const dx = logLeft + ((d * 73) % Math.max(10, logRight - logLeft));
+              const dy = logBot + 2 + ((d * 29) % 34) * decay;
+              ctx.fillRect(dx, dy, 2, 2);
+            }
+          }
+          ctx.restore();
+        }
+
+        // 4. FALLING & DECOMPOSING ONE-LINE LEAVES
+        for (let i = 0; i < leaves.length; i++) {
+          const lf = leaves[i];
+          const fallP = Math.max(0, Math.min(1, (p - lf.startT) / lf.fallDur));
+          if (fallP <= 0) continue;
+          const xBase = lf.xNorm * W;
+          const landY = (xBase > logLeft && xBase < logRight ? logTop + 6 : groundY + 4) + lf.landOffY;
+          const y = -16 + (landY + 16) * (1 - Math.pow(1 - fallP, 2.2));
+          const x = xBase + Math.sin(fallP * Math.PI * lf.swayFreq + i) * lf.swayAmp * (1 - fallP * 0.75);
+          const rot = lf.rotBase + Math.sin(fallP * 6 + i) * 0.8 * (1 - fallP);
+          // Once landed and decomposition ramps up, leaves sink & dissolve gently into humus
+          const sinkY = fallP >= 1 ? decay * 10 : 0;
+          const leafAlpha = fallP >= 1 ? Math.max(0.16, 0.82 - decay * 0.62) : 0.82;
+          drawOneLineLeaf(x, y + sinkY, lf.size * (1 - (fallP >= 1 ? decay * 0.22 : 0)), rot, lf.kind, leafAlpha);
+        }
+
+        // 5. MUSHROOMS POPPING OUT OF THE TOP OF THE NURSE LOG!
+        for (let i = 0; i < mushrooms.length; i++) {
+          const m = mushrooms[i];
+          const g = Math.max(0, Math.min(1, (p - m.delay) / 0.16));
+          if (g <= 0) continue;
+          const mx = m.xNorm * W;
+          const archOffset = -6 * Math.sin(((m.xNorm - 0.2) / 0.6) * Math.PI);
+          drawOneLineMushroom(mx, logTop + 7 + archOffset, m.stemH, m.capW, m.capH, m.tilt, g);
+        }
+
+        // 6. SPORE DRIFT RISING FROM MATURE CAPS
+        if (p > 0.70) {
+          ctx.save();
+          for (let i = 0; i < spores.length; i++) {
+            const sp = spores[i];
+            const spP = Math.max(0, Math.min(1, (p - sp.delay) / 0.24));
+            if (spP <= 0) continue;
+            const sx = sp.xNorm * W + Math.sin(spP * 5 + i) * 10 + sp.driftX * spP;
+            const sy = logTop - 22 - sp.riseH * spP;
+            const a = Math.sin(spP * Math.PI) * 0.68;
+            ctx.fillStyle = `rgba(74, 44, 21, ${a.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        ctx.restore();
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
   </script>
 </body>
 </html>
