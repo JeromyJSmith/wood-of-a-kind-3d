@@ -20,5 +20,16 @@
     "sizeBytes": 1649504,
     "sizeLabel": "1.6 MB",
     "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
+  },
+  {
+    "slug": "03-mosaic-root-table",
+    "title": "Wood-Slice Mosaic Coffee Table",
+    "category": "Indoor Furnishings",
+    "subtitle": "End-grain timber mosaic top resting on an organic root base",
+    "model": "./models/03-mosaic-root-table.glb",
+    "photo": "./photos/03-mosaic-root-table.webp",
+    "sizeBytes": 1218980,
+    "sizeLabel": "1.2 MB",
+    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
   }
 ]

@@ -1152,10 +1152,50 @@
     let grainStyle = "burl"; // "burl" | "spiral"
     let grainRaf = null;
     let grainCacheSlug = null;
-    let grainField = null; // { w, h, lum: Float32Array, gx: Float32Array, gy: Float32Array, cx, cy }
+    let grainField = null;
+    let precomputedGrain = null; // loaded from ./grain/<slug>.json when available
     let burlSnapshots = []; // array of Float32Array [x0,y0,x1,y1,...]
     let spiralPoints = [];  // array of [x, y]
     let currentDrawnPts = null; // latest rendered polyline for SVG export
+
+    function drawPrecomputedFrame(data, frameIdx) {
+      const idx = Math.max(0, Math.min(data.frames.length - 1, frameIdx));
+      const raw = data.frames[idx];
+      const W = 900, H = 900;
+      const pad = 28;
+      const sc = Math.min((W - pad * 2) / data.width, (H - pad * 2) / data.height);
+      const ox = (W - data.width * sc) * 0.5;
+      const oy = (H - data.height * sc) * 0.5;
+      const invQ = 1.0 / data.scale;
+      const pts = new Float32Array(raw.length);
+      for (let i = 0; i < raw.length; i += 2) {
+        pts[i] = ox + raw[i] * invQ * sc;
+        pts[i + 1] = oy + raw[i + 1] * invQ * sc;
+      }
+      const lw = Math.max(1.05, data.inkWidth * sc);
+      drawSinglePolyline(pts, true, lw);
+      grainBadge.textContent = `Unbroken Line · ${ (raw.length / 2).toLocaleString() } pts · 0 Crossings`;
+    }
+
+    function playPrecomputedGrain(data) {
+      stopGrainAnim();
+      let f = 0;
+      let lastTs = 0;
+      function tick(ts) {
+        if (!lastTs || ts - lastTs >= 65) {
+          lastTs = ts;
+          drawPrecomputedFrame(data, f);
+          grainSlider.value = String(Math.round((f / Math.max(1, data.frames.length - 1)) * 100));
+          f++;
+        }
+        if (f < data.frames.length) {
+          grainRaf = requestAnimationFrame(tick);
+        } else {
+          grainRaf = null;
+        }
+      }
+      grainRaf = requestAnimationFrame(tick);
+    }
 
     function stopGrainAnim() {
       if (grainRaf) {
@@ -1487,8 +1527,28 @@
     async function startGrainForActivePiece(forceRestart = false) {
       const piece = pieces.find(p => p.slug === activeSlug) || pieces[0];
       if (!piece) return;
-      if (grainCacheSlug !== piece.slug || !grainField) {
+      if (grainCacheSlug !== piece.slug) {
         grainCacheSlug = piece.slug;
+        grainField = null;
+        precomputedGrain = null;
+        burlSnapshots = [];
+        spiralPoints = [];
+        forceRestart = true;
+        // Try high-precision precomputed Unbroken Line JSON first
+        try {
+          const resp = await fetch(`./grain/${piece.slug}.json`);
+          if (resp.ok) precomputedGrain = await resp.json();
+        } catch (_) {}
+      }
+      if (grainStyle === "burl" && precomputedGrain) {
+        if (forceRestart) playPrecomputedGrain(precomputedGrain);
+        else {
+          const idx = Math.round((Number(grainSlider.value) / 100) * (precomputedGrain.frames.length - 1));
+          drawPrecomputedFrame(precomputedGrain, idx);
+        }
+        return;
+      }
+      if (!grainField) {
         grainField = await loadLuminanceField(piece.photo);
         forceRestart = true;
       }
@@ -1504,7 +1564,10 @@
     grainSlider.addEventListener("input", () => {
       stopGrainAnim();
       const t = Number(grainSlider.value) / 100;
-      if (grainStyle === "burl" && burlSnapshots.length > 0) {
+      if (grainStyle === "burl" && precomputedGrain) {
+        const idx = Math.round(t * (precomputedGrain.frames.length - 1));
+        drawPrecomputedFrame(precomputedGrain, idx);
+      } else if (grainStyle === "burl" && burlSnapshots.length > 0) {
         const idx = Math.min(burlSnapshots.length - 1, Math.round(t * (burlSnapshots.length - 1)));
         drawSinglePolyline(burlSnapshots[idx], true, 1.55);
       } else if (grainStyle === "spiral" && spiralPoints.length > 4) {
