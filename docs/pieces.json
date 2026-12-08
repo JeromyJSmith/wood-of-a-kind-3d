@@ -192,13 +192,13 @@
     ],
     "dimensions": "32\" W \u00d7 10\" D \u00d7 22\" H",
     "shipping": "Insured Studio Parcel",
-    "has3d": false,
+    "has3d": true,
     "hasGrain": true,
-    "model": null,
+    "model": "./models/09-branch-floating-shelf.glb",
     "photo": "./photos/09-branch-floating-shelf.webp",
-    "sizeBytes": 0,
-    "sizeLabel": "Carving 3D\u2026",
-    "pipelineLabel": "Unbroken Line Ready"
+    "sizeBytes": 865124,
+    "sizeLabel": "844 KB",
+    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
   },
   {
     "slug": "10-corner-display-desk",
