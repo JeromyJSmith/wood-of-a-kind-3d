@@ -5,7 +5,7 @@ catalog/*.css
 catalog/*.png
 catalog/previews/
 catalog/previews_more/
-models/
+/models/
 *.webp
 !site/assets/*.webp
 !site/photos/*.webp
