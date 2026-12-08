@@ -170,13 +170,13 @@
     ],
     "dimensions": "38\" W \u00d7 12\" D \u00d7 6\" H",
     "shipping": "Insured Studio Parcel",
-    "has3d": false,
+    "has3d": true,
     "hasGrain": true,
-    "model": null,
+    "model": "./models/08-burl-bowl-board.glb",
     "photo": "./photos/08-burl-bowl-board.webp",
-    "sizeBytes": 0,
-    "sizeLabel": "Carving 3D\u2026",
-    "pipelineLabel": "Unbroken Line Ready"
+    "sizeBytes": 586972,
+    "sizeLabel": "573 KB",
+    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
   },
   {
     "slug": "09-branch-floating-shelf",
