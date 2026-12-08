@@ -57,7 +57,7 @@ def main():
     ap.add_argument("--slugs", nargs="*", help="Optional subset of slugs to process")
     ap.add_argument("--pipeline-type", default=None, choices=["512", "1024_cascade"])
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--decimation-target", type=int, default=75000)
+    ap.add_argument("--decimation-target", type=int, default=45000)
     ap.add_argument("--texture-size", type=int, default=1024)
     ap.add_argument("--web-tex-size", type=int, default=1024)
     ap.add_argument("--force", action="store_true")

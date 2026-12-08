@@ -9,5 +9,16 @@
     "sizeBytes": 2097840,
     "sizeLabel": "2.0 MB",
     "pipelineLabel": "TRELLIS.2 1024 \u00b7 PBR"
+  },
+  {
+    "slug": "02-kings-throne",
+    "title": "King's Throne",
+    "category": "Indoor Furnishings",
+    "subtitle": "Sculptural driftwood & live-edge slab throne chair",
+    "model": "./models/02-kings-throne.glb",
+    "photo": "./photos/02-kings-throne.webp",
+    "sizeBytes": 1649504,
+    "sizeLabel": "1.6 MB",
+    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
   }
 ]

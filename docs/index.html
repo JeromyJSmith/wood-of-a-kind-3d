@@ -42,6 +42,23 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Keyframes for alternating counter-rotating organic tree rings */
+    @keyframes ring-cw {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes ring-ccw {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+    .ring-spin-cw  { transform-box: view-box; transform-origin: 200px 200px; animation: ring-cw  var(--dur, 24s) linear infinite; }
+    .ring-spin-ccw { transform-box: view-box; transform-origin: 200px 200px; animation: ring-ccw var(--dur, 28s) linear infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring-spin-cw, .ring-spin-ccw { animation: none !important; }
     }
 
     /* Navigation — mirrors woodofakind.com */
@@ -118,14 +135,29 @@
       margin: 0 auto;
       padding: clamp(28px, 4vw, 52px) clamp(16px, 4vw, 44px) 72px;
       flex: 1;
+      position: relative;
     }
 
-    /* Page Header */
+    /* Hero Header with subtle wireframe tree-ring watermark behind */
     .hero-header {
+      position: relative;
       text-align: center;
-      max-width: 700px;
-      margin: 0 auto clamp(24px, 3vw, 38px);
+      max-width: 720px;
+      margin: 0 auto clamp(26px, 3.2vw, 42px);
+      padding: 12px 0;
     }
+    .hero-rings-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(500px, 88vw);
+      height: min(500px, 88vw);
+      transform: translate(-50%, -52%);
+      opacity: 0.075;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-header > *:not(.hero-rings-bg) { position: relative; z-index: 1; }
     .eyebrow {
       font-family: var(--font-ui);
       font-size: 10px;
@@ -159,6 +191,7 @@
       overflow: hidden;
       margin-bottom: clamp(44px, 6vw, 72px);
       box-shadow: 0 28px 60px -36px rgba(58, 24, 13, 0.28);
+      z-index: 2;
     }
     .stage-topbar {
       display: flex;
@@ -168,7 +201,7 @@
       gap: 12px;
       padding: 14px 20px;
       border-bottom: 1px solid var(--border);
-      background: rgba(252, 251, 248, 0.72);
+      background: rgba(252, 251, 248, 0.78);
     }
     .stage-piece-meta {
       display: flex;
@@ -241,13 +274,89 @@
       border-left: 1px solid var(--border);
     }
 
+    /* Subtle wireframe tree-ring backdrop inside 3D pane */
+    .stage-rings-ambient {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(560px, 92%);
+      height: min(560px, 92%);
+      transform: translate(-50%, -50%);
+      opacity: 0.065;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.35s ease;
+    }
+    .stage-rings-ambient.hidden { opacity: 0; }
+
     model-viewer {
+      position: relative;
+      z-index: 2;
       width: 100%;
       height: 100%;
       --poster-color: transparent;
-      --progress-bar-color: #4a2c15;
-      --progress-bar-height: 2px;
+      --progress-bar-color: transparent;
+      --progress-bar-height: 0px;
       outline: none;
+    }
+
+    /* Counter-rotating wireframe tree-ring + thick outer bark loading overlay */
+    .ring-loader-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at 50% 46%, rgba(252, 251, 248, 0.94) 0%, rgba(249, 246, 240, 0.92) 65%, rgba(241, 234, 223, 0.94) 100%);
+      backdrop-filter: blur(4px);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+      pointer-events: none;
+    }
+    .ring-loader-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .ring-loader-svg-wrap {
+      width: clamp(168px, 24vw, 228px);
+      height: clamp(168px, 24vw, 228px);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .ring-loader-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .ring-loader-pct {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-deep);
+      background: rgba(252, 251, 248, 0.88);
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+    .ring-loader-caption {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+    .ring-loader-sub {
+      font-family: var(--font-ui);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: -8px;
     }
 
     .pane-photo {
@@ -343,7 +452,7 @@
       gap: 12px;
       padding: 15px 20px;
       border-top: 1px solid var(--border);
-      background: rgba(252, 251, 248, 0.72);
+      background: rgba(252, 251, 248, 0.78);
     }
     .stage-subtitle {
       font-family: var(--font-editorial);
@@ -497,15 +606,25 @@
       border-color: var(--ink);
     }
 
-    /* Footer */
+    /* Footer with small wireframe tree-ring emblem */
     footer.site-footer {
       border-top: 1px solid var(--border);
-      padding: 28px clamp(18px, 4vw, 48px);
+      padding: 32px clamp(18px, 4vw, 48px);
       text-align: center;
       background: var(--surface);
       color: var(--ink-muted);
       font-size: 12px;
       line-height: 1.8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-ring-emblem {
+      width: 58px;
+      height: 58px;
+      opacity: 0.52;
+      margin-bottom: 4px;
     }
     .footer-brand {
       font-family: var(--font-display);
@@ -523,7 +642,7 @@
       font-size: 10px;
       letter-spacing: 0.1em;
       color: var(--ink-soft);
-      margin-top: 6px;
+      margin-top: 2px;
     }
 
     @media (max-width: 900px) {
@@ -557,6 +676,7 @@
 
   <main id="top">
     <header class="hero-header">
+      <div class="hero-rings-bg" id="hero-rings-bg" aria-hidden="true"></div>
       <div class="eyebrow">Mount Desert Island, Maine · Interactive 3D Collection</div>
       <h1>Works in Three Dimensions</h1>
       <p>Handcrafted furnishings, burls, and sculptural carvings by Tommy Lyle — drag to orbit, scroll to zoom, or compare beside the studio photograph.</p>
@@ -577,8 +697,18 @@
 
       <div class="stage-viewport model-only" id="stage-viewport">
         <div class="pane-3d">
+          <div class="stage-rings-ambient" id="stage-rings-ambient" aria-hidden="true"></div>
           <span class="pane-label">Interactive 3D · PBR</span>
           <span class="orbit-hint">Drag to Orbit · Scroll to Zoom</span>
+
+          <div class="ring-loader-overlay" id="ring-loader" aria-live="polite">
+            <div class="ring-loader-svg-wrap" id="loader-rings-slot">
+              <span class="ring-loader-pct" id="loader-pct">0%</span>
+            </div>
+            <div class="ring-loader-caption">Reading the grain…</div>
+            <div class="ring-loader-sub">Loading Interactive 3D Mesh</div>
+          </div>
+
           <model-viewer
             id="viewer"
             camera-controls
@@ -602,6 +732,7 @@
           <div class="stage-controls">
             <button class="ctrl-btn active" id="btn-rotate" type="button">Auto-Rotate</button>
             <button class="ctrl-btn" id="btn-lighting" type="button">Light: Gallery</button>
+            <button class="ctrl-btn active" id="btn-rings" type="button">Rings</button>
             <button class="ctrl-btn" id="btn-reset" type="button">Reset View</button>
             <button class="ctrl-btn" id="btn-fullscreen" type="button">Fullscreen</button>
           </div>
@@ -630,16 +761,193 @@
   </main>
 
   <footer class="site-footer">
+    <div class="footer-ring-emblem" id="footer-rings-emblem" aria-hidden="true"></div>
     <div class="footer-brand">© Wood of a Kind · 2026</div>
     <div class="footer-note">Based in Mount Desert Island, Maine. Studio visits by appointment.</div>
     <div class="footer-tech">Interactive 3D preview · Draco + WebP PBR glTF 2.0 · Reconstructed with TRELLIS.2 &amp; DINOv3</div>
   </footer>
 
   <script>
+    /* =========================================================================
+       Procedural Organic Wireframe Tree-Ring + Thick Furrowed Bark Generator
+       Each concentric annual ring rotates in alternating directions (CW / CCW).
+       ========================================================================= */
+    function buildTreeRingsSVG({
+      variant = "loader", // "loader" | "ambient" | "emblem"
+      seed = 17,
+      speedScale = 1.0,
+    } = {}) {
+      const NS = "http://www.w3.org/2000/svg";
+      const cx = 200, cy = 200;
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 400 400");
+      svg.setAttribute("fill", "none");
+
+      // Deterministic pseudo-random helper
+      let s = seed;
+      const rand = () => {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+
+      // Organic closed-loop path using multi-harmonic radial perturbations
+      function organicPath(baseR, amp, phases, steps = 112, barkRidge = false) {
+        const pts = [];
+        for (let i = 0; i < steps; i++) {
+          const t = (i / steps) * Math.PI * 2;
+          let r = baseR
+            + Math.sin(t * 2 + phases[0]) * amp * 0.52
+            + Math.cos(t * 3 + phases[1]) * amp * 0.38
+            + Math.sin(t * 5 + phases[2]) * amp * 0.22
+            + Math.cos(t * 7 + phases[3]) * amp * 0.14;
+          if (barkRidge) {
+            // Deep organic bark furrows & knobby plates around the outer rim
+            const notch = Math.sin(t * 17 + phases[0]) * 3.8
+              + Math.cos(t * 29 + phases[2]) * 2.6
+              + Math.sin(t * 43 + phases[3]) * 1.4;
+            r += notch;
+          }
+          pts.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r]);
+        }
+        let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) {
+          d += ` L ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
+        }
+        return d + " Z";
+      }
+
+      const basePhases = [0.6, 1.9, 3.1, 4.7].map(p => p + rand() * 1.4);
+
+      // 1. THICK OUTER BARK COLLAR (slowest counter-clockwise drift)
+      const barkGroup = document.createElementNS(NS, "g");
+      barkGroup.setAttribute("class", "ring-spin-ccw");
+      barkGroup.style.setProperty("--dur", `${(68 * speedScale).toFixed(1)}s`);
+
+      const outerBarkR = 176;
+      const innerBarkR = 152;
+      const outerBarkD = organicPath(outerBarkR, 7.5, basePhases, 160, true);
+      const innerBarkD = organicPath(innerBarkR, 6.2, basePhases, 128, false);
+
+      // Compound thick bark silhouette (even-odd cutout) filled subtly + wireframe ridge strokes
+      const barkFill = document.createElementNS(NS, "path");
+      barkFill.setAttribute("d", `${outerBarkD} ${innerBarkD}`);
+      barkFill.setAttribute("fill", variant === "loader" ? "rgba(58, 24, 13, 0.16)" : "rgba(58, 24, 13, 0.22)");
+      barkFill.setAttribute("fill-rule", "evenodd");
+      barkFill.setAttribute("stroke", "#3a180d");
+      barkFill.setAttribute("stroke-width", variant === "emblem" ? "3.2" : "2.4");
+      barkFill.setAttribute("stroke-linejoin", "round");
+      barkGroup.appendChild(barkFill);
+
+      // Mid-bark wireframe contour + rugged bark fissure struts connecting outer & inner bark
+      const midBark = document.createElementNS(NS, "path");
+      midBark.setAttribute("d", organicPath(164, 6.8, basePhases.map(p => p + 0.15), 140, true));
+      midBark.setAttribute("stroke", "#4a2c15");
+      midBark.setAttribute("stroke-width", "1.1");
+      midBark.setAttribute("stroke-dasharray", "6 4 2 4");
+      midBark.setAttribute("opacity", "0.75");
+      barkGroup.appendChild(midBark);
+
+      const fissures = 38;
+      for (let i = 0; i < fissures; i++) {
+        const t = (i / fissures) * Math.PI * 2 + (rand() - 0.5) * 0.08;
+        const rIn = innerBarkR - 1 + Math.sin(t * 3 + basePhases[1]) * 3.0;
+        const rOut = outerBarkR + 1 + Math.sin(t * 2 + basePhases[0]) * 3.5 + (i % 3 === 0 ? 3 : -1);
+        const line = document.createElementNS(NS, "line");
+        line.setAttribute("x1", (cx + Math.cos(t) * rIn).toFixed(1));
+        line.setAttribute("y1", (cy + Math.sin(t) * rIn).toFixed(1));
+        line.setAttribute("x2", (cx + Math.cos(t + 0.03) * rOut).toFixed(1));
+        line.setAttribute("y2", (cy + Math.sin(t + 0.03) * rOut).toFixed(1));
+        line.setAttribute("stroke", "#3a180d");
+        line.setAttribute("stroke-width", i % 2 === 0 ? "1.6" : "0.85");
+        line.setAttribute("opacity", i % 2 === 0 ? "0.72" : "0.42");
+        barkGroup.appendChild(line);
+      }
+      svg.appendChild(barkGroup);
+
+      // 2. CONCENTRIC WIREFRAME ANNUAL GROWTH RINGS (alternating CW / CCW!)
+      const ringRadii = [138, 121, 105, 88, 72, 56, 40, 25];
+      ringRadii.forEach((rad, idx) => {
+        const g = document.createElementNS(NS, "g");
+        const isCW = idx % 2 === 0;
+        g.setAttribute("class", isCW ? "ring-spin-cw" : "ring-spin-ccw");
+        // Faster toward inner rings, slower toward outer bark, alternating directions
+        const baseDur = variant === "loader" ? (10 + idx * 3.4) : (26 + idx * 7.5);
+        g.style.setProperty("--dur", `${(baseDur * speedScale).toFixed(1)}s`);
+
+        const ph = basePhases.map((p, k) => p + idx * 0.27 + k * 0.11);
+        const amp = Math.max(2.2, rad * 0.052);
+        const pathD = organicPath(rad, amp, ph, 104, false);
+
+        // Primary annual growth ring
+        const ring = document.createElementNS(NS, "path");
+        ring.setAttribute("d", pathD);
+        ring.setAttribute("stroke", idx % 2 === 0 ? "#4a2c15" : "#6b4423");
+        ring.setAttribute("stroke-width", idx === 0 ? "1.6" : (idx % 3 === 0 ? "1.35" : "0.95"));
+        ring.setAttribute("opacity", (0.85 - idx * 0.04).toFixed(2));
+        if (idx % 3 === 2) {
+          ring.setAttribute("stroke-dasharray", "16 4 5 3");
+        }
+        g.appendChild(ring);
+
+        // Wireframe vertex ticks / medullary ray notches along each ring
+        const tickCount = Math.max(6, Math.round(rad / 11));
+        for (let j = 0; j < tickCount; j++) {
+          const t = (j / tickCount) * Math.PI * 2 + idx * 0.4;
+          const r1 = rad - 2.6;
+          const r2 = rad + 2.6;
+          const tick = document.createElementNS(NS, "line");
+          tick.setAttribute("x1", (cx + Math.cos(t) * r1).toFixed(1));
+          tick.setAttribute("y1", (cy + Math.sin(t) * r1).toFixed(1));
+          tick.setAttribute("x2", (cx + Math.cos(t) * r2).toFixed(1));
+          tick.setAttribute("y2", (cy + Math.sin(t) * r2).toFixed(1));
+          tick.setAttribute("stroke", "#4a2c15");
+          tick.setAttribute("stroke-width", "0.7");
+          tick.setAttribute("opacity", "0.42");
+          g.appendChild(tick);
+        }
+
+        svg.appendChild(g);
+      });
+
+      // 3. RADIAL WOOD CHECKS (hairline cracks from heartwood pith, gently turning)
+      const raysGroup = document.createElementNS(NS, "g");
+      raysGroup.setAttribute("class", "ring-spin-cw");
+      raysGroup.style.setProperty("--dur", `${(48 * speedScale).toFixed(1)}s`);
+      const checkAngles = [0.42, 2.38, 4.15, 5.52];
+      checkAngles.forEach((a, i) => {
+        const rStart = 18 + i * 4;
+        const rEnd = 110 + (i % 2) * 32;
+        const crack = document.createElementNS(NS, "path");
+        const x1 = cx + Math.cos(a) * rStart;
+        const y1 = cy + Math.sin(a) * rStart;
+        const xm = cx + Math.cos(a + 0.04) * ((rStart + rEnd) * 0.5);
+        const ym = cy + Math.sin(a + 0.04) * ((rStart + rEnd) * 0.5);
+        const x2 = cx + Math.cos(a - 0.02) * rEnd;
+        const y2 = cy + Math.sin(a - 0.02) * rEnd;
+        crack.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${xm.toFixed(1)} ${ym.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+        crack.setAttribute("stroke", "#3a180d");
+        crack.setAttribute("stroke-width", "0.85");
+        crack.setAttribute("opacity", "0.38");
+        raysGroup.appendChild(crack);
+      });
+      svg.appendChild(raysGroup);
+
+      return svg;
+    }
+
+    // Mount bespoke tree-ring SVGs
+    document.getElementById("loader-rings-slot").prepend(buildTreeRingsSVG({ variant: "loader", seed: 42, speedScale: 0.72 }));
+    document.getElementById("hero-rings-bg").appendChild(buildTreeRingsSVG({ variant: "ambient", seed: 11, speedScale: 1.5 }));
+    document.getElementById("stage-rings-ambient").appendChild(buildTreeRingsSVG({ variant: "ambient", seed: 29, speedScale: 1.7 }));
+    document.getElementById("footer-rings-emblem").appendChild(buildTreeRingsSVG({ variant: "emblem", seed: 73, speedScale: 1.4 }));
+
+    /* =========================================================================
+       Interactive Gallery & Model-Viewer Controller
+       ========================================================================= */
     const LIGHTING_PRESETS = [
-      { label: "Gallery", exposure: 1.06, shadow: 0.85, bg: "radial-gradient(circle at 50% 42%, #ffffff 0%, #f9f6f0 58%, #f1eadf 100%)" },
-      { label: "Warm Studio", exposure: 1.18, shadow: 1.0, bg: "radial-gradient(circle at 50% 38%, #fffaf0 0%, #f5ead6 60%, #e8d8be 100%)" },
-      { label: "Dark Showcase", exposure: 0.98, shadow: 1.15, bg: "radial-gradient(circle at 50% 45%, #3a2b20 0%, #231810 62%, #150e09 100%)" },
+      { label: "Gallery", exposure: 1.06, shadow: 0.85, bg: "radial-gradient(circle at 50% 42%, #ffffff 0%, #f9f6f0 58%, #f1eadf 100%)", dark: false },
+      { label: "Warm Studio", exposure: 1.18, shadow: 1.0, bg: "radial-gradient(circle at 50% 38%, #fffaf0 0%, #f5ead6 60%, #e8d8be 100%)", dark: false },
+      { label: "Dark Showcase", exposure: 0.98, shadow: 1.15, bg: "radial-gradient(circle at 50% 45%, #3a2b20 0%, #231810 62%, #150e09 100%)", dark: true },
     ];
 
     let pieces = [];
@@ -657,10 +965,33 @@
     const elDownload = document.getElementById("download-glb");
     const elGrid = document.getElementById("works-grid");
     const elTabs = document.getElementById("category-tabs");
+    const elLoader = document.getElementById("ring-loader");
+    const elLoaderPct = document.getElementById("loader-pct");
+    const elAmbientRings = document.getElementById("stage-rings-ambient");
+
+    function showLoader() {
+      elLoaderPct.textContent = "0%";
+      elLoader.classList.remove("is-hidden");
+    }
+    function hideLoader() {
+      elLoaderPct.textContent = "100%";
+      setTimeout(() => elLoader.classList.add("is-hidden"), 220);
+    }
+
+    viewer.addEventListener("progress", (ev) => {
+      const pct = Math.round((ev.detail?.totalProgress ?? 0) * 100);
+      elLoaderPct.textContent = `${pct}%`;
+      if (pct >= 100) hideLoader();
+    });
+    viewer.addEventListener("load", hideLoader);
+    viewer.addEventListener("error", () => {
+      elLoaderPct.textContent = "ERR";
+    });
 
     function selectPiece(slug, scrollToStage = false) {
       const piece = pieces.find(p => p.slug === slug) || pieces[0];
       if (!piece) return;
+      const changed = activeSlug !== piece.slug;
       activeSlug = piece.slug;
 
       elCat.textContent = piece.category;
@@ -672,8 +1003,10 @@
       elDownload.href = piece.model;
       elDownload.download = `${piece.slug}.glb`;
 
-      viewer.poster = piece.photo;
-      viewer.src = piece.model;
+      if (changed) {
+        showLoader();
+        viewer.src = piece.model;
+      }
       viewer.alt = `3D model of ${piece.title} by Tommy Lyle`;
       viewer.cameraOrbit = "auto auto auto";
       viewer.fieldOfView = "auto";
@@ -754,6 +1087,13 @@
       btnRotate.classList.toggle("active", on);
     });
 
+    // Ambient tree-ring backdrop toggle
+    const btnRings = document.getElementById("btn-rings");
+    btnRings.addEventListener("click", () => {
+      const hidden = elAmbientRings.classList.toggle("hidden");
+      btnRings.classList.toggle("active", !hidden);
+    });
+
     // Lighting preset cycle
     const btnLighting = document.getElementById("btn-lighting");
     btnLighting.addEventListener("click", () => {
@@ -762,6 +1102,7 @@
       viewer.exposure = p.exposure;
       viewer.shadowIntensity = p.shadow;
       viewport.style.background = p.bg;
+      elAmbientRings.style.filter = p.dark ? "invert(0.85) sepia(0.25)" : "none";
       btnLighting.textContent = `Light: ${p.label}`;
     });
 
