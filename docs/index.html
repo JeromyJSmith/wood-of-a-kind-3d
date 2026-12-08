@@ -261,14 +261,48 @@
     .stage-viewport.split-mode {
       grid-template-columns: 1fr 1fr;
     }
-    .stage-viewport.photo-only .pane-3d { display: none; }
-    .stage-viewport.model-only .pane-photo { display: none; }
+    .stage-viewport.photo-only .pane-3d,
+    .stage-viewport.photo-only .pane-grain { display: none; }
+    .stage-viewport.model-only .pane-photo,
+    .stage-viewport.model-only .pane-grain { display: none; }
+    .stage-viewport.split-mode .pane-grain { display: none; }
+    .stage-viewport.grain-only .pane-3d,
+    .stage-viewport.grain-only .pane-photo { display: none; }
 
-    .pane-3d, .pane-photo {
+    .pane-3d, .pane-photo, .pane-grain {
       position: relative;
       width: 100%;
       height: 100%;
       overflow: hidden;
+    }
+    .pane-grain {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 46%, #fcfbf8 0%, #f9f6f0 68%, #f1eadf 100%);
+      padding: 18px 18px 66px;
+    }
+    #grain-canvas {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+    }
+    .grain-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+    .grain-slider-wrap input[type="range"] {
+      width: 110px;
+      accent-color: #4a2c15;
+      cursor: pointer;
     }
     .stage-viewport.split-mode .pane-photo {
       border-left: 1px solid var(--border);
@@ -692,6 +726,7 @@
           <button class="mode-pill active" data-mode="model-only" role="tab" aria-selected="true">3D Model</button>
           <button class="mode-pill" data-mode="split-mode" role="tab" aria-selected="false">Side by Side</button>
           <button class="mode-pill" data-mode="photo-only" role="tab" aria-selected="false">Studio Photo</button>
+          <button class="mode-pill" data-mode="grain-only" role="tab" aria-selected="false">One-Line Grain</button>
         </div>
       </div>
 
@@ -741,6 +776,20 @@
         <div class="pane-photo">
           <span class="pane-label">Original Studio Photograph</span>
           <img id="active-photo" src="" alt="Original studio photograph" />
+        </div>
+
+        <div class="pane-grain">
+          <span class="pane-label" id="grain-badge">One Continuous Line · Burl Growth</span>
+          <canvas id="grain-canvas" width="900" height="900"></canvas>
+          <div class="stage-controls">
+            <button class="ctrl-btn active" id="btn-grain-style" type="button">Style: Burl Growth</button>
+            <div class="grain-slider-wrap">
+              <span>GROWTH</span>
+              <input type="range" id="grain-slider" min="0" max="100" value="100" />
+            </div>
+            <button class="ctrl-btn" id="btn-grain-replay" type="button">Replay</button>
+            <button class="ctrl-btn" id="btn-grain-svg" type="button">Export SVG</button>
+          </div>
         </div>
       </div>
 
@@ -1006,6 +1055,9 @@
       if (changed) {
         showLoader();
         viewer.src = piece.model;
+        if (currentViewMode === "grain-only") {
+          startGrainForActivePiece(true);
+        }
       }
       viewer.alt = `3D model of ${piece.title} by Tommy Lyle`;
       viewer.cameraOrbit = "auto auto auto";
@@ -1065,6 +1117,7 @@
     }
 
     // View mode pills
+    let currentViewMode = "model-only";
     document.querySelectorAll(".mode-pill").forEach(pill => {
       pill.addEventListener("click", () => {
         document.querySelectorAll(".mode-pill").forEach(p => {
@@ -1073,9 +1126,417 @@
         });
         pill.classList.add("active");
         pill.setAttribute("aria-selected", "true");
-        viewport.classList.remove("model-only", "split-mode", "photo-only");
-        viewport.classList.add(pill.dataset.mode);
+        currentViewMode = pill.dataset.mode;
+        viewport.classList.remove("model-only", "split-mode", "photo-only", "grain-only");
+        viewport.classList.add(currentViewMode);
+        if (currentViewMode === "grain-only") {
+          startGrainForActivePiece();
+        } else {
+          stopGrainAnim();
+        }
       });
+    });
+
+    /* =========================================================================
+       One-Line Grain Engine — Differential Burl Growth & Tree-Ring Spiral
+       Draws any Wood of a Kind piece out of ONE continuous non-crossing line.
+       ========================================================================= */
+    const grainCanvas = document.getElementById("grain-canvas");
+    const grainCtx = grainCanvas.getContext("2d");
+    const grainSlider = document.getElementById("grain-slider");
+    const grainBadge = document.getElementById("grain-badge");
+    const btnGrainStyle = document.getElementById("btn-grain-style");
+    const btnGrainReplay = document.getElementById("btn-grain-replay");
+    const btnGrainSvg = document.getElementById("btn-grain-svg");
+
+    let grainStyle = "burl"; // "burl" | "spiral"
+    let grainRaf = null;
+    let grainCacheSlug = null;
+    let grainField = null; // { w, h, lum: Float32Array, gx: Float32Array, gy: Float32Array, cx, cy }
+    let burlSnapshots = []; // array of Float32Array [x0,y0,x1,y1,...]
+    let spiralPoints = [];  // array of [x, y]
+    let currentDrawnPts = null; // latest rendered polyline for SVG export
+
+    function stopGrainAnim() {
+      if (grainRaf) {
+        cancelAnimationFrame(grainRaf);
+        grainRaf = null;
+      }
+    }
+
+    function loadLuminanceField(photoUrl) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const S = 240;
+          const off = document.createElement("canvas");
+          off.width = S; off.height = S;
+          const octx = off.getContext("2d");
+          octx.fillStyle = "#ffffff";
+          octx.fillRect(0, 0, S, S);
+          const pad = S * 0.08;
+          const maxD = S - pad * 2;
+          const scale = Math.min(maxD / img.naturalWidth, maxD / img.naturalHeight);
+          const dw = img.naturalWidth * scale;
+          const dh = img.naturalHeight * scale;
+          octx.drawImage(img, (S - dw) / 2, (S - dh) / 2, dw, dh);
+          const data = octx.getImageData(0, 0, S, S).data;
+          const raw = new Float32Array(S * S);
+          for (let i = 0; i < S * S; i++) {
+            raw[i] = (0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2]) / 255;
+          }
+          // Gentle 1-pass box blur to smooth gradient guidance
+          const lum = new Float32Array(S * S);
+          for (let y = 0; y < S; y++) {
+            for (let x = 0; x < S; x++) {
+              let sum = 0, cnt = 0;
+              for (let dy = -1; dy <= 1; dy++) {
+                const yy = y + dy;
+                if (yy < 0 || yy >= S) continue;
+                for (let dx = -1; dx <= 1; dx++) {
+                  const xx = x + dx;
+                  if (xx < 0 || xx >= S) continue;
+                  sum += raw[yy * S + xx];
+                  cnt++;
+                }
+              }
+              lum[y * S + x] = sum / cnt;
+            }
+          }
+          // Foreground centroid & darkness gradient
+          let sx = 0, sy = 0, sw = 0;
+          const gx = new Float32Array(S * S);
+          const gy = new Float32Array(S * S);
+          for (let y = 1; y < S - 1; y++) {
+            for (let x = 1; x < S - 1; x++) {
+              const i = y * S + x;
+              const dark = Math.max(0, 0.91 - lum[i]);
+              if (dark > 0.04) { sx += x * dark; sy += y * dark; sw += dark; }
+              gx[i] = (lum[i - 1] - lum[i + 1]) * 0.5; // points toward darker pixels
+              gy[i] = (lum[i - S] - lum[i + S]) * 0.5;
+            }
+          }
+          const cx = sw > 0 ? (sx / sw) / S * 900 : 450;
+          const cy = sw > 0 ? (sy / sw) / S * 900 : 450;
+          resolve({ w: S, h: S, lum, gx, gy, cx, cy });
+        };
+        img.onerror = reject;
+        img.src = photoUrl;
+      });
+    }
+
+    function sampleField(field, x, y) {
+      const fx = Math.max(1, Math.min(field.w - 2, (x / 900) * field.w));
+      const fy = Math.max(1, Math.min(field.h - 2, (y / 900) * field.h));
+      const ix = fx | 0, iy = fy | 0;
+      const idx = iy * field.w + ix;
+      return { l: field.lum[idx], gx: field.gx[idx], gy: field.gy[idx] };
+    }
+
+    function drawSinglePolyline(pts, closed = true, strokeW = 1.65) {
+      const W = 900, H = 900;
+      grainCtx.clearRect(0, 0, W, H);
+      if (!pts || pts.length < 4) return;
+      currentDrawnPts = { pts, closed };
+
+      grainCtx.save();
+      grainCtx.strokeStyle = "#3a180d";
+      grainCtx.lineWidth = strokeW;
+      grainCtx.lineCap = "round";
+      grainCtx.lineJoin = "round";
+      grainCtx.beginPath();
+
+      const n = pts.length / 2;
+      if (closed && n >= 3) {
+        const x0 = (pts[(n - 1) * 2] + pts[0]) * 0.5;
+        const y0 = (pts[(n - 1) * 2 + 1] + pts[1]) * 0.5;
+        grainCtx.moveTo(x0, y0);
+        for (let i = 0; i < n; i++) {
+          const ni = (i + 1) % n;
+          const px = pts[i * 2], py = pts[i * 2 + 1];
+          const mx = (px + pts[ni * 2]) * 0.5;
+          const my = (py + pts[ni * 2 + 1]) * 0.5;
+          grainCtx.quadraticCurveTo(px, py, mx, my);
+        }
+        grainCtx.closePath();
+      } else {
+        grainCtx.moveTo(pts[0], pts[1]);
+        for (let i = 1; i < n - 1; i++) {
+          const px = pts[i * 2], py = pts[i * 2 + 1];
+          const mx = (px + pts[(i + 1) * 2]) * 0.5;
+          const my = (py + pts[(i + 1) * 2 + 1]) * 0.5;
+          grainCtx.quadraticCurveTo(px, py, mx, my);
+        }
+        grainCtx.lineTo(pts[(n - 1) * 2], pts[(n - 1) * 2 + 1]);
+      }
+      grainCtx.stroke();
+      grainCtx.restore();
+    }
+
+    function runBurlGrowth(field) {
+      stopGrainAnim();
+      burlSnapshots = [];
+      grainBadge.textContent = "One Continuous Line · Burl Growth";
+
+      // Seed closed loop centered inside foreground wood
+      let nodes = [];
+      const seedN = 36, seedR = 26;
+      for (let i = 0; i < seedN; i++) {
+        const a = (i / seedN) * Math.PI * 2;
+        nodes.push({
+          x: field.cx + Math.cos(a) * seedR,
+          y: field.cy + Math.sin(a) * seedR,
+        });
+      }
+
+      const MAX_NODES = 3400;
+      const MAX_ITERS = 250;
+      let iter = 0;
+      const cellSize = 18;
+      const gridCols = Math.ceil(900 / cellSize);
+
+      function snapshot() {
+        const arr = new Float32Array(nodes.length * 2);
+        for (let i = 0; i < nodes.length; i++) {
+          arr[i * 2] = nodes[i].x;
+          arr[i * 2 + 1] = nodes[i].y;
+        }
+        burlSnapshots.push(arr);
+        return arr;
+      }
+
+      function stepOnce() {
+        const n = nodes.length;
+        const fx = new Float32Array(n);
+        const fy = new Float32Array(n);
+
+        // Spatial hash for fast O(N) non-crossing repulsion
+        const buckets = new Map();
+        for (let i = 0; i < n; i++) {
+          const cx = Math.max(0, Math.min(gridCols - 1, (nodes[i].x / cellSize) | 0));
+          const cy = Math.max(0, Math.min(gridCols - 1, (nodes[i].y / cellSize) | 0));
+          const key = cy * gridCols + cx;
+          let b = buckets.get(key);
+          if (!b) { b = []; buckets.set(key, b); }
+          b.push(i);
+        }
+
+        const localR = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const s = sampleField(field, nodes[i].x, nodes[i].y);
+          // Dark wood -> tight spacing (5.4px); bright wood -> wider (12.5px); white bg -> push back in
+          const dark = Math.max(0, Math.min(1, (0.94 - s.l) / 0.85));
+          localR[i] = 12.8 - dark * 7.4;
+
+          // Gentle attraction toward darker silhouette if drifting onto white studio background
+          if (s.l > 0.89) {
+            fx[i] += s.gx * 22 + (field.cx - nodes[i].x) * 0.004;
+            fy[i] += s.gy * 22 + (field.cy - nodes[i].y) * 0.004;
+          } else {
+            fx[i] += s.gx * 2.2;
+            fy[i] += s.gy * 2.2;
+          }
+        }
+
+        // Neighbor spring + smooth fairing along the single closed loop
+        for (let i = 0; i < n; i++) {
+          const prev = nodes[(i - 1 + n) % n];
+          const curr = nodes[i];
+          const next = nodes[(i + 1) % n];
+          const mx = (prev.x + next.x) * 0.5;
+          const my = (prev.y + next.y) * 0.5;
+          fx[i] += (mx - curr.x) * 0.32;
+          fy[i] += (my - curr.y) * 0.32;
+        }
+
+        // Non-adjacent repulsion
+        for (let i = 0; i < n; i++) {
+          const ni = nodes[i];
+          const ri = localR[i];
+          const gcx = Math.max(0, Math.min(gridCols - 1, (ni.x / cellSize) | 0));
+          const gcy = Math.max(0, Math.min(gridCols - 1, (ni.y / cellSize) | 0));
+          for (let oy = -1; oy <= 1; oy++) {
+            const yy = gcy + oy;
+            if (yy < 0 || yy >= gridCols) continue;
+            for (let ox = -1; ox <= 1; ox++) {
+              const xx = gcx + ox;
+              if (xx < 0 || xx >= gridCols) continue;
+              const b = buckets.get(yy * gridCols + xx);
+              if (!b) continue;
+              for (let k = 0; k < b.length; k++) {
+                const j = b[k];
+                if (j <= i) continue;
+                const dIdx = Math.min(j - i, n - (j - i));
+                if (dIdx <= 1) continue;
+                const nj = nodes[j];
+                const dx = ni.x - nj.x;
+                const dy = ni.y - nj.y;
+                const rad = (ri + localR[j]) * 0.5;
+                const d2 = dx * dx + dy * dy;
+                if (d2 > 0.0001 && d2 < rad * rad) {
+                  const d = Math.sqrt(d2);
+                  const push = ((rad - d) / rad) * 1.45;
+                  const ux = (dx / d) * push;
+                  const uy = (dy / d) * push;
+                  fx[i] += ux; fy[i] += uy;
+                  fx[j] -= ux; fy[j] -= uy;
+                }
+              }
+            }
+          }
+        }
+
+        // Integrate clamped displacement
+        for (let i = 0; i < n; i++) {
+          const mag = Math.hypot(fx[i], fy[i]);
+          const lim = 2.6;
+          if (mag > lim) {
+            fx[i] = (fx[i] / mag) * lim;
+            fy[i] = (fy[i] / mag) * lim;
+          }
+          nodes[i].x = Math.max(36, Math.min(864, nodes[i].x + fx[i]));
+          nodes[i].y = Math.max(36, Math.min(864, nodes[i].y + fy[i]));
+        }
+
+        // Subdivide edges inside the piece where spacing allows growth
+        if (nodes.length < MAX_NODES) {
+          const nextNodes = [];
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            const b = nodes[(i + 1) % nodes.length];
+            nextNodes.push(a);
+            const mx = (a.x + b.x) * 0.5;
+            const my = (a.y + b.y) * 0.5;
+            const s = sampleField(field, mx, my);
+            const dark = Math.max(0, Math.min(1, (0.93 - s.l) / 0.85));
+            const splitLen = 10.6 - dark * 6.0;
+            const dist = Math.hypot(b.x - a.x, b.y - a.y);
+            if (dist > splitLen && nextNodes.length < MAX_NODES && (s.l < 0.90 || iter < 35)) {
+              nextNodes.push({ x: mx + (Math.random() - 0.5) * 0.35, y: my + (Math.random() - 0.5) * 0.35 });
+            }
+          }
+          nodes = nextNodes;
+        }
+      }
+
+      snapshot();
+      function frame() {
+        for (let k = 0; k < 3 && iter < MAX_ITERS; k++) {
+          stepOnce();
+          iter++;
+        }
+        const snap = snapshot();
+        drawSinglePolyline(snap, true, 1.55);
+        const pct = Math.min(100, Math.round((iter / MAX_ITERS) * 100));
+        grainSlider.value = String(pct);
+        grainBadge.textContent = `One Continuous Line · Burl Growth (${nodes.length} pts)`;
+        if (iter < MAX_ITERS) {
+          grainRaf = requestAnimationFrame(frame);
+        } else {
+          grainRaf = null;
+        }
+      }
+      grainRaf = requestAnimationFrame(frame);
+    }
+
+    function runSpiralGrain(field) {
+      stopGrainAnim();
+      grainBadge.textContent = "One Continuous Line · Tree-Ring Spiral";
+      const pts = [];
+      const cx = 450, cy = 450;
+      const maxR = 408;
+      const spacing = 5.4;
+      let theta = 0.5;
+      let phase = 0;
+      while (true) {
+        const baseR = (spacing / (2 * Math.PI)) * theta;
+        if (baseR > maxR) break;
+        // Organic wood-ring wobble
+        const wobble = Math.sin(theta * 3) * 2.2 + Math.cos(theta * 5) * 1.1;
+        const rx = cx + Math.cos(theta) * (baseR + wobble);
+        const ry = cy + Math.sin(theta) * (baseR + wobble);
+        const s = sampleField(field, rx, ry);
+        const dark = Math.max(0, Math.min(1, (0.93 - s.l) / 0.85));
+        const freq = 0.25 + dark * 1.45;
+        const amp = dark > 0.04 ? (0.4 + Math.pow(dark, 1.15) * (spacing * 0.48)) : 0.0;
+        phase += freq;
+        const rMod = baseR + wobble + Math.sin(phase) * amp;
+        pts.push(cx + Math.cos(theta) * rMod, cy + Math.sin(theta) * rMod);
+        const arcStep = 2.0;
+        theta += arcStep / Math.max(6, baseR);
+      }
+      spiralPoints = new Float32Array(pts);
+
+      // Animate drawing outward from heartwood pith -> bark
+      let prog = 0;
+      function frame() {
+        prog = Math.min(1, prog + 0.028);
+        const count = Math.max(4, (Math.floor((spiralPoints.length / 2) * prog)) * 2);
+        drawSinglePolyline(spiralPoints.subarray(0, count), false, 1.4);
+        grainSlider.value = String(Math.round(prog * 100));
+        if (prog < 1) {
+          grainRaf = requestAnimationFrame(frame);
+        } else {
+          grainRaf = null;
+        }
+      }
+      grainRaf = requestAnimationFrame(frame);
+    }
+
+    async function startGrainForActivePiece(forceRestart = false) {
+      const piece = pieces.find(p => p.slug === activeSlug) || pieces[0];
+      if (!piece) return;
+      if (grainCacheSlug !== piece.slug || !grainField) {
+        grainCacheSlug = piece.slug;
+        grainField = await loadLuminanceField(piece.photo);
+        forceRestart = true;
+      }
+      if (!forceRestart && grainStyle === "burl" && burlSnapshots.length > 0) {
+        const idx = Math.min(burlSnapshots.length - 1, Math.round((Number(grainSlider.value) / 100) * (burlSnapshots.length - 1)));
+        drawSinglePolyline(burlSnapshots[idx], true, 1.55);
+        return;
+      }
+      if (grainStyle === "burl") runBurlGrowth(grainField);
+      else runSpiralGrain(grainField);
+    }
+
+    grainSlider.addEventListener("input", () => {
+      stopGrainAnim();
+      const t = Number(grainSlider.value) / 100;
+      if (grainStyle === "burl" && burlSnapshots.length > 0) {
+        const idx = Math.min(burlSnapshots.length - 1, Math.round(t * (burlSnapshots.length - 1)));
+        drawSinglePolyline(burlSnapshots[idx], true, 1.55);
+      } else if (grainStyle === "spiral" && spiralPoints.length > 4) {
+        const count = Math.max(4, Math.floor((spiralPoints.length / 2) * t) * 2);
+        drawSinglePolyline(spiralPoints.subarray(0, count), false, 1.4);
+      }
+    });
+
+    btnGrainStyle.addEventListener("click", () => {
+      grainStyle = grainStyle === "burl" ? "spiral" : "burl";
+      btnGrainStyle.textContent = grainStyle === "burl" ? "Style: Burl Growth" : "Style: Tree-Ring Spiral";
+      startGrainForActivePiece(true);
+    });
+
+    btnGrainReplay.addEventListener("click", () => startGrainForActivePiece(true));
+
+    btnGrainSvg.addEventListener("click", () => {
+      if (!currentDrawnPts || currentDrawnPts.pts.length < 4) return;
+      const { pts, closed } = currentDrawnPts;
+      const n = pts.length / 2;
+      let d = `M ${pts[0].toFixed(1)} ${pts[1].toFixed(1)}`;
+      for (let i = 1; i < n; i++) {
+        d += ` L ${pts[i * 2].toFixed(1)} ${pts[i * 2 + 1].toFixed(1)}`;
+      }
+      if (closed) d += " Z";
+      const svgText = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">\n  <rect width="900" height="900" fill="#FCFBF8"/>\n  <path d="${d}" fill="none" stroke="#3a180d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>\n</svg>\n`;
+      const blob = new Blob([svgText], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${activeSlug || "wood-of-a-kind"}-one-line-${grainStyle}.svg`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     });
 
     // Auto-rotate
