@@ -214,13 +214,13 @@
     ],
     "dimensions": "60\" \u00d7 54\" L-Corner \u00d7 31\" H",
     "shipping": "White-Glove Blanket Wrap",
-    "has3d": false,
+    "has3d": true,
     "hasGrain": true,
-    "model": null,
+    "model": "./models/10-corner-display-desk.glb",
     "photo": "./photos/10-corner-display-desk.webp",
-    "sizeBytes": 0,
-    "sizeLabel": "Carving 3D\u2026",
-    "pipelineLabel": "Unbroken Line Ready"
+    "sizeBytes": 618120,
+    "sizeLabel": "603 KB",
+    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
   },
   {
     "slug": "11-sacred-ring-box",
