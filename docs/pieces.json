@@ -236,13 +236,13 @@
     ],
     "dimensions": "3.5\" W \u00d7 3.5\" D \u00d7 3\" H",
     "shipping": "Insured Express Parcel",
-    "has3d": false,
+    "has3d": true,
     "hasGrain": true,
-    "model": null,
+    "model": "./models/11-sacred-ring-box.glb",
     "photo": "./photos/11-sacred-ring-box.webp",
-    "sizeBytes": 0,
-    "sizeLabel": "Carving 3D\u2026",
-    "pipelineLabel": "Unbroken Line Ready"
+    "sizeBytes": 1111788,
+    "sizeLabel": "1.1 MB",
+    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
   },
   {
     "slug": "12-sunburst-medallion",
