@@ -104,13 +104,13 @@
     ],
     "dimensions": "Queen / King Custom \u00b7 Solid Joinery",
     "shipping": "Custom Freight & Installation Quote",
-    "has3d": true,
+    "has3d": false,
     "hasGrain": true,
-    "model": "./models/05-burl-bed-frame.glb",
+    "model": null,
     "photo": "./photos/05-burl-bed-frame.webp",
-    "sizeBytes": 387424,
-    "sizeLabel": "378 KB",
-    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
+    "sizeBytes": 0,
+    "sizeLabel": "Carving 3D\u2026",
+    "pipelineLabel": "Unbroken Line Ready"
   },
   {
     "slug": "06-live-edge-bench-set",
