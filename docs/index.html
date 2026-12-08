@@ -1786,15 +1786,109 @@
     }
     .toast-banner.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 900px) {
-      .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stage-viewport.split-mode { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 78vh; }
-      .stage-viewport.split-mode .pane-photo { border-left: none; border-top: 1px solid var(--border); }
+    /* Mobile quick-jump bar (visible only when desktop nav links collapse) */
+    .mobile-subnav {
+      display: none;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 18px;
+      padding: 9px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
-    @media (max-width: 560px) {
-      .works-grid { grid-template-columns: 1fr; }
+    .mobile-subnav a { color: var(--ink); text-decoration: none; opacity: 0.85; }
+    .mobile-subnav a:active { opacity: 1; font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+      .stage-viewport.split-mode { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 74svh; }
+      .stage-viewport.split-mode .pane-photo { border-left: none; border-top: 1px solid var(--border); }
+      .stewardship-grid { grid-template-columns: 1fr; }
+      .atlas-body { grid-template-columns: 1fr; padding: 20px 16px; }
+    }
+    @media (max-width: 680px) {
+      nav.site-nav { padding: 12px 14px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand img { height: 30px; }
+      .brand-name { font-size: 18px; }
+      .brand-sub { font-size: 8px; letter-spacing: 0.24em; }
       .nav-links { display: none; }
-      .orbit-hint { display: none; }
+      .mobile-subnav { display: flex; justify-content: center; }
+      .nav-actions { gap: 6px; }
+      .nav-pill-btn { padding: 6px 9px; font-size: 9px; letter-spacing: 0.14em; min-height: 34px; }
+
+      main { padding: 20px 12px 96px; }
+      .hero-header { margin-bottom: 18px; padding: 6px 4px; }
+      .eyebrow { font-size: 9px; letter-spacing: 0.22em; }
+      .hero-header p { font-size: 16px; }
+
+      .stage-topbar { padding: 12px 14px; gap: 10px; }
+      .stage-topbar-tools {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+      }
+      .mode-pills { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); }
+      .mode-pill { padding: 8px 4px; font-size: 9px; letter-spacing: 0.08em; text-align: center; }
+
+      .stage-viewport { height: clamp(340px, 56svh, 500px); }
+      .stage-carousel-arrow { width: 32px; height: 52px; }
+      .stage-carousel-arrow .arrow-lbl { display: none; }
+      .stage-carousel-arrow .arrow-glyph { font-size: 20px; }
+      .stage-carousel-arrow:hover { width: 34px; }
+
+      .ring-loader-overlay { padding: 16px 14px 48px; gap: 8px; }
+      .ring-loader-svg-wrap { width: 185px; height: 185px; }
+      .botanical-fact { font-size: 14px; line-height: 1.38; }
+      .loader-skip-btn { bottom: 14px; right: 14px; }
+
+      .workbench-rail {
+        padding: 8px 10px;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+      }
+      .rail-chip { scroll-snap-align: center; padding: 4px 8px 4px 5px; }
+      .rail-chip-title { max-width: 96px; font-size: 9.5px; }
+
+      .commerce-bar { padding: 14px; gap: 12px; }
+      .commerce-price { font-size: 21px; }
+      .commerce-cta-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .commerce-cta-group #btn-add-bag { grid-column: 1 / -1; }
+      .btn-commerce { padding: 12px 12px; font-size: 10px; letter-spacing: 0.16em; min-height: 44px; text-align: center; }
+
+      .work-title { font-size: 10px; letter-spacing: 0.16em; }
+      .work-price-line { flex-direction: column; gap: 2px; font-size: 10px; }
+
+      .atlas-specs { grid-template-columns: 1fr; gap: 10px; }
+      .atlas-diagram { max-width: 230px; }
+      .core-card { padding: 16px 14px; }
+      .core-strip { height: 58px; }
+      .core-era-label { font-size: 8px; left: 3px; padding: 1px 3px; }
+
+      .grain-controls-bar { gap: 6px; padding: 6px 8px; width: 100%; }
+      .grain-slider-wrap input[type="range"] { width: 82px; }
+
+      .drawer-panel, .drawer-panel.wide { width: 100vw; height: 100dvh; }
+      .field-group input, .field-group textarea, .field-group select { font-size: 16px; }
+      .ops-metrics-grid { grid-template-columns: 1fr 1fr; }
+
+      .audio-dock {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        right: 12px;
+        left: 12px;
+        justify-content: space-between;
+        padding: 7px 10px;
+      }
+      .audio-dock-title { max-width: 140px; }
+      .toast-banner { right: 12px; left: 12px; max-width: none; top: 64px; }
+      footer.site-footer { padding-bottom: 84px; }
     }
   </style>
 </head>
@@ -1818,6 +1912,12 @@
       <button type="button" class="nav-pill-btn primary" id="btn-open-bag">Bag <span class="count-badge" id="bag-badge" style="background:#f5e6ce;color:#3a180d;">0</span></button>
     </div>
   </nav>
+  <div class="mobile-subnav" aria-label="Mobile Navigation">
+    <a href="#stage">3D Gallery</a>
+    <a href="#film">Film &amp; Music</a>
+    <a href="#forestry">Acadian Forest</a>
+    <a href="https://woodofakind.com/works" target="_blank" rel="noopener">WoodOfAKind.com ↗</a>
+  </div>
 
   <main id="top">
     <header class="hero-header">
@@ -2639,9 +2739,7 @@
     const elCat = document.getElementById("active-cat");
     const elTitle = document.getElementById("active-title");
     const elSub = document.getElementById("active-subtitle");
-    const elSpecs = document.getElementById("active-specs");
     const elPhoto = document.getElementById("active-photo");
-    const elDownload = document.getElementById("download-glb");
     const elGrid = document.getElementById("works-grid");
     const elTabs = document.getElementById("category-tabs");
     const elLoader = document.getElementById("ring-loader");
