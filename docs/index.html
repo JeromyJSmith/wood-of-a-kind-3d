@@ -762,6 +762,379 @@
       margin-top: 2px;
     }
 
+    /* =========================================================================
+       Section Dividers, Cinema Film Showcase & Acadian Forestry Field Guide
+       ========================================================================= */
+    .editorial-section {
+      margin-top: clamp(56px, 7vw, 92px);
+      padding-top: clamp(40px, 5vw, 64px);
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(24px, 3.4vw, 36px);
+      color: var(--ink-deep);
+      letter-spacing: 0.03em;
+      line-height: 1.18;
+    }
+    .section-head p {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: clamp(16.5px, 1.8vw, 20px);
+      color: var(--ink-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* Cinema Film & Soundtrack Showcase */
+    .cinema-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 55px -34px rgba(58, 24, 13, 0.25);
+      overflow: hidden;
+    }
+    .cinema-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(252, 251, 248, 0.78);
+    }
+    .cinema-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1a110b;
+    }
+    .cinema-video-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #1a110b;
+    }
+    .tracks-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(252, 251, 248, 0.75);
+    }
+    .tracks-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-right: 6px;
+    }
+    .track-chip {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .track-chip:hover { background: var(--surface-warm); }
+    .track-chip.playing {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Floating Studio Soundtrack Pill */
+    .audio-dock {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(252, 251, 248, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 36px -12px rgba(58, 24, 13, 0.35);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink);
+    }
+    .audio-dock button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .audio-dock button:hover { background: var(--surface-warm); }
+    .audio-dock button.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .audio-dock-title {
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Acadian Forestry Story + Field Atlas */
+    .stewardship-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+    .steward-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px 22px;
+    }
+    .steward-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+    .steward-card h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink-deep);
+      margin-bottom: 10px;
+    }
+    .steward-card p {
+      font-family: var(--font-editorial);
+      font-size: 16.5px;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    /* Interactive Dendrochronology Field Atlas */
+    .atlas-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .atlas-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(252, 251, 248, 0.78);
+    }
+    .atlas-species-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .species-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .species-chip:hover { background: var(--surface-warm); border-color: var(--border-strong); }
+    .species-chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .atlas-body {
+      display: grid;
+      grid-template-columns: minmax(240px, 340px) 1fr;
+      gap: 28px;
+      padding: 28px 24px;
+      align-items: center;
+    }
+    .atlas-diagram {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+    }
+    .atlas-diagram svg { width: 100%; height: 100%; }
+    .atlas-info h3 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.5vw, 28px);
+      color: var(--ink-deep);
+      font-weight: 600;
+    }
+    .atlas-latin {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+    .atlas-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      margin: 14px 0 18px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .atlas-spec-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .atlas-spec-item strong {
+      font-family: var(--font-ui);
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--ink-deep);
+    }
+    .atlas-desc {
+      font-family: var(--font-editorial);
+      font-size: 17px;
+      line-height: 1.58;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .atlas-craft {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.52;
+      color: var(--ink-muted);
+      padding-left: 14px;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    /* Interactive 1947 Fire Increment Core Reader */
+    .core-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+    .core-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .core-header h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink-deep);
+    }
+    .core-strip {
+      display: flex;
+      width: 100%;
+      height: 68px;
+      border: 1px solid var(--border-strong);
+      background: #f4ebd8;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .core-era {
+      flex: var(--span, 1);
+      position: relative;
+      border: none;
+      border-right: 1px solid rgba(58, 24, 13, 0.25);
+      background: repeating-linear-gradient(
+        90deg,
+        var(--ring-bg, #efe4ce) 0px,
+        var(--ring-bg, #efe4ce) calc(var(--ring-gap, 7px) - 1.5px),
+        var(--ring-ink, rgba(74, 44, 21, 0.58)) calc(var(--ring-gap, 7px) - 1.5px),
+        var(--ring-ink, rgba(74, 44, 21, 0.58)) var(--ring-gap, 7px)
+      );
+      cursor: pointer;
+      transition: filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .core-era:last-child { border-right: none; }
+    .core-era:hover { filter: brightness(0.95); }
+    .core-era.active {
+      box-shadow: inset 0 0 0 2px #3a180d;
+      filter: contrast(1.08);
+    }
+    .core-era-label {
+      position: absolute;
+      bottom: 4px;
+      left: 6px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      background: rgba(252, 251, 248, 0.88);
+      color: var(--ink-deep);
+      padding: 1px 5px;
+    }
+    .core-readout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: baseline;
+    }
+    .core-readout-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-deep);
+      font-weight: 500;
+    }
+    .core-readout-text {
+      font-family: var(--font-editorial);
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      flex: 1;
+      min-width: 240px;
+    }
+
+    @media (max-width: 900px) {
+      .stewardship-grid { grid-template-columns: 1fr; }
+      .atlas-body { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 900px) {
       .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stage-viewport.split-mode { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 78vh; }
@@ -785,8 +1158,9 @@
     </a>
     <div class="nav-links">
       <a href="#stage" class="active">3D Gallery</a>
+      <a href="#film">Film &amp; Music</a>
+      <a href="#forestry">Acadian Forest</a>
       <a href="https://woodofakind.com/works" target="_blank" rel="noopener">Works ↗</a>
-      <a href="https://woodofakind.com/artist" target="_blank" rel="noopener">The Artist ↗</a>
       <a href="https://woodofakind.com/contact" target="_blank" rel="noopener">Contact ↗</a>
     </div>
   </nav>
@@ -898,7 +1272,125 @@
       <div class="tabs-bar" id="category-tabs"></div>
       <div class="works-grid" id="works-grid"></div>
     </section>
+
+    <!-- Film & Original Studio Soundtrack -->
+    <section class="editorial-section" id="film" aria-label="Wood of a Kind Film and Soundtrack">
+      <div class="section-head">
+        <div class="eyebrow">Cinema &amp; Sound · Studio Archive</div>
+        <h2>Wood of a Kind — The Film</h2>
+        <p>Gravity, grain, and original studio recordings — watch the full showcase film or play individual soundtrack movements while exploring the 3D archive.</p>
+      </div>
+
+      <div class="cinema-card">
+        <div class="cinema-topbar">
+          <div class="stage-piece-meta">
+            <span class="stage-piece-cat">Original Studio Reel &amp; Full Feature</span>
+            <h3 class="stage-piece-title" id="film-active-title">Wood of a Kind — Full Film (5:26)</h3>
+          </div>
+          <div class="mode-pills" role="tablist" aria-label="Film Cut">
+            <button class="mode-pill active" id="btn-film-full" type="button">Full Film (5:26)</button>
+            <button class="mode-pill" id="btn-film-reel" type="button">Highlight Reel (0:38)</button>
+          </div>
+        </div>
+        <div class="cinema-video-wrap">
+          <video id="woak-video" controls playsinline preload="metadata" poster="./photos/01-mushroom-vine-table.webp">
+            <source src="./media/wood-of-a-kind-full.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="tracks-strip" id="tracks-strip">
+          <span class="tracks-label">Studio Soundtrack:</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Maine Acadian Forestry & Dendrochronology Field Guide -->
+    <section class="editorial-section" id="forestry" aria-label="Acadian Forest Biology and Craft">
+      <div class="section-head">
+        <div class="eyebrow">Mount Desert Island · 44.33° N · Acadian Ecotone</div>
+        <h2>Meeting the Forest Halfway</h2>
+        <p>Every piece of Wood of a Kind begins in the biology of Downeast Maine—where the boreal spruce-fir canopy collides with northern hardwoods on glaciated granite.</p>
+      </div>
+
+      <div class="stewardship-grid">
+        <article class="steward-card">
+          <div class="steward-kicker">01 · Forest Stewardship</div>
+          <h3>37 Years Reading the Woods</h3>
+          <p>From Pawtuckaway Lake in New Hampshire to Mount Desert Island, Tommy Lyle walks the woods as a student of biology first and a woodworker second. Healthy canopy stays standing—materials come from windthrow, storm blowdowns, dense-stand ecological thinning, and natural anomalies.</p>
+        </article>
+        <article class="steward-card">
+          <div class="steward-kicker">02 · The Acadian Crossroads</div>
+          <h3>Boreal Fog Meets Hardwoods</h3>
+          <p>Mount Desert Island sits on a rare botanical boundary: salt-fogged maritime <em>Red Spruce</em> and <em>Balsam Fir</em> share granite ridges with <em>Pitch Pine</em> at its northeastern limit, lowland <em>Northern White Cedar</em> seeps, and vibrant post-fire <em>Birch, Maple, and Oak</em>.</p>
+        </article>
+        <article class="steward-card">
+          <div class="steward-kicker">03 · Living Provenance</div>
+          <h3>Salvage &amp; Natural Form</h3>
+          <p>Whether reclaiming storm-felled timber after Colorado’s Lyons floods for Cervantes’ Masterpiece Ballroom or harvesting swirling epicormic burls and stilted yellow-birch nurse roots, the tree’s natural bend and cellular history dictate the finished form.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Acadian Forest Field Atlas -->
+      <div class="atlas-shell">
+        <div class="atlas-filter-bar">
+          <div class="stage-piece-meta">
+            <span class="stage-piece-cat">Dendrochronology &amp; Wood Anatomy</span>
+            <h3 class="stage-piece-title">Mount Desert Island Species Atlas</h3>
+          </div>
+          <div class="mode-pills" id="atlas-group-pills">
+            <button class="mode-pill active" data-group="all" type="button">All Species</button>
+            <button class="mode-pill" data-group="conifer" type="button">Conifers</button>
+            <button class="mode-pill" data-group="hardwood" type="button">Hardwoods &amp; Burls</button>
+          </div>
+        </div>
+        <div class="atlas-species-list" id="atlas-species-list"></div>
+        <div class="atlas-body">
+          <div class="atlas-diagram" id="atlas-diagram"></div>
+          <div class="atlas-info">
+            <h3 id="atlas-name"></h3>
+            <div class="atlas-latin" id="atlas-latin"></div>
+            <div class="atlas-specs">
+              <div class="atlas-spec-item"><span>Porosity / Wood Class</span><strong id="atlas-class"></strong></div>
+              <div class="atlas-spec-item"><span>Janka Hardness · Density</span><strong id="atlas-janka"></strong></div>
+              <div class="atlas-spec-item"><span>MDI Microhabitat</span><strong id="atlas-habitat"></strong></div>
+              <div class="atlas-spec-item"><span>Bark &amp; Grain Signature</span><strong id="atlas-bark"></strong></div>
+            </div>
+            <p class="atlas-desc" id="atlas-desc"></p>
+            <p class="atlas-craft" id="atlas-craft"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 1947 Great Fire Increment Core Reader -->
+      <div class="core-card">
+        <div class="core-header">
+          <div>
+            <div class="steward-kicker" style="margin-bottom:4px;">Interactive Increment Core · Reading a Century of Rings</div>
+            <h3>The 1947 Great Fire of Mount Desert Island</h3>
+          </div>
+          <span class="tracks-label">Click any ring band to inspect</span>
+        </div>
+        <div class="core-strip" id="core-strip" role="tablist" aria-label="Mount Desert Island Tree Ring Timeline">
+          <button class="core-era active" data-era="0" style="--span:1.2; --ring-gap:4px; --ring-bg:#eadcc4;" type="button"><span class="core-era-label">1925–46</span></button>
+          <button class="core-era" data-era="1" style="--span:0.45; --ring-gap:3px; --ring-bg:#5c341d; --ring-ink:#241108;" type="button"><span class="core-era-label">1947</span></button>
+          <button class="core-era" data-era="2" style="--span:1.45; --ring-gap:11px; --ring-bg:#f4ead6;" type="button"><span class="core-era-label">1948–68</span></button>
+          <button class="core-era" data-era="3" style="--span:0.85; --ring-gap:4.5px; --ring-bg:#e5d5ba;" type="button"><span class="core-era-label">1974–85</span></button>
+          <button class="core-era" data-era="4" style="--span:1.3; --ring-gap:7.5px; --ring-bg:#efe4ce;" type="button"><span class="core-era-label">1986–2026</span></button>
+        </div>
+        <div class="core-readout">
+          <span class="core-readout-year" id="core-year">1925–1946 · Pre-Fire Climax Understory</span>
+          <p class="core-readout-text" id="core-text"></p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Floating Ambient Studio Soundtrack Dock -->
+  <div class="audio-dock" aria-label="Studio Soundtrack Player">
+    <button type="button" id="dock-play">♪ Play</button>
+    <button type="button" id="dock-next">Next ›</button>
+    <span class="audio-dock-title" id="dock-title">Studio Track 1</span>
+    <audio id="bg-audio" preload="none"></audio>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-ring-emblem" id="footer-rings-emblem" aria-hidden="true"></div>
@@ -2058,6 +2550,326 @@
         elTitle.textContent = "Unable to load 3D archive";
         console.error(err);
       });
+
+    /* =========================================================================
+       Film Switcher & 7-Track Studio Soundtrack Player
+       ========================================================================= */
+    const STUDIO_TRACKS = [
+      { id: "track-1", title: "Movement I", file: "./media/tracks/track-1.mp3", dur: "0:38" },
+      { id: "track-2", title: "Movement II", file: "./media/tracks/track-2.mp3", dur: "0:41" },
+      { id: "track-4", title: "Movement III", file: "./media/tracks/track-4.mp3", dur: "0:43" },
+      { id: "track-5", title: "Movement IV", file: "./media/tracks/track-5.mp3", dur: "0:33" },
+      { id: "track-6", title: "Movement V", file: "./media/tracks/track-6.mp3", dur: "0:36" },
+      { id: "track-7", title: "Movement VI", file: "./media/tracks/track-7.mp3", dur: "0:51" },
+      { id: "track-8", title: "Movement VII", file: "./media/tracks/track-8.mp3", dur: "0:41" },
+    ];
+
+    const woakVideo = document.getElementById("woak-video");
+    const filmTitleEl = document.getElementById("film-active-title");
+    const btnFilmFull = document.getElementById("btn-film-full");
+    const btnFilmReel = document.getElementById("btn-film-reel");
+    const tracksStrip = document.getElementById("tracks-strip");
+    const bgAudio = document.getElementById("bg-audio");
+    const dockPlay = document.getElementById("dock-play");
+    const dockNext = document.getElementById("dock-next");
+    const dockTitle = document.getElementById("dock-title");
+
+    let trackIdx = 0;
+    bgAudio.volume = 0.42;
+
+    function syncAudioUI() {
+      const playing = !bgAudio.paused && Boolean(bgAudio.src);
+      dockPlay.textContent = playing ? "❚❚ Pause" : "♪ Play";
+      dockPlay.classList.toggle("active", playing);
+      dockTitle.textContent = `${STUDIO_TRACKS[trackIdx].title} (${STUDIO_TRACKS[trackIdx].dur})`;
+      document.querySelectorAll(".track-chip").forEach((btn, idx) => {
+        btn.classList.toggle("playing", playing && idx === trackIdx);
+      });
+    }
+
+    function playTrack(idx) {
+      trackIdx = (idx + STUDIO_TRACKS.length) % STUDIO_TRACKS.length;
+      if (!woakVideo.paused) woakVideo.pause();
+      bgAudio.src = STUDIO_TRACKS[trackIdx].file;
+      bgAudio.play().then(syncAudioUI).catch(() => syncAudioUI());
+    }
+
+    STUDIO_TRACKS.forEach((tr, idx) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "track-chip";
+      chip.textContent = `${tr.title} · ${tr.dur}`;
+      chip.addEventListener("click", () => {
+        if (idx === trackIdx && !bgAudio.paused) {
+          bgAudio.pause();
+          syncAudioUI();
+        } else {
+          playTrack(idx);
+        }
+      });
+      tracksStrip.appendChild(chip);
+    });
+
+    dockPlay.addEventListener("click", () => {
+      if (!bgAudio.src || bgAudio.paused) playTrack(trackIdx);
+      else { bgAudio.pause(); syncAudioUI(); }
+    });
+    dockNext.addEventListener("click", () => playTrack(trackIdx + 1));
+    bgAudio.addEventListener("ended", () => playTrack(trackIdx + 1));
+    bgAudio.addEventListener("pause", syncAudioUI);
+    bgAudio.addEventListener("play", syncAudioUI);
+
+    woakVideo.addEventListener("play", () => {
+      if (!bgAudio.paused) { bgAudio.pause(); syncAudioUI(); }
+    });
+
+    btnFilmFull.addEventListener("click", () => {
+      btnFilmFull.classList.add("active");
+      btnFilmReel.classList.remove("active");
+      filmTitleEl.textContent = "Wood of a Kind — Full Film (5:26)";
+      woakVideo.src = "./media/wood-of-a-kind-full.mp4";
+      woakVideo.load();
+    });
+    btnFilmReel.addEventListener("click", () => {
+      btnFilmReel.classList.add("active");
+      btnFilmFull.classList.remove("active");
+      filmTitleEl.textContent = "Wood of a Kind — Highlight Reel (0:38)";
+      woakVideo.src = "./media/wood-of-a-kind-reel.mp4";
+      woakVideo.load();
+    });
+    syncAudioUI();
+
+    /* =========================================================================
+       Mount Desert Island Acadian Forest Field Atlas (10 Local Species)
+       ========================================================================= */
+    const MDI_ATLAS = [
+      {
+        id: "red-spruce",
+        group: "conifer",
+        name: "Red Spruce",
+        latin: "Picea rubens",
+        woodClass: "Non-Porous Conifer (Tracheids)",
+        janka: "490 lbf · SG 0.41 (high stiffness-to-weight)",
+        habitat: "Coastal fog belt & acidic glacial granite soils",
+        bark: "Reddish-brown scaly plates; tight rhythmic annual rings",
+        desc: "The architectural backbone of Acadia’s maritime spruce-fir forest. Thriving in cool salt fog on thin granite soils, Red Spruce can wait 50+ years as a suppressed understory sapling—laying down microscopic hair-thin rings—before exploding upward when a storm opens the canopy.",
+        craft: "Because its long, uniform tracheids vibrate cleanly without vessel voids, coastal Red Spruce carries acoustic clarity and extraordinary strength-to-weight for long structural spans.",
+        speciesRef: TREE_SPECIES[6],
+      },
+      {
+        id: "white-cedar",
+        group: "conifer",
+        name: "Northern White Cedar",
+        latin: "Thuja occidentalis",
+        woodClass: "Non-Porous Conifer (Aromatic Heartwood)",
+        janka: "320 lbf · SG 0.31 (featherweight & rot-proof)",
+        habitat: "Calcium-rich lowland seeps & cool bog margins",
+        bark: "Shredded fibrous gray-brown vertical strips",
+        desc: "Known locally as arborvitae (‘tree of life’), Northern White Cedar anchors Downeast winter deer yards and limestone-fed seeps. Its heartwood is naturally saturated with thujaplicin—an organic tropolone compound toxic to decay fungi.",
+        craft: "End-grain slices and weathered cedar posts survive decades outdoors without chemical sealants, making them ideal for outdoor tables, stages, and mosaic rims.",
+        speciesRef: TREE_SPECIES[2],
+      },
+      {
+        id: "white-pine",
+        group: "conifer",
+        name: "Eastern White Pine",
+        latin: "Pinus strobus",
+        woodClass: "Non-Porous Conifer (Resin Canals)",
+        janka: "380 lbf · SG 0.35 (dimensionally stable)",
+        habitat: "Well-drained sandy glacial outwash & sunny ridges",
+        bark: "Thick deeply fissured dark-gray rectangular plates",
+        desc: "Maine’s state tree and the historic ‘King’s Broad Arrow’ mast timber of colonial shipyards. Wide, cream-colored earlywood bands dotted with microscopic epithelial resin canals seal bark injuries instantly with aromatic pitch.",
+        craft: "Carves like warm butter yet holds crisp joinery—Tommy pairs White Pine with Birch, Cherry, and Hemlock in sculptural lamps and reclaimed rootball tables.",
+        speciesRef: TREE_SPECIES[6],
+      },
+      {
+        id: "hemlock",
+        group: "conifer",
+        name: "Eastern Hemlock",
+        latin: "Tsuga canadensis",
+        woodClass: "Non-Porous Conifer (No Resin Canals)",
+        janka: "500 lbf · SG 0.40 (dense, cool-shade grain)",
+        habitat: "Deep shaded ravines & north-facing MDI streams",
+        bark: "Deeply furrowed cinnamon-brown tannin-rich ridges",
+        desc: "A foundation shade-cast species that cools trout streams by up to 10°F beneath its feathery canopy. Old-growth wind-twisted hemlocks develop dramatic spiral grain and sweeping branch forks.",
+        craft: "Featured directly in Tommy’s Spiral Hemlock Lamp—salvaged wind-twisted hemlock limbs bring natural helical tension that no lathe can imitate.",
+        speciesRef: TREE_SPECIES[2],
+      },
+      {
+        id: "pitch-pine",
+        group: "conifer",
+        name: "Pitch Pine",
+        latin: "Pinus rigida",
+        woodClass: "Non-Porous Conifer (Heavy Pitch Rings)",
+        janka: "620 lbf · SG 0.49 (resinous & gnarled)",
+        habitat: "Exposed granite balds — NE range limit on MDI",
+        bark: "Thick fire-armored dark scales with epicormic tufts",
+        desc: "Acadia’s windswept granite ledges mark the northeastern edge of Pitch Pine’s natural range. Unlike most conifers, it sprouts fresh green needles straight through charred bark after fire and holds semi-serotinous cones sealed with resin.",
+        craft: "Wind-sculpted, resin-heavy limbs and dramatic cones inspire wearable pinecone jewelry and rugged coastal-profile carvings.",
+        speciesRef: TREE_SPECIES[6],
+      },
+      {
+        id: "aspen",
+        group: "hardwood",
+        name: "Quaking Aspen",
+        latin: "Populus tremuloides",
+        woodClass: "Diffuse-Porous Hardwood (Reaction Wood)",
+        janka: "350 lbf · SG 0.38 (silky pale grain)",
+        habitat: "Post-1947 burn slopes & steep glacial hillsides",
+        bark: "Smooth chalk-white photosynthetic cortex with dark scars",
+        desc: "A pioneer that rushed across Mount Desert Island right after the 1947 fire. On steep snowy hillsides, winter snowpack presses young trunks downhill while phototropism pulls the crown back up—building internal tension wood that locks a permanent ‘J’ curve into the stem.",
+        craft: "Tommy harvests these natural hillside ‘J-shaped’ aspens for ergonomic chairs—letting slope gravity and plant phototropism bend the backrest over decades instead of steam-bending in a shop.",
+        speciesRef: TREE_SPECIES[0],
+      },
+      {
+        id: "yellow-birch",
+        group: "hardwood",
+        name: "Yellow Birch",
+        latin: "Betula alleghaniensis",
+        woodClass: "Diffuse-Porous Hardwood (Nurse-Log Roots)",
+        janka: "1,260 lbf · SG 0.62 (hard, satiny figure)",
+        habitat: "Moist spruce-hardwood ravines & mossy nurse logs",
+        bark: "Metallic golden-bronze horizontal curls; wintergreen twigs",
+        desc: "Yellow Birch seeds often germinate atop decaying mossy ‘nurse logs’ on the forest floor, sending roots down around the rotting timber to reach soil. Decades later the nurse log vanishes, leaving the mature tree standing on surreal, stilted sculptural roots.",
+        craft: "Those air-carved stilted roots and satiny golden heartwood create naturally intertwined table bases and organic root sculptures.",
+        speciesRef: TREE_SPECIES[3],
+      },
+      {
+        id: "paper-birch",
+        group: "hardwood",
+        name: "Paper Birch",
+        latin: "Betula papyrifera",
+        woodClass: "Diffuse-Porous Hardwood (Betulin Bark)",
+        janka: "910 lbf · SG 0.55 (fine, even texture)",
+        habitat: "Sunlit post-fire eastern MDI slopes & clearings",
+        bark: "Chalk-white peeling sheets marked by dark lenticels",
+        desc: "Packed with hydrophobic triterpene betulin, Paper Birch bark stays waterproof long after the inner wood decays. Together with Aspen, it formed the bright deciduous canopy across eastern MDI that nursed today’s regenerating spruce-fir understory.",
+        craft: "Its luminous white-barked vertical rounds provide high-contrast highlights around the outer rims of Tommy’s end-grain mosaic tables.",
+        speciesRef: TREE_SPECIES[3],
+      },
+      {
+        id: "sugar-maple-burl",
+        group: "hardwood",
+        name: "Sugar Maple & Burls",
+        latin: "Acer saccharum",
+        woodClass: "Diffuse-Porous · Epicormic Burl Grain",
+        janka: "1,450 lbf · SG 0.63 (dense & chatoyant)",
+        habitat: "Rich upland hardwood slopes across Maine & NH",
+        bark: "Deeply furrowed gray-brown plates; knobby burl swellings",
+        desc: "A burl forms when bacterial, fungal, or physical stress triggers auxin hormone surges in the vascular cambium, spawning hundreds of dormant epicormic buds. Annual rings twist in three dimensions around every bud, creating interlocked grain that resists splitting.",
+        craft: "No two burls share the same geometry—Tommy turns and hand-carves salvaged burls into bowls, headboards, and zero-hardware mortise railings.",
+        speciesRef: TREE_SPECIES[4],
+      },
+      {
+        id: "bittersweet-vine",
+        group: "hardwood",
+        name: "Choking Vine (Oriental Bittersweet)",
+        latin: "Celastrus orbiculatus",
+        woodClass: "Ring-Porous Woody Liana (Ecological Salvage)",
+        janka: "Tough fibrous coils · spiral strangulation",
+        habitat: "Forest edges & disturbed woodlands (invasive vine)",
+        bark: "Tan-gray braided stems twisting tightly around host trunks",
+        desc: "An aggressive invasive liana that spirals tightly around native saplings, girdling their phloem and pulling down entire crowns under winter ice. Cutting and removing it is one of the highest-impact acts of New England forest restoration.",
+        craft: "Directly powers the braided legs of ‘Stop and Go’ (Mushroom Vine Side Table)—turning a forest-choking invasive into a structural sculpture while freeing the living trees behind it.",
+        speciesRef: TREE_SPECIES[5],
+      },
+    ];
+
+    const atlasList = document.getElementById("atlas-species-list");
+    const atlasDiagram = document.getElementById("atlas-diagram");
+    let atlasGroup = "all";
+    let atlasActiveId = MDI_ATLAS[0].id;
+
+    function selectAtlasSpecies(id) {
+      const item = MDI_ATLAS.find(s => s.id === id) || MDI_ATLAS[0];
+      atlasActiveId = item.id;
+      atlasDiagram.innerHTML = "";
+      atlasDiagram.appendChild(buildTreeRingsSVG({
+        variant: "loader",
+        species: item.speciesRef,
+        seed: item.speciesRef.seed + item.id.length * 7,
+        speedScale: 1.05,
+        animateDraw: true,
+      }));
+      document.getElementById("atlas-name").textContent = item.name;
+      document.getElementById("atlas-latin").textContent = item.latin;
+      document.getElementById("atlas-class").textContent = item.woodClass;
+      document.getElementById("atlas-janka").textContent = item.janka;
+      document.getElementById("atlas-habitat").textContent = item.habitat;
+      document.getElementById("atlas-bark").textContent = item.bark;
+      document.getElementById("atlas-desc").textContent = item.desc;
+      document.getElementById("atlas-craft").textContent = item.craft;
+      document.querySelectorAll(".species-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.id === item.id);
+      });
+    }
+
+    function renderAtlasChips() {
+      const list = atlasGroup === "all" ? MDI_ATLAS : MDI_ATLAS.filter(s => s.group === atlasGroup);
+      atlasList.innerHTML = "";
+      list.forEach(item => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "species-chip" + (item.id === atlasActiveId ? " active" : "");
+        b.dataset.id = item.id;
+        b.textContent = item.name;
+        b.addEventListener("click", () => selectAtlasSpecies(item.id));
+        atlasList.appendChild(b);
+      });
+      if (!list.some(s => s.id === atlasActiveId) && list[0]) {
+        selectAtlasSpecies(list[0].id);
+      }
+    }
+
+    document.querySelectorAll("#atlas-group-pills button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#atlas-group-pills button").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        atlasGroup = btn.dataset.group;
+        renderAtlasChips();
+      });
+    });
+    renderAtlasChips();
+    selectAtlasSpecies(MDI_ATLAS[0].id);
+
+    /* =========================================================================
+       Interactive 1947 Great Fire Increment Core Reader
+       ========================================================================= */
+    const CORE_ERAS = [
+      {
+        year: "1925–1946 · Dense Pre-Fire Spruce-Fir Understory",
+        text: "Tightly packed, narrow rings (~0.8 mm/yr) record decades of deep maritime shade beneath a closed Red Spruce and Balsam Fir canopy before the drought of 1947.",
+      },
+      {
+        year: "October 1947 · The Great Fire of Mount Desert Island",
+        text: "After an historic summer drought, wildfire swept across 17,000+ acres of eastern MDI. Surviving edge trees carry a dark resinous char scar locked permanently inside the 1947 latewood ring.",
+      },
+      {
+        year: "1948–1968 · Post-Fire Ecological Release & Pioneer Surge",
+        text: "Wide, luminous growth rings (3–5× broader!) record sudden full sunlight and ash nutrients as Paper Birch, Quaking Aspen, and Red Maple colonized the burn and built a nursery canopy.",
+      },
+      {
+        year: "1974–1985 · Spruce Budworm & Cold-Summer Contraction",
+        text: "Abrupt narrow bands reveal Eastern Spruce Budworm defoliation cycles and cool coastal summers—the exact stress windows that leave storm-weakened salvage timber on the forest floor.",
+      },
+      {
+        year: "1986–2026 · Acadian Mosaic & Living Canopy Transition",
+        text: "Shade-tolerant Red Spruce and Balsam Fir now rise back through the aging 1947 birch-aspen canopy, creating the rich conifer-hardwood diversity Tommy reads on every walk in the woods.",
+      },
+    ];
+    const elCoreYear = document.getElementById("core-year");
+    const elCoreText = document.getElementById("core-text");
+    function setCoreEra(idx) {
+      const e = CORE_ERAS[idx] || CORE_ERAS[0];
+      elCoreYear.textContent = e.year;
+      elCoreText.textContent = e.text;
+      document.querySelectorAll(".core-era").forEach((b, i) => b.classList.toggle("active", i === idx));
+    }
+    document.querySelectorAll(".core-era").forEach((btn, idx) => {
+      btn.addEventListener("click", () => setCoreEra(idx));
+      btn.addEventListener("mouseenter", () => setCoreEra(idx));
+    });
+    setCoreEra(0);
   </script>
 </body>
 </html>
