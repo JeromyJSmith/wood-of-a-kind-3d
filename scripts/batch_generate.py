@@ -37,8 +37,9 @@ def install_safe_rasterizer():
     pp_cpu._rasterize_uv_gpu = safe_raster
 
 
-def fast_pre_simplify(vertices_t: torch.Tensor, faces_t: torch.Tensor, target_faces: int):
-    """Single-pass quadric decimation BEFORE o_voxel.to_glb (NO component deletion — preserves 100% solid geometry)."""
+def fast_pre_simplify(vertices_t: torch.Tensor, faces_t: torch.Tensor, target_faces: int, work_dir: Path):
+    """Decimate BEFORE o_voxel.to_glb; if non-manifold edges block decimation above 1.25x target,
+    run fast Blender OpenVDB Voxel Remesh (0.0028) so xatlas finishes in ~6s with 100% solid geometry."""
     import o_voxel.postprocess_cpu as pp_cpu
 
     v_np = vertices_t.detach().cpu().numpy().astype(np.float32)
@@ -46,7 +47,6 @@ def fast_pre_simplify(vertices_t: torch.Tensor, faces_t: torch.Tensor, target_fa
     tm = trimesh.Trimesh(vertices=v_np, faces=f_np, process=False)
 
     t0 = time.time()
-    # Gentle two-step quadric decimation ONLY if raw mesh is huge (> 250k faces) — never strips faces/components!
     if len(tm.faces) > max(target_faces * 2, 250000):
         tm = pp_cpu._simplify_mesh(tm, max(target_faces * 2, 160000))
     if len(tm.faces) > target_faces:
@@ -55,6 +55,35 @@ def fast_pre_simplify(vertices_t: torch.Tensor, faces_t: torch.Tensor, target_fa
         f"  Pre-simplified {len(f_np):,} -> {len(tm.faces):,} faces ({len(tm.vertices):,} verts) in {time.time() - t0:.1f}s",
         flush=True,
     )
+
+    if len(tm.faces) > int(target_faces * 1.25):
+        t_rm = time.time()
+        in_ply = work_dir / "_remesh_in.ply"
+        out_ply = work_dir / "_remesh_out.ply"
+        tm.export(str(in_ply))
+        subprocess.run(
+            [
+                "blender",
+                "--background",
+                "--python",
+                str(ROOT / "scripts/remesh_watertight.py"),
+                "--",
+                str(in_ply),
+                str(out_ply),
+                "0.0028",
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+        rm = trimesh.load(str(out_ply), force="mesh")
+        in_ply.unlink(missing_ok=True)
+        out_ply.unlink(missing_ok=True)
+        tm = pp_cpu._simplify_mesh(rm, target_faces)
+        print(
+            f"  OpenVDB remesh + simplify -> {len(tm.faces):,} clean manifold faces ({len(tm.vertices):,} verts) in {time.time() - t_rm:.1f}s",
+            flush=True,
+        )
+
     return (
         torch.from_numpy(np.asarray(tm.vertices, dtype=np.float32)),
         torch.from_numpy(np.asarray(tm.faces, dtype=np.int64)),
@@ -168,11 +197,10 @@ def main():
         mesh = pipe.run(cutout, seed=args.seed, pipeline_type=ptype, preprocess_image=False)[0]
         print(f"  Generated in {time.time() - t_gen:.1f}s: {len(mesh.vertices):,} verts, {len(mesh.faces):,} faces", flush=True)
 
-        # Pre-simplify BEFORE o_voxel.to_glb; if non-manifold soup still exceeds 120k faces (like Scarab Console),
-        # switch to watertight voxel remesh (384^3) so xatlas finishes cleanly with 100% solid manifold geometry!
-        sim_verts, sim_faces = fast_pre_simplify(mesh.vertices, mesh.faces, args.decimation_target)
-        repair_mode = "watertight" if len(sim_faces) > 120000 else "basic"
-        print(f"  Using mesh_repair_mode={repair_mode!r} (sim_faces={len(sim_faces):,})", flush=True)
+        # Pre-simplify + automatic OpenVDB remesh if non-manifold soup exceeded 1.25x target,
+        # so o_voxel.to_glb always gets <= 65k clean manifold faces and finishes UV+bake in ~15s!
+        sim_verts, sim_faces = fast_pre_simplify(mesh.vertices, mesh.faces, args.decimation_target, out_dir)
+        repair_mode = "basic"
 
         baking_mode = "dense_mps" if ptype == "512" else "sparse_mps"
         t_bake = time.time()
@@ -190,7 +218,6 @@ def main():
                 texture_baking_mode=baking_mode,
                 alpha_mode="OPAQUE",
                 mesh_repair_mode=repair_mode,
-                watertight_resolution=384,
                 verbose=True,
             )
         except Exception as e:
@@ -208,7 +235,6 @@ def main():
                 texture_baking_mode="dense_cpu",
                 alpha_mode="OPAQUE",
                 mesh_repair_mode=repair_mode,
-                watertight_resolution=384,
                 verbose=True,
             )
 

@@ -1145,6 +1145,16 @@
     }
 
     /* Compact Studio Music Player pinned to bottom-left corner of 3D viewport (mirroring fullscreen icon) */
+    @keyframes musicEmberPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgba(142, 48, 24, 0.22), 0 0 10px 1px rgba(148, 52, 26, 0.18);
+        border-color: rgba(142, 52, 26, 0.52);
+      }
+      50% {
+        box-shadow: 0 0 0 2px rgba(154, 54, 28, 0.34), 0 0 18px 3px rgba(148, 52, 26, 0.34);
+        border-color: rgba(154, 54, 28, 0.78);
+      }
+    }
     .stage-music-player {
       position: absolute;
       bottom: 14px;
@@ -1161,6 +1171,10 @@
       font-family: var(--font-mono);
       font-size: 10px;
       color: var(--ink);
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .stage-music-player.is-playing {
+      animation: musicEmberPulse 2.8s ease-in-out infinite;
     }
     .stage-music-player button {
       appearance: none;
@@ -3806,11 +3820,15 @@
     const dockTitle = document.getElementById("dock-title");
 
     let trackIdx = 0;
-    bgAudio.volume = 0.42;
+    let userPausedAudio = false;
+    let autoplayPending = false;
+    bgAudio.volume = 0.38;
 
     function syncAudioUI() {
       const playing = !bgAudio.paused && Boolean(bgAudio.src);
       dockPlay.textContent = playing ? "❚❚ Pause" : "♪ Play";
+      dockPlay.title = playing ? "Pause studio soundtrack" : "Play studio soundtrack";
+      dockPlay.setAttribute("aria-label", playing ? "Pause studio soundtrack" : "Play studio soundtrack");
       dockPlay.classList.toggle("active", playing);
       if (stagePlayerEl) stagePlayerEl.classList.toggle("is-playing", playing);
       dockTitle.textContent = `${STUDIO_TRACKS[trackIdx].title} (${STUDIO_TRACKS[trackIdx].dur})`;
@@ -3819,11 +3837,27 @@
       });
     }
 
-    function playTrack(idx) {
+    function playTrack(idx, { isAuto = false } = {}) {
       trackIdx = (idx + STUDIO_TRACKS.length) % STUDIO_TRACKS.length;
       if (!woakVideo.paused) woakVideo.pause();
+      if (!isAuto) {
+        userPausedAudio = false;
+        autoplayPending = false;
+      }
       bgAudio.src = STUDIO_TRACKS[trackIdx].file;
-      bgAudio.play().then(syncAudioUI).catch(() => syncAudioUI());
+      const playPromise = bgAudio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          autoplayPending = false;
+          syncAudioUI();
+        }).catch(() => {
+          // Browser blocked unmuted autoplay before first gesture — arm polite one-shot start on first interaction
+          if (isAuto && !userPausedAudio) autoplayPending = true;
+          syncAudioUI();
+        });
+      } else {
+        syncAudioUI();
+      }
     }
 
     STUDIO_TRACKS.forEach((tr, idx) => {
@@ -3833,6 +3867,8 @@
       chip.textContent = `${tr.title} · ${tr.dur}`;
       chip.addEventListener("click", () => {
         if (idx === trackIdx && !bgAudio.paused) {
+          userPausedAudio = true;
+          autoplayPending = false;
           bgAudio.pause();
           syncAudioUI();
         } else {
@@ -3843,9 +3879,16 @@
     });
 
     dockPrev.addEventListener("click", () => playTrack(trackIdx - 1));
-    dockPlay.addEventListener("click", () => {
-      if (!bgAudio.src || bgAudio.paused) playTrack(trackIdx);
-      else { bgAudio.pause(); syncAudioUI(); }
+    dockPlay.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!bgAudio.src || bgAudio.paused) {
+        playTrack(trackIdx);
+      } else {
+        userPausedAudio = true;
+        autoplayPending = false;
+        bgAudio.pause();
+        syncAudioUI();
+      }
     });
     dockNext.addEventListener("click", () => playTrack(trackIdx + 1));
     bgAudio.addEventListener("ended", () => playTrack(trackIdx + 1));
@@ -3853,8 +3896,22 @@
     bgAudio.addEventListener("play", syncAudioUI);
 
     woakVideo.addEventListener("play", () => {
+      userPausedAudio = true;
+      autoplayPending = false;
       if (!bgAudio.paused) { bgAudio.pause(); syncAudioUI(); }
     });
+
+    // Autoplay soundtrack on arrival; if browser blocks initial unmuted autoplay,
+    // start cleanly on the visitor's first interaction unless they hit Pause or Video.
+    function triggerPendingAutoplay(e) {
+      if (!autoplayPending || userPausedAudio) return;
+      if (e && e.target && stagePlayerEl && stagePlayerEl.contains(e.target)) return;
+      autoplayPending = false;
+      playTrack(trackIdx, { isAuto: true });
+    }
+    window.addEventListener("pointerdown", triggerPendingAutoplay, { passive: true });
+    window.addEventListener("keydown", triggerPendingAutoplay, { passive: true });
+    playTrack(0, { isAuto: true });
 
     btnFilmFull.addEventListener("click", () => {
       btnFilmFull.classList.add("active");
