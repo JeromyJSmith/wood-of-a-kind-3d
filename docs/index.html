@@ -194,14 +194,40 @@
       z-index: 2;
     }
     .stage-topbar {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: minmax(0, auto) 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       padding: 14px 20px;
       border-bottom: 1px solid var(--border);
-      background: rgba(252, 251, 248, 0.78);
+      background: rgba(252, 251, 248, 0.85);
+    }
+    .stage-topbar-tools {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .topbar-tool-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-ui);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .topbar-tool-btn:hover { background: var(--surface); color: var(--ink-deep); border-color: var(--border-strong); }
+    .topbar-tool-btn.active { background: var(--surface-warm); color: var(--ink-deep); border-color: var(--ink); }
+    @media (max-width: 960px) {
+      .stage-topbar { grid-template-columns: 1fr; gap: 10px; }
+      .stage-topbar-tools { justify-content: flex-start; }
     }
     .stage-piece-meta {
       display: flex;
@@ -474,20 +500,59 @@
       height: 100%;
       overflow: hidden;
     }
+    /* Minimal corner fullscreen icon — never covers the 3D artwork */
+    .corner-fullscreen-btn {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: rgba(252, 251, 248, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--ink-deep);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .corner-fullscreen-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .corner-fullscreen-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+    /* One-Line Grain controls sit cleanly below the canvas, never covering artwork */
     .pane-grain {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at 50% 46%, #fcfbf8 0%, #f9f6f0 68%, #f1eadf 100%);
-      padding: 18px 18px 66px;
+      padding: 14px 18px 10px;
+      gap: 8px;
     }
     #grain-canvas {
       max-width: 100%;
-      max-height: 100%;
+      flex: 1;
+      min-height: 0;
       width: auto;
-      height: 100%;
+      height: auto;
       aspect-ratio: 1 / 1;
       display: block;
+    }
+    .grain-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(252, 251, 248, 0.92);
+      border: 1px solid var(--border);
     }
     .grain-slider-wrap {
       display: inline-flex;
@@ -1776,6 +1841,12 @@
           <span class="stage-piece-cat" id="active-cat">Indoor Furnishings</span>
           <h2 class="stage-piece-title" id="active-title">Loading collection…</h2>
         </div>
+        <div class="stage-topbar-tools" aria-label="Viewer Controls">
+          <button class="topbar-tool-btn active" id="btn-rotate" type="button">Auto-Rotate</button>
+          <button class="topbar-tool-btn" id="btn-lighting" type="button">Light: Gallery</button>
+          <button class="topbar-tool-btn" id="btn-specimen" type="button">Trunk Study</button>
+          <button class="topbar-tool-btn" id="btn-reset" type="button">Reset View</button>
+        </div>
         <div class="mode-pills" role="tablist" aria-label="View Mode">
           <button class="mode-pill active" data-mode="model-only" role="tab" aria-selected="true">3D Model</button>
           <button class="mode-pill" data-mode="split-mode" role="tab" aria-selected="false">Side by Side</button>
@@ -1793,10 +1864,9 @@
           <span class="arrow-glyph">›</span>
           <span class="arrow-lbl">Next</span>
         </button>
+
         <div class="pane-3d">
           <div class="stage-rings-ambient" id="stage-rings-ambient" aria-hidden="true"></div>
-          <span class="pane-label">Interactive 3D · PBR</span>
-          <span class="orbit-hint">Drag to Orbit · Scroll to Zoom</span>
 
           <div class="ring-loader-overlay" id="ring-loader" aria-live="polite">
             <div class="ring-loader-svg-wrap" id="loader-rings-slot" title="Click to enter 3D immediately">
@@ -1836,35 +1906,29 @@
           >
             <button slot="ar-button" class="ar-slot-btn">View in Your Space (AR)</button>
           </model-viewer>
-
-          <div class="stage-controls">
-            <button class="ctrl-btn active" id="btn-rotate" type="button">Auto-Rotate</button>
-            <button class="ctrl-btn" id="btn-lighting" type="button">Light: Gallery</button>
-            <button class="ctrl-btn active" id="btn-rings" type="button">Rings</button>
-            <button class="ctrl-btn" id="btn-specimen" type="button">Tree Specimen</button>
-            <button class="ctrl-btn" id="btn-reset" type="button">Reset View</button>
-            <button class="ctrl-btn" id="btn-fullscreen" type="button">Fullscreen</button>
-          </div>
         </div>
 
         <div class="pane-photo">
-          <span class="pane-label">Original Studio Photograph</span>
           <img id="active-photo" src="" alt="Original studio photograph" />
         </div>
 
         <div class="pane-grain">
-          <span class="pane-label" id="grain-badge">One Continuous Line · Burl Growth</span>
           <canvas id="grain-canvas" width="900" height="900"></canvas>
-          <div class="stage-controls">
-            <button class="ctrl-btn active" id="btn-grain-style" type="button">Style: Burl Growth</button>
+          <div class="grain-controls-bar">
+            <span class="tracks-label" id="grain-badge" style="margin:0;">Unbroken Line</span>
+            <button class="topbar-tool-btn active" id="btn-grain-style" type="button">Style: Burl Growth</button>
             <div class="grain-slider-wrap">
               <span>GROWTH</span>
               <input type="range" id="grain-slider" min="0" max="100" value="100" />
             </div>
-            <button class="ctrl-btn" id="btn-grain-replay" type="button">Replay</button>
-            <button class="ctrl-btn" id="btn-grain-svg" type="button">Export SVG</button>
+            <button class="topbar-tool-btn" id="btn-grain-replay" type="button">Replay</button>
+            <button class="topbar-tool-btn" id="btn-grain-svg" type="button">Export SVG</button>
           </div>
         </div>
+
+        <button class="corner-fullscreen-btn" id="btn-fullscreen" type="button" aria-label="Toggle Fullscreen" title="Fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
       </div>
 
       <!-- Wood-Grain Workbench Filmstrip Carousel (1-click switching without scrolling!) -->
@@ -1909,9 +1973,7 @@
       <div class="stage-footer">
         <p class="stage-subtitle" id="active-subtitle"></p>
         <div class="stage-specs">
-          <span id="active-specs"></span>
-          <a id="download-glb" href="#" download>Download GLB</a>
-          <a href="https://woodofakind.com/works" target="_blank" rel="noopener">Original Site ↗</a>
+          <a href="https://woodofakind.com/works" target="_blank" rel="noopener">WoodOfAKind.com ↗</a>
         </div>
       </div>
     </section>
@@ -2152,7 +2214,6 @@
     <div class="footer-ring-emblem" id="footer-rings-emblem" aria-hidden="true"></div>
     <div class="footer-brand">© Wood of a Kind · 2026</div>
     <div class="footer-note">Based in Mount Desert Island, Maine. Studio visits by appointment.</div>
-    <div class="footer-tech">Interactive 3D preview · Draco + WebP PBR glTF 2.0 · Reconstructed with TRELLIS.2 &amp; DINOv3</div>
   </footer>
 
   <script>
@@ -2713,7 +2774,6 @@
       elCat.textContent = piece.category;
       elTitle.textContent = piece.title;
       elSub.textContent = piece.subtitle || "";
-      elSpecs.textContent = `${piece.sizeLabel} · ${piece.pipelineLabel}`;
       elPhoto.src = piece.photo;
       elPhoto.alt = `${piece.title} — handcrafted woodwork by Tommy Lyle`;
 
@@ -2747,11 +2807,6 @@
       trackMetric("views", piece.title);
 
       const has3d = piece.has3d !== false && Boolean(piece.model);
-      elDownload.style.display = has3d ? "" : "none";
-      if (has3d) {
-        elDownload.href = piece.model;
-        elDownload.download = `${piece.slug}.glb`;
-      }
 
       // If piece doesn't have its 3D GLB finished yet, smoothly show One-Line Grain!
       if (!has3d && (currentViewMode === "model-only" || currentViewMode === "split-mode")) {
@@ -2813,12 +2868,11 @@
         card.type = "button";
         card.className = "work-card" + (piece.slug === activeSlug ? " selected" : "");
         card.dataset.slug = piece.slug;
-        const badgeText = (piece.has3d !== false && piece.model) ? "3D · 1-LINE" : "1-LINE · CARVING 3D";
+        const badgeText = (piece.has3d !== false && piece.model) ? "3D" : "1-LINE";
         const priceStr = piece.price ? `$${piece.price.toLocaleString()}` : "Inquire";
         card.innerHTML = `
           <div class="work-caption">
             <span class="work-title">${piece.title}</span>
-            <span class="work-size">${piece.sizeLabel}</span>
           </div>
           <div class="work-thumb-wrap">
             <img src="${piece.photo}" alt="${piece.title}" loading="lazy" />
@@ -3333,13 +3387,6 @@
       if (on) viewer.setAttribute("auto-rotate", "");
       else viewer.removeAttribute("auto-rotate");
       btnRotate.classList.toggle("active", on);
-    });
-
-    // Ambient tree-ring backdrop toggle
-    const btnRings = document.getElementById("btn-rings");
-    btnRings.addEventListener("click", () => {
-      const hidden = elAmbientRings.classList.toggle("hidden");
-      btnRings.classList.toggle("active", !hidden);
     });
 
     // Lighting preset cycle
