@@ -1,0 +1,14 @@
+# Large uncompressed masters, logs, and downloaded scrapes stay local
+pieces/
+catalog/*.html
+catalog/*.css
+catalog/*.png
+catalog/previews/
+catalog/previews_more/
+models/
+*.webp
+!site/assets/*.webp
+!site/photos/*.webp
+.DS_Store
+__pycache__/
+*.log

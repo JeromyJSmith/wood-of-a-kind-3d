@@ -1,0 +1,13 @@
+[
+  {
+    "slug": "01-mushroom-vine-table",
+    "title": "Mushroom Vine Side Table",
+    "category": "Indoor Furnishings",
+    "subtitle": "Braided natural vine legs, wood-slice mosaic top & carved wooden mushrooms",
+    "model": "./models/01-mushroom-vine-table.glb",
+    "photo": "./photos/01-mushroom-vine-table.webp",
+    "sizeBytes": 2097840,
+    "sizeLabel": "2.0 MB",
+    "pipelineLabel": "TRELLIS.2 1024 \u00b7 PBR"
+  }
+]

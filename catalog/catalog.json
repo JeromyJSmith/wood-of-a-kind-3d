@@ -1,0 +1,3639 @@
+[
+  {
+    "scope": "1::added::1a5c21e2-fc00-40fb-9c25-fd0183303117",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "f2b375bf-a2e9-48d9-8c48-2a80f7980048",
+        "position": 0,
+        "storage_path": "pieces/1/main/fa636751-8185-4e25-863b-dc1b8a33ee38.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "e21c8a7c-2d6d-45b8-aa60-c1edeef653bd",
+        "position": 0,
+        "storage_path": "pieces/1/outdoor-showroom/80e477c4-a59e-423b-b551-1a2423810e43.png"
+      },
+      {
+        "id": "0d5f2cb4-9350-4f6d-a971-db46bfb81921",
+        "position": 2,
+        "storage_path": "pieces/1/extras/edited/e8acd4f5-05bb-44f2-9401-0009e43d2d4e.png"
+      },
+      {
+        "id": "903bec27-2607-4404-817d-9c8cadb6ea6c",
+        "position": 2,
+        "storage_path": "pieces/1/extras/studio/2d520e58-9a94-4759-bbb9-57a61207a57f.png"
+      },
+      {
+        "id": "233ebc62-97bb-487b-9416-3016af89f991",
+        "position": 3,
+        "storage_path": "pieces/1/extras/creamy/support-cleanup-6b17252f-bdab-40ae-97f5-e2e8aaf685f3.png"
+      },
+      {
+        "id": "4a8987b6-11a8-4a25-836b-b7162970db7d",
+        "position": 4,
+        "storage_path": "pieces/1/extras/creamy/support-cleanup-b1cddb1f-e99a-4a53-827f-03e1d1d7662a.png"
+      },
+      {
+        "id": "e18de70a-c5e2-4d6f-8e3e-766fab99d1d0",
+        "position": 5,
+        "storage_path": "pieces/1/extras/creamy/4efa23a9-597c-417f-8747-42eb93522712.png"
+      },
+      {
+        "id": "61101e0d-f366-4c7f-8122-678dee835089",
+        "position": 6,
+        "storage_path": "pieces/1/extras/creamy/support-cleanup-eb7eefb6-107b-42a9-a4b1-08133d00c96b.png"
+      },
+      {
+        "id": "d8fbb10a-4089-42c9-9d1f-3778c86d641a",
+        "position": 7,
+        "storage_path": "pieces/1/extras/studio/8566a38e-857c-4abf-9b4c-55d285a48118.png"
+      }
+    ],
+    "dom_order": 1,
+    "has_studio": true,
+    "num_views": 9,
+    "suitability_score": 100,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "9 total photos/angles",
+      "featured near top (#2)"
+    ]
+  },
+  {
+    "scope": "1::added::6daceaf8-c55d-4e53-a8c6-e53f2e18e22a",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "6aa607fe-eb71-433e-89db-e874f4028995",
+        "position": 0,
+        "storage_path": "pieces/1/extras/studio/dba8a0b8-63c4-47fa-b2ee-f2f6e2bd331a.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "1bf591ec-5339-4370-abdc-876c3d98eb3b",
+        "position": 1,
+        "storage_path": "pieces/1/extras/creamy/732f25d5-fbb4-40cd-a63f-7af9bc470cfc.png"
+      },
+      {
+        "id": "b1b3143f-71e2-44a6-b8b0-570728d7722b",
+        "position": 2,
+        "storage_path": "pieces/1/main/3a639ac7-f537-4130-8448-1e398aaa87ea.jpg"
+      },
+      {
+        "id": "dba1eb84-cc5d-4aa9-a185-fc1a76dc54a2",
+        "position": 3,
+        "storage_path": "pieces/1/extras/8159bc65-bde1-4f95-b795-8fd374e35c9b.jpg"
+      },
+      {
+        "id": "f06797f5-d3a7-418b-8624-2c5085a16d59",
+        "position": 4,
+        "storage_path": "pieces/1/extras/fda46600-7346-47a6-8918-f0a797f9c36d.jpg"
+      },
+      {
+        "id": "20088434-0f05-4630-b912-cced938697f1",
+        "position": 6,
+        "storage_path": "pieces/1/extras/studio/958330e1-604a-4f13-a237-28ba6f64c3d3.png"
+      },
+      {
+        "id": "8c6ff94d-4b02-4e3d-9f27-1f378e203b4a",
+        "position": 8,
+        "storage_path": "pieces/1/extras/cc994b03-6fd4-4a4f-9306-206d412a35b4.jpg"
+      },
+      {
+        "id": "669e8cf7-8604-40be-8578-fa29a9950e4c",
+        "position": 27,
+        "storage_path": "pieces/1/extras/creamy/e61f4caa-7e47-43af-bbe0-3e4fc8679600.png"
+      }
+    ],
+    "dom_order": 2,
+    "has_studio": true,
+    "num_views": 8,
+    "suitability_score": 100,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "8 total photos/angles",
+      "featured near top (#3)"
+    ]
+  },
+  {
+    "scope": "1::added::1e45ae04-ce51-408f-8cd6-91251b0bb2ff",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "573caf06-1bc5-4fbc-95b1-29f6f75bb235",
+        "position": 0,
+        "storage_path": "pieces/1/studio/3b2a5a3d-e838-4482-a1d7-6914f05943c3.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "99a5480b-bc15-4cce-b671-1aa21b944b21",
+        "position": 0,
+        "storage_path": "pieces/1/extras/23d4e191-9ea0-419a-be7c-73b3d4af1660.png"
+      },
+      {
+        "id": "e90f592a-00d3-4deb-864b-38fa44169e54",
+        "position": 1,
+        "storage_path": "pieces/1/extras/35ead6c3-55ad-4edd-8d61-c108a1304cf1.jpg"
+      },
+      {
+        "id": "ee7f5775-fa2c-4844-922f-2b5c2dc6d508",
+        "position": 2,
+        "storage_path": "pieces/1/extras/8f84392f-2f6b-4670-ada4-98e049b892a4.jpg"
+      }
+    ],
+    "dom_order": 11,
+    "has_studio": true,
+    "num_views": 4,
+    "suitability_score": 97,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "4 total photos/angles",
+      "featured near top (#12)"
+    ]
+  },
+  {
+    "scope": "1::added::b6debf56-79ea-4723-89b7-7046ec0160ea",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "623a26ef-942a-40c1-b73a-4bdf0cab40e5",
+        "position": 0,
+        "storage_path": "pieces/1/extras/0e7ce6ef-1de6-4010-8fec-2a408ba2970b.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "87b0a89c-bbcf-4f1f-80a3-39c24581b403",
+        "position": 0,
+        "storage_path": "pieces/1/extras/studio/78cecca5-6bc6-42c1-8f25-931d01e995f0.png"
+      },
+      {
+        "id": "e14e8a2f-cfd1-43da-9c54-bbeda710ffc2",
+        "position": 1,
+        "storage_path": "pieces/1/studio/f1d7d61a-9e28-4239-88ab-aa75b7ea04ab.png"
+      }
+    ],
+    "dom_order": 13,
+    "has_studio": true,
+    "num_views": 3,
+    "suitability_score": 94,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "3 total photos/angles",
+      "featured near top (#14)"
+    ]
+  },
+  {
+    "scope": "1::added::35c83ae9-1c19-40a2-bc49-8c581cc2e342",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "e90da64b-3eaf-4db3-8f95-74cd3e708daf",
+        "position": 0,
+        "storage_path": "pieces/1/main/536c2a39-df97-46ad-bf81-c54a12165e55.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "cec29ebf-60ea-442d-b20f-b905b3628a24",
+        "position": 1,
+        "storage_path": "pieces/1/studio/d9c7b51a-b076-4a1c-9639-18e49f8b0bce.png"
+      }
+    ],
+    "dom_order": 5,
+    "has_studio": true,
+    "num_views": 2,
+    "suitability_score": 91,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "2 total photos/angles",
+      "featured near top (#6)"
+    ]
+  },
+  {
+    "scope": "1::img::6596355c3854810b90f4bcfc_Wood%20of%20a%20Kind-24%20(Large).jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "97756945-1196-4567-8c3d-2a096abd2f37",
+        "position": 0,
+        "storage_path": "pieces/1/studio/8beaaead-d3ac-46e2-89f5-34e3cb6038c6.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "e9938b1e-86df-486e-ad23-aab760ac3980",
+        "position": 0,
+        "storage_path": "pieces/1/extras/studio/3aee0197-5efc-4da0-82e6-4c410dc45211.png"
+      }
+    ],
+    "dom_order": 8,
+    "has_studio": true,
+    "num_views": 2,
+    "suitability_score": 91,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "2 total photos/angles",
+      "featured near top (#9)"
+    ]
+  },
+  {
+    "scope": "1::added::23912a98-ced6-4022-a973-1ce989df0042",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "bab4836d-fc53-4735-929f-652d0ce30455",
+        "position": 0,
+        "storage_path": "pieces/1/main/33ce776f-5724-43af-a34a-bb9d16e08da6.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "661712f4-2d77-4efc-b204-012f60cf2089",
+        "position": 0,
+        "storage_path": "pieces/1/nostool/014a88ba-43f4-45e1-aef9-4542f4f7ab65.png"
+      },
+      {
+        "id": "b1ebb63c-a8ca-48a0-8db8-a3cd16be88ff",
+        "position": 1,
+        "storage_path": "pieces/1/nostool/7fd47e7d-4fd1-4cba-9db4-ba15dd645ed4.png"
+      },
+      {
+        "id": "5322c4e3-d849-433f-88b9-38d16baa3780",
+        "position": 2,
+        "storage_path": "pieces/1/extras/468ca9ab-3f41-4cbc-9ae9-259b952f33a7.png"
+      },
+      {
+        "id": "772b4e67-69bd-4630-9bfd-7fb0a766bd53",
+        "position": 3,
+        "storage_path": "pieces/1/nostool/eec43585-bda1-4486-9bdb-594c4c1e6588.png"
+      }
+    ],
+    "dom_order": 22,
+    "has_studio": true,
+    "num_views": 5,
+    "suitability_score": 90,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "5 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::0b71cf67-b8e7-48eb-9d63-8af5efba7249",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": "kings throne",
+    "main_images": [
+      {
+        "id": "35258dab-174d-45e3-b814-aa5792652eac",
+        "position": 0,
+        "storage_path": "pieces/1/main/7f9a37fa-dab6-4cb0-9c3d-52b601772e28.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "3878d074-ba5a-41be-9c2e-b72aa5282bb7",
+        "position": 0,
+        "storage_path": "pieces/1/extras/73332ae5-abfa-4906-9832-73c89b8140e0.png"
+      },
+      {
+        "id": "b66cd2ab-5fdd-4d11-ab80-20696dc10286",
+        "position": 1,
+        "storage_path": "pieces/1/studio/7f2b341d-a019-4ecd-bb51-5d78c6fb5cb1.png"
+      },
+      {
+        "id": "0d60c633-9a82-43ec-a7c9-b975715a3c99",
+        "position": 2,
+        "storage_path": "pieces/1/extras/7e2748c0-b420-436e-ba48-ec4e553f9919.jpg"
+      }
+    ],
+    "dom_order": 15,
+    "has_studio": true,
+    "num_views": 4,
+    "suitability_score": 87,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "4 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::7f948c56-9736-4238-9f07-b81fbdc97e56",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "1ccd5433-ad85-4fd7-8f83-895df7405275",
+        "position": 0,
+        "storage_path": "pieces/1/studio/d0fc52ae-bbab-450a-9a75-118691fe91a2.png"
+      },
+      {
+        "id": "2c3bd343-028d-455e-8499-95a6e402a489",
+        "position": 0,
+        "storage_path": "pieces/1/studio/dcb25800-dbfb-4173-b129-87c110a20048.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "9a5a7ef4-44c9-4188-92bb-5e005a0c76ae",
+        "position": 0,
+        "storage_path": "pieces/1/extras/2c537e8d-0f6e-4456-bd2a-31cb34a122e3.jpg"
+      }
+    ],
+    "dom_order": 25,
+    "has_studio": true,
+    "num_views": 3,
+    "suitability_score": 84,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "3 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::212d4fea-b72a-4887-bcbd-765626741887",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "2d0189e0-fb66-4956-877c-3a6706bec066",
+        "position": 0,
+        "storage_path": "pieces/1/main/39d1fb5c-cf17-40a0-b993-677d4d9bc49e.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "acf65c04-c2dd-4cf5-8ccd-dc4a189886b5",
+        "position": 0,
+        "storage_path": "pieces/1/extras/creamy/f438e87a-28a6-4706-9e33-b97d9387c8f5.png"
+      },
+      {
+        "id": "59198dbe-f246-4c9f-97f0-b4f00352a842",
+        "position": 1,
+        "storage_path": "pieces/1/extras/creamy/bb59842f-0193-456c-94ac-d7dd0ec7357c.png"
+      }
+    ],
+    "dom_order": 29,
+    "has_studio": true,
+    "num_views": 3,
+    "suitability_score": 84,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "3 total photos/angles"
+    ]
+  },
+  {
+    "scope": "5::Pendant",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "a0208c42-a894-4735-b432-6adf7cca9df4",
+        "position": 0,
+        "storage_path": "pieces/5/studio/8ff20edf-06d8-4d8c-b118-2810b0f22421.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "f89123b6-b14a-45d0-ad8e-35738b04ff20",
+        "position": 0,
+        "storage_path": "pieces/5/extras/696facf9-c38d-40d3-b2f4-b0c6a1b0dded.jpg"
+      },
+      {
+        "id": "d6f4c1ef-e9fb-4d99-992c-a42a1d39bff6",
+        "position": 1,
+        "storage_path": "pieces/5/extras/1276a791-b46d-4118-9d1c-6d5c015189c9.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 3,
+    "suitability_score": 84,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Carvings)",
+      "3 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::9d8e8eba-b77e-4393-8b4c-cf6bdac092d6",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "24dd48ec-4b97-40da-9c96-ccdce7b9cffe",
+        "position": 0,
+        "storage_path": "pieces/1/extras/fc2222bf-6264-413e-a380-d7580ceb230e.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "5e2d4c7f-c71b-465f-8675-44d809a0c071",
+        "position": 0,
+        "storage_path": "pieces/1/studio/0bcc77bd-89c3-42d4-b82e-01d2f6bc6404.png"
+      }
+    ],
+    "dom_order": 16,
+    "has_studio": true,
+    "num_views": 2,
+    "suitability_score": 81,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::968e9af0-755e-46f3-b6a2-39a6911c2a67",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "f792fd72-75b8-4ffd-9efe-051633a3440e",
+        "position": 0,
+        "storage_path": "pieces/1/studio/9bd8751c-89e7-496b-828b-fe0ff12cc3b6.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "f8c76ddc-53fe-465e-872f-acbe601c354b",
+        "position": 1,
+        "storage_path": "pieces/1/extras/4d00212f-dcd2-4034-a110-1bb79ea91fea.png"
+      }
+    ],
+    "dom_order": 18,
+    "has_studio": true,
+    "num_views": 2,
+    "suitability_score": 81,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::50ad7bed-a945-4a92-9c78-167ffebb1f7d",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "575b7e68-c7c2-42e7-b194-07597485a9b6",
+        "position": 0,
+        "storage_path": "pieces/1/studio/2cabf790-c8ff-472a-a1a8-75152995ec10.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "2f6a1605-8d48-47fc-92b3-d0666b70a97f",
+        "position": 0,
+        "storage_path": "pieces/1/extras/studio/ff67e367-e92b-42cb-9b2c-e08586228fda.png"
+      }
+    ],
+    "dom_order": 27,
+    "has_studio": true,
+    "num_views": 2,
+    "suitability_score": 81,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "5::added::a1f05eca-2dc6-4ec3-9985-53368c53717d",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "7282f339-5676-4136-8172-45a0bdbb912c",
+        "position": 0,
+        "storage_path": "pieces/5/creamy/5f51dc95-3bce-4b34-82cc-12ea8af5d573.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "1cac4408-b23c-48b5-93bb-ed292483c57f",
+        "position": 0,
+        "storage_path": "pieces/5/extras/creamy/86d7229f-313a-4e9a-978e-c293e3e4c6c6.png"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 2,
+    "suitability_score": 81,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Carvings)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "5::PINE, WREN & BURL SET",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": "Elk wedding set",
+    "main_images": [
+      {
+        "id": "228c7e96-ef49-4f74-a160-0896198e5c62",
+        "position": 0,
+        "storage_path": "pieces/5/creamy/ed560b0d-2a9c-4f17-9bf2-04d17fb9fb6e.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "c968c6de-b7c7-4500-bf8f-475ccfef38f3",
+        "position": 0,
+        "storage_path": "pieces/5/extras/e80e895b-74d2-47a6-bd12-3c05db955d89.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 2,
+    "suitability_score": 81,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Carvings)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::23902464-f48b-4323-981b-2f5c919498f7",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "cd161ec3-9ff5-4ca3-8186-0caa080022aa",
+        "position": 0,
+        "storage_path": "pieces/1/studio/313a2a0a-519d-4f7b-ac72-06e8869b9cdb.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 9,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 75,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "1 photo",
+      "featured near top (#10)"
+    ]
+  },
+  {
+    "scope": "1::added::6ed93793-111a-48a8-832b-ab107ea29ece",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "1e7a780f-c1bb-4b8f-85dd-b382e1269c78",
+        "position": 0,
+        "storage_path": "pieces/1/studio/a7400ddd-5147-4012-8db8-bd810aebf982.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 20,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 65,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::added::655da51b-c722-4425-b249-e1b5f30efad2",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "e452f72e-d1bd-4790-b640-d6262e42a07e",
+        "position": 0,
+        "storage_path": "pieces/1/studio/13e90717-6d82-4cba-a60e-9a54f7b8fcb1.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 24,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 65,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::added::aea9f6fb-d26d-40fb-a937-d00cdde6a708",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "d1546d17-2021-461d-80f0-d0a5597f52db",
+        "position": 0,
+        "storage_path": "pieces/1/creamy/d0881004-94e3-4e94-abde-f3f55b7b0722.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 28,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 65,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::added::53f5fc45-50dd-4bda-ab79-80beea114878",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "0d3e1bdf-772e-428c-90f6-4ed0bd38cf44",
+        "position": 0,
+        "storage_path": "pieces/5/creamy/6e490377-2020-465e-893e-3579332a7946.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 65,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::added::7222e50e-b73d-476a-b435-91416d07e096",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "19886c6d-e987-4824-a797-5ec78041e62c",
+        "position": 0,
+        "storage_path": "pieces/5/creamy/c58c113c-3ea9-4e1e-a357-92d2abf9c0f2.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 65,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::added::c2b2580a-c4bf-4dfa-aea1-5505efe8b518",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "45ad0d4f-958b-406c-97f7-7a1b6c20b9b3",
+        "position": 0,
+        "storage_path": "pieces/5/creamy/6ba1fcf0-51d4-43e4-a50b-3180d35da0ba.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 65,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::added::30237c1d-ed19-4bac-9c57-e199827a7a80",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "47288629-ca62-4f49-ba74-f42e76426eeb",
+        "position": 0,
+        "storage_path": "pieces/5/creamy/3fd5820c-d52e-4a27-bd76-11ff0d0988aa.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 65,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::added::f7897db2-4a01-4e9a-b817-3c8e2110740f",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "6877b2c8-7745-4871-aba6-0433c27a6c3f",
+        "position": 0,
+        "storage_path": "pieces/5/creamy/7f3b2920-0e95-442e-a209-3cf970c66e9c.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 65,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::added::39aa304e-e723-4723-9963-9f533cdc8e54",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "df39995f-1642-4178-9e42-56bd60aa6df0",
+        "position": 0,
+        "storage_path": "pieces/5/creamy/f248cc22-42fe-42f3-a06d-221a04080910.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 65,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::img::66ca59b6b14f1d2296ff63cc_Wood%20of%20a%20Kind-128.jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "ae534040-18b9-4536-90c4-bcb08445970d",
+        "position": 0,
+        "storage_path": "pieces/1/main/0d3ade65-dc75-48c9-981d-cbd80c90667c.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "12267de7-9474-4ddc-8cf1-0e42cad2cd14",
+        "position": 0,
+        "storage_path": "pieces/1/extras/b10ffe7d-0822-472a-a84b-ed59b7642248.jpg"
+      },
+      {
+        "id": "ef0ed79d-087b-4595-b792-f7fa2a32d9e4",
+        "position": 1,
+        "storage_path": "pieces/1/extras/64c404ac-e070-4a4b-820e-7a8e94cda193.jpg"
+      },
+      {
+        "id": "b8ac8c36-9221-46e1-a586-4554a672be9f",
+        "position": 2,
+        "storage_path": "pieces/1/extras/05099778-9d88-44e6-8035-d39fdf956291.jpg"
+      },
+      {
+        "id": "2cd6c186-edc4-4145-8e66-73d0c0ab815e",
+        "position": 3,
+        "storage_path": "pieces/1/extras/841c9147-46fb-43d1-a4cf-d977adad52a5.jpg"
+      }
+    ],
+    "dom_order": 0,
+    "has_studio": false,
+    "num_views": 5,
+    "suitability_score": 60,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "5 total photos/angles",
+      "featured near top (#1)"
+    ]
+  },
+  {
+    "scope": "1::added::818868c1-5cdd-4a75-a5fe-65eb18ca2ca3",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "04012729-0feb-4e2c-aa8a-0febecf692ab",
+        "position": 0,
+        "storage_path": "pieces/1/main/e12c036b-58fa-466d-839b-b4dbf0969773.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "a5ebe8a1-482b-4d93-aa7c-4a5a3d07a25d",
+        "position": 2,
+        "storage_path": "pieces/1/extras/b4df5465-4050-480d-bffb-c50143278f17.png"
+      },
+      {
+        "id": "f3898fbd-5316-42f6-b4b8-dc17eff20160",
+        "position": 3,
+        "storage_path": "pieces/1/extras/fc44ed43-5e4f-4d2a-8a56-eaeefc314af9.png"
+      },
+      {
+        "id": "8f21330d-8cef-40fd-8f38-4ccc4e33c9a0",
+        "position": 5,
+        "storage_path": "pieces/1/extras/d1916904-5483-4aaa-ae68-a7b8427f70a3.png"
+      },
+      {
+        "id": "213f9810-25a2-46d3-8bbe-686345f754cf",
+        "position": 11,
+        "storage_path": "pieces/1/extras/b014a83e-9489-4255-9af1-ac2226f30f08.png"
+      }
+    ],
+    "dom_order": 3,
+    "has_studio": false,
+    "num_views": 5,
+    "suitability_score": 60,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "5 total photos/angles",
+      "featured near top (#4)"
+    ]
+  },
+  {
+    "scope": "1::added::18613b0f-ac37-4223-839a-96d0f9be68cd",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "04cb8dea-35b0-4e6b-b842-2803143eb668",
+        "position": 0,
+        "storage_path": "pieces/1/extras/dd1b948d-3628-4a07-9e19-54c0736e9074.png"
+      },
+      {
+        "id": "64657128-5c3c-4bf8-9656-dec3ea89d002",
+        "position": 0,
+        "storage_path": "pieces/1/extras/0ab76a77-64a7-4d59-8a64-d1ad660003ee.png"
+      },
+      {
+        "id": "956cc78f-afc0-44f2-9650-3f3150082132",
+        "position": 0,
+        "storage_path": "pieces/1/main/04820479-278a-41b2-91ba-b88e6e44b768.jpg"
+      },
+      {
+        "id": "a1089d42-5fd0-444b-925d-d7c740ca67cd",
+        "position": 0,
+        "storage_path": "pieces/1/extras/a99c8e79-e9b4-4f11-8845-51a15ea9e0df.webp"
+      },
+      {
+        "id": "d4d8820e-a80b-4afa-b856-0d4f2bc9b4d8",
+        "position": 0,
+        "storage_path": "pieces/1/main/727b8a22-a294-48b4-a60f-8692fbb0617b.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "069e6553-23be-4cee-baff-3f49b5949cc3",
+        "position": 0,
+        "storage_path": "pieces/1/extras/b859c540-1446-4841-aa44-d8e5df555533.webp"
+      }
+    ],
+    "dom_order": 14,
+    "has_studio": false,
+    "num_views": 6,
+    "suitability_score": 60,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "6 total photos/angles",
+      "featured near top (#15)"
+    ]
+  },
+  {
+    "scope": "1::added::d51133ff-e9ac-465a-b351-b9981db81abf",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "347d9f12-7cf6-4259-9bfa-cae650c87572",
+        "position": 0,
+        "storage_path": "pieces/1/main/ec6be5f4-b2d9-4414-93e2-18c703acc2da.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "f1fa0a27-00cb-4978-9b63-b5c12239cb0b",
+        "position": 0,
+        "storage_path": "pieces/1/extras/2cb2098b-7c1e-4c39-adc9-24c5670d3864.png"
+      },
+      {
+        "id": "7e336f16-6e5c-4333-9604-d1bfd7cea4d9",
+        "position": 1,
+        "storage_path": "pieces/1/extras/4b6969f2-e9a8-450c-a3cd-408374429bd7.png"
+      },
+      {
+        "id": "120c1027-369f-4494-aa5d-b8306edfe4c0",
+        "position": 2,
+        "storage_path": "pieces/1/extras/f9ae3d46-686d-4d4b-971d-3fe594ec279d.png"
+      }
+    ],
+    "dom_order": 4,
+    "has_studio": false,
+    "num_views": 4,
+    "suitability_score": 57,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "4 total photos/angles",
+      "featured near top (#5)"
+    ]
+  },
+  {
+    "scope": "8::added::26d926d8-ccdd-4471-9022-6db5af3c1fa7",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [
+      {
+        "id": "fcfa6fb5-ede0-4a02-bc1b-26d76bf244c1",
+        "position": 0,
+        "storage_path": "pieces/8/studio/5c5bd998-253f-4607-8329-b99104fc1daf.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "1864ddf3-67cd-4fc0-a51a-fa45a8e888b9",
+        "position": 0,
+        "storage_path": "pieces/8/extras/41a186b1-7697-47ca-bb4f-84cddde2a984.png"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 2,
+    "suitability_score": 56,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::2f643085-6391-48f6-8b71-86a963c32caa",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "3dd44a2e-a84f-4b7b-b089-0085096294cc",
+        "position": 0,
+        "storage_path": "pieces/1/main/89edd195-cca8-4366-a639-587c62ae7e63.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "bb7b35b5-45f5-495c-a08c-4d2c65d302c7",
+        "position": 5,
+        "storage_path": "pieces/1/extras/311bff29-d3c5-4c98-a90e-cb4f9665e222.png"
+      },
+      {
+        "id": "00a7302f-d6ef-46cb-b295-4c1f70ce714a",
+        "position": 22,
+        "storage_path": "pieces/1/extras/ef691991-47de-4adf-9517-d1146619af45.png"
+      }
+    ],
+    "dom_order": 6,
+    "has_studio": false,
+    "num_views": 3,
+    "suitability_score": 54,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "3 total photos/angles",
+      "featured near top (#7)"
+    ]
+  },
+  {
+    "scope": "1::img::659638971550e5acc9f13851_Wood%20of%20a%20Kind-26%20(Large).jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "e7eef8f5-a015-453f-b5e4-859ad1dee397",
+        "position": 0,
+        "storage_path": "pieces/1/extras/59f01e60-2f32-4564-bf08-3562d844b381.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "a7a45262-4ab7-433d-949e-67a517d9ac89",
+        "position": 0,
+        "storage_path": "pieces/1/extras/316947a3-f507-4df3-83e1-51f2e966bf0e.jpg"
+      },
+      {
+        "id": "dbc52df2-2a53-46f9-bfb1-46ee5344011e",
+        "position": 1,
+        "storage_path": "pieces/1/extras/611ef767-dac4-4855-acdd-84af66ecd789.jpg"
+      }
+    ],
+    "dom_order": 10,
+    "has_studio": false,
+    "num_views": 3,
+    "suitability_score": 54,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "3 total photos/angles",
+      "featured near top (#11)"
+    ]
+  },
+  {
+    "scope": "1::added::d59faf34-29af-4161-b461-c4d13f9800aa",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "84000733-2d54-4d70-95e8-860c793fe6de",
+        "position": 0,
+        "storage_path": "pieces/1/extras/b2a1422e-69a3-4680-ae5e-c755f30018f3.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "35bc96e3-1b4c-4091-a74d-e60e4f56ef7b",
+        "position": 4,
+        "storage_path": "pieces/1/extras/1df74927-db09-4f44-9e94-56499f30f2ee.png"
+      }
+    ],
+    "dom_order": 7,
+    "has_studio": false,
+    "num_views": 2,
+    "suitability_score": 51,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "2 total photos/angles",
+      "featured near top (#8)"
+    ]
+  },
+  {
+    "scope": "1::img::659634e0e1741ae3dfd984a5_Wood%20of%20a%20Kind-5%20(Large).jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "791d8217-aff6-4e5a-9f0b-ec177314c3cc",
+        "position": 0,
+        "storage_path": "pieces/1/extras/ecbcf52b-a1c4-4d1b-8d08-fec5d61cd887.jpg"
+      },
+      {
+        "id": "59e80140-3ec3-41e3-b4d1-93d72614786b",
+        "position": 1,
+        "storage_path": "pieces/1/extras/afc66726-bdf3-4792-a356-76eea11e98de.jpg"
+      },
+      {
+        "id": "756816ea-a212-4d4b-aece-c9dfe21d4113",
+        "position": 2,
+        "storage_path": "pieces/1/extras/95a27c3c-8c48-4ba2-ac88-1abe65ecb4e2.jpg"
+      },
+      {
+        "id": "a3ffb27b-48b4-45fa-9583-9fb874c84ab8",
+        "position": 3,
+        "storage_path": "pieces/1/extras/a627637f-6a9f-4712-951f-a55b253e5ddb.jpg"
+      },
+      {
+        "id": "1a5f297a-65be-4848-b5f6-74340dbbc9f2",
+        "position": 4,
+        "storage_path": "pieces/1/extras/outdoor-showroom/e698edde-62af-47f0-862d-014a54063ece.png"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 5,
+    "suitability_score": 50,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "5 total photos/angles"
+    ]
+  },
+  {
+    "scope": "9::added::af9ca00f-e091-4425-92b9-37dd0dedb23a",
+    "category_id": "9",
+    "category_name": "P2 BURLS",
+    "title": null,
+    "main_images": [
+      {
+        "id": "796797a8-6841-4898-a5d8-0887a3a81255",
+        "position": 0,
+        "storage_path": "pieces/9/main/81d424df-b536-4360-b864-5ce6fd8493ef.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "927145d0-fe2f-4757-88e0-2df51fa43bc7",
+        "position": 0,
+        "storage_path": "pieces/9/extras/2799694d-c165-4e4f-91b8-efe671290a39.jpg"
+      },
+      {
+        "id": "826b1956-8c47-437b-9502-60e578c4031b",
+        "position": 2,
+        "storage_path": "pieces/9/extras/4062680a-5f61-41b4-9db4-9a1180c81fff.jpg"
+      },
+      {
+        "id": "b50b0a0d-f31c-45d1-b82e-c099de5b9851",
+        "position": 3,
+        "storage_path": "pieces/9/extras/3495eff4-4a0a-43f6-8777-7d6dceab9b78.jpg"
+      },
+      {
+        "id": "4a28f8ff-8414-402f-a431-30138d82bdfa",
+        "position": 5,
+        "storage_path": "pieces/9/extras/5f571706-1d76-4dff-adcd-98b3732b0f2b.jpg"
+      },
+      {
+        "id": "0825a0a8-920d-490f-b4bd-ca22cbe7793e",
+        "position": 6,
+        "storage_path": "pieces/9/extras/dc556722-0b5d-4325-98dc-0a1adbc890be.jpg"
+      },
+      {
+        "id": "7054d7c1-6924-4176-a055-6a76851ef6cb",
+        "position": 7,
+        "storage_path": "pieces/9/extras/83056605-b91d-4893-82a8-969474512315.jpg"
+      },
+      {
+        "id": "cbde6c1d-24dc-492c-a2ab-e31b869779e2",
+        "position": 9,
+        "storage_path": "pieces/9/extras/505d22b8-a9a3-49de-a9fb-03153133a6b6.jpg"
+      },
+      {
+        "id": "adca1251-4d9f-443e-bac2-29bc30e33452",
+        "position": 10,
+        "storage_path": "pieces/9/extras/cda81eac-0631-462e-aa31-b4ed9cf84410.jpg"
+      },
+      {
+        "id": "59522627-921d-454a-a173-c9a699d732b4",
+        "position": 15,
+        "storage_path": "pieces/9/extras/acb5e11f-726d-4d76-935c-e1c78eec2225.jpg"
+      },
+      {
+        "id": "1bbd199c-bd04-415c-a3b2-06f6cfef9caa",
+        "position": 16,
+        "storage_path": "pieces/9/extras/f5286fdf-6d23-4f4d-b519-c35a208b0353.jpg"
+      },
+      {
+        "id": "ad1201a4-468f-4a05-a4ca-7888767ec6b7",
+        "position": 17,
+        "storage_path": "pieces/9/extras/6772a37a-46c3-4c88-80e3-aab7da3f3607.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 12,
+    "suitability_score": 50,
+    "suitability_reasons": [
+      "standalone object category (P2 BURLS)",
+      "12 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::67f744b6694284ac8be467b1_Wood%20of%20a%20Kind-12.jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "f4fdcf91-13bc-458a-8a21-13bb2839e987",
+        "position": 0,
+        "storage_path": "pieces/1/extras/4fb020ba-9c93-449b-980c-7d79e2479fba.jpg"
+      },
+      {
+        "id": "6c722ebb-28de-40c6-9bc7-fbd1d278793c",
+        "position": 1,
+        "storage_path": "pieces/1/extras/09686008-7f4f-4915-8200-0e23dba7c20d.jpg"
+      },
+      {
+        "id": "345000b9-be3e-40e4-8ad8-20e2f24c54a3",
+        "position": 2,
+        "storage_path": "pieces/1/extras/5ebe96aa-3cd8-4a2a-bf38-2acfded9f775.jpg"
+      },
+      {
+        "id": "510f161c-be8b-49b1-a07b-02eec865f04d",
+        "position": 3,
+        "storage_path": "pieces/1/extras/7d62a131-41cb-471d-8ce2-d3b4024328a5.jpg"
+      },
+      {
+        "id": "afa08b65-eb2b-4db4-a823-2483ebbe9f7f",
+        "position": 4,
+        "storage_path": "pieces/1/extras/3b2fb754-4cb0-4e41-8502-802072f7f416.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 5,
+    "suitability_score": 50,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "5 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::659638f790cf72849d693b29_Wood%20of%20a%20Kind-41%20(Large).jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "70a73574-7ae5-4661-8a90-69976f866849",
+        "position": 0,
+        "storage_path": "pieces/1/extras/3cb182f5-65d1-4446-acbe-faebafe57adc.jpg"
+      },
+      {
+        "id": "d1b55d6d-1248-41d9-964a-af37f96c52ca",
+        "position": 1,
+        "storage_path": "pieces/1/extras/92e9063b-02bd-45e0-9ab7-a87e6abab0c5.jpg"
+      },
+      {
+        "id": "4cc57562-3e71-4781-91ae-c3f2349a7ce7",
+        "position": 2,
+        "storage_path": "pieces/1/extras/c64fb400-a1f2-4b26-9cf1-3160f57425f0.jpg"
+      },
+      {
+        "id": "e970c310-1990-452f-8765-23334287acd1",
+        "position": 3,
+        "storage_path": "pieces/1/extras/c986024f-96b1-4841-8aae-a52062fbde37.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 4,
+    "suitability_score": 47,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "4 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::690f46ddb098b898393191b1_cabin%20railing%20copy.jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "8a99c023-8a05-4669-887d-008bf11119a6",
+        "position": 0,
+        "storage_path": "pieces/1/extras/12bad54f-c068-4798-b88e-39a955c6e82b.jpg"
+      },
+      {
+        "id": "1ee019d8-abe4-4d51-aacc-4a3d5a02f9a3",
+        "position": 1,
+        "storage_path": "pieces/1/extras/23843061-9929-42a0-8f14-cbd9db032e56.jpg"
+      },
+      {
+        "id": "713b502a-b8d8-4138-b2cd-2db34d6ea762",
+        "position": 2,
+        "storage_path": "pieces/1/extras/ab99267a-c4a6-4ff7-9202-9d673866a256.jpg"
+      },
+      {
+        "id": "1e2a8a21-3066-4fb2-a2b3-a60e873514d8",
+        "position": 3,
+        "storage_path": "pieces/1/extras/aada0f7b-9c17-45f2-b40e-cb6eafcb849f.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 4,
+    "suitability_score": 47,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "4 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::6596359f7a5c132fe0fe8d8b_Wood%20of%20a%20Kind-48%20(Large).jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "b9399d3d-65a3-4cf4-9977-d2343fb6344b",
+        "position": 0,
+        "storage_path": "pieces/1/extras/d1fe4395-0606-4d68-b956-048e9f24f1af.jpg"
+      },
+      {
+        "id": "2933da70-ddb4-4727-833f-06eee65f6456",
+        "position": 1,
+        "storage_path": "pieces/1/extras/ff67e0fa-3719-4d6b-a2e6-3b5e2e1d7851.jpg"
+      },
+      {
+        "id": "8c6379d0-ce29-4171-99cc-459cd716041d",
+        "position": 2,
+        "storage_path": "pieces/1/extras/792f703e-6a70-4c77-acc1-d37e997d2b60.jpg"
+      },
+      {
+        "id": "979debcf-6260-4ec4-b5e1-a08fe1c4914f",
+        "position": 3,
+        "storage_path": "pieces/1/extras/8997fe4b-4a77-4206-9fb6-2a0d0e5918f5.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 4,
+    "suitability_score": 47,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "4 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::6596375f1550e5acc9f06b02_Wood%20of%20a%20Kind-65%20(Large).jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "ce965472-7d22-4f7f-a2da-f302d152a1c7",
+        "position": 0,
+        "storage_path": "pieces/1/extras/e7a6ce31-f79e-4982-b4b0-688c25aaff69.jpg"
+      },
+      {
+        "id": "27c8ccc8-a1ce-4a20-a461-661c55ca9acf",
+        "position": 1,
+        "storage_path": "pieces/1/extras/ac8836bd-1a44-4a47-864f-8937010252d7.jpg"
+      },
+      {
+        "id": "028ac189-dd72-474e-a066-e56e74aea1b2",
+        "position": 2,
+        "storage_path": "pieces/1/extras/d59d9578-9c0d-4837-9885-9ea9619ba346.jpg"
+      },
+      {
+        "id": "58ad828d-5468-4d7c-92db-041a7ae53a9c",
+        "position": 3,
+        "storage_path": "pieces/1/extras/6697e91d-baad-4f3c-9cc0-313ad9e8139e.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 4,
+    "suitability_score": 47,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "4 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::6596354abf01415ff3f96adb_Wood%20of%20a%20Kind-15%20(Large).jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "d9c97e13-5c2d-46af-9a68-dbb09d5fce6d",
+        "position": 0,
+        "storage_path": "pieces/1/extras/3f35a0ff-b5cd-4ecc-8b3d-779942234cf6.jpg"
+      },
+      {
+        "id": "acab5da9-90ac-4fa9-a244-f86f3fec74b3",
+        "position": 1,
+        "storage_path": "pieces/1/extras/dd51356a-c588-412c-91af-9f4d32316a11.jpg"
+      },
+      {
+        "id": "cccb7e53-3399-4898-9568-c327d7a265da",
+        "position": 2,
+        "storage_path": "pieces/1/extras/4cf3af88-c1e5-4fed-8763-432da92fcee4.jpg"
+      },
+      {
+        "id": "c9d27d75-49c6-4477-83cf-09cda63c4dd8",
+        "position": 6,
+        "storage_path": "pieces/1/extras/da104a49-c5e5-43e0-9ab4-3f75b90206c6.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 4,
+    "suitability_score": 47,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "4 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::67f741f8678311c8592d306c_Wood%20of%20a%20Kind-63.jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "6348bdd8-a437-47af-ba62-2243d550e5a3",
+        "position": 0,
+        "storage_path": "pieces/1/extras/28141745-9b46-477b-9232-4ef2831b08d8.jpg"
+      },
+      {
+        "id": "c503ca73-c435-4c21-ba69-6d41e47b59b8",
+        "position": 1,
+        "storage_path": "pieces/1/extras/5953b8e8-16c4-491d-aea3-1ecbf3c4d136.jpg"
+      },
+      {
+        "id": "44499192-974d-49ba-8162-223210721859",
+        "position": 2,
+        "storage_path": "pieces/1/extras/993551fe-ca0a-4c82-9a9d-38aacababd66.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 3,
+    "suitability_score": 44,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "3 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::ce82231f-2977-48cc-8fec-11053874d79a",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "2c431b7c-3b4a-42d0-932c-c4cf4071c376",
+        "position": 0,
+        "storage_path": "pieces/1/extras/bbab3b59-e250-4f69-85e6-d12def395bda.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "6f66d992-0dd7-4180-8ae7-b8f568f2a94e",
+        "position": 0,
+        "storage_path": "pieces/1/main/d238370a-09a1-48bd-ae0a-fb5c6b359184.jpg"
+      }
+    ],
+    "dom_order": 30,
+    "has_studio": false,
+    "num_views": 2,
+    "suitability_score": 41,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "5::added::0e2a33f5-3095-4497-90db-6ed8308e5ad4",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "ca8b0c41-d26d-466d-9a2c-b535d4935d2a",
+        "position": 0,
+        "storage_path": "pieces/5/main/62bf1d42-77c4-4dbd-b79d-70cfd3aba2c3.jpg"
+      },
+      {
+        "id": "e457bafd-9dfa-41ae-909b-34b3fd2e7629",
+        "position": 0,
+        "storage_path": "pieces/5/main/e96b1eb5-5567-459b-9e58-9ea19171f925.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 2,
+    "suitability_score": 41,
+    "suitability_reasons": [
+      "standalone object category (Carvings)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::6596359ffeaade98d81a39d1_Wood%20of%20a%20Kind-42%20(Large).jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "f3f741d7-6abd-4188-83f7-3fd1b5084fa6",
+        "position": 0,
+        "storage_path": "pieces/1/extras/7a6c88fd-a68e-4616-b0f3-a2fb45e6faa2.jpg"
+      },
+      {
+        "id": "0f76ad03-1692-49b9-b5ad-bda5b63f28bb",
+        "position": 1,
+        "storage_path": "pieces/1/extras/a4cdc2b0-f8ba-4909-a10a-30b4115a54d0.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 2,
+    "suitability_score": 41,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "8::added::7bcde9c9-c9ed-4db8-a26d-e63a7b1b6079",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [
+      {
+        "id": "5b346d8c-6a6c-40f6-9d3c-542592aeb664",
+        "position": 0,
+        "storage_path": "pieces/8/studio/a737fbdf-e42c-4cb7-957a-6cb21f53913e.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 40,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::added::cac1d476-fd57-4b06-9953-9288cf7517ec",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "5bab37c5-ded1-4171-917a-2f3b98152cdb",
+        "position": 0,
+        "storage_path": "pieces/1/main/fc73f6e8-b011-4fa8-9917-580d791c9b1d.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 12,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 35,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo",
+      "featured near top (#13)"
+    ]
+  },
+  {
+    "scope": "2::WISHBONE\u00a0SWING",
+    "category_id": "2",
+    "category_name": "Outdoor Furniture",
+    "title": null,
+    "main_images": [
+      {
+        "id": "b71bedb7-40c9-4c37-9cc6-a31b5c9c7519",
+        "position": 0,
+        "storage_path": "pieces/2/extras/outdoor-showroom/a68c7c9c-85fb-4373-9e6c-5d629a199c28.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "06b4ed42-5e53-494e-a7c6-c87cea87de71",
+        "position": 0,
+        "storage_path": "pieces/2/extras/outdoor-showroom/28df2646-4433-4747-8683-4983cecd60d0.png"
+      },
+      {
+        "id": "3e78ff4d-3451-4443-b1a3-15c9313b9465",
+        "position": 1,
+        "storage_path": "pieces/2/extras/outdoor-showroom/ba3c0ba2-608d-4e72-bda4-9d94e817ef58.png"
+      },
+      {
+        "id": "edfb7a89-0a12-409e-b7ee-87997fe11ef8",
+        "position": 2,
+        "storage_path": "pieces/2/extras/8e2c1947-2b5e-4204-8b1a-b1288bce9939.png"
+      },
+      {
+        "id": "f76fdcfc-aa52-4e39-8849-1ab48c244e7d",
+        "position": 3,
+        "storage_path": "pieces/2/extras/outdoor-showroom/7ffe8a60-468b-4bfa-881f-743e71736e8b.png"
+      },
+      {
+        "id": "c6406f07-e183-4d53-ab23-48bb0e87e0a5",
+        "position": 4,
+        "storage_path": "pieces/2/main/8dfbb1d9-3893-4920-b316-b6ed0c484661.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 6,
+    "suitability_score": 35,
+    "suitability_reasons": [
+      "outdoor furniture (may have outdoor bg)",
+      "6 total photos/angles"
+    ]
+  },
+  {
+    "scope": "2::Covered Swing Bench",
+    "category_id": "2",
+    "category_name": "Outdoor Furniture",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "2ff65ef4-ae57-4934-a51c-eec8b356c46c",
+        "position": 0,
+        "storage_path": "pieces/2/extras/7867573e-ee90-4b91-b144-fb2594f47119.jpg"
+      },
+      {
+        "id": "90d7f6db-90cc-4d05-9dba-dbf53c0c6202",
+        "position": 1,
+        "storage_path": "pieces/2/extras/5b44e800-e7dd-4c02-90a2-948ed4619374.jpg"
+      },
+      {
+        "id": "cd9f98a8-8b10-42a0-a029-aed0a9b1e71f",
+        "position": 2,
+        "storage_path": "pieces/2/extras/7e454476-f1e7-4c5c-8430-a1b5434809a5.jpg"
+      },
+      {
+        "id": "cb4976f7-3441-478a-8c32-e0395f8c5955",
+        "position": 3,
+        "storage_path": "pieces/2/extras/2757fb16-67f8-41c9-ba36-1a148ee9ff43.jpg"
+      },
+      {
+        "id": "8f328d0e-8bbd-41d5-be12-d1db91474b75",
+        "position": 4,
+        "storage_path": "pieces/2/extras/56d92497-24f3-4e42-89b3-48d973b88c3f.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 5,
+    "suitability_score": 35,
+    "suitability_reasons": [
+      "outdoor furniture (may have outdoor bg)",
+      "5 total photos/angles"
+    ]
+  },
+  {
+    "scope": "2::added::83348d28-97e1-46e0-b841-4dbeb6378874",
+    "category_id": "2",
+    "category_name": "Outdoor Furniture",
+    "title": null,
+    "main_images": [
+      {
+        "id": "75d0d715-c3b2-4377-b388-f9a0208fe6f8",
+        "position": 0,
+        "storage_path": "pieces/2/extras/eb7ffad4-b085-4127-b187-694f85233a37.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "40cf29b5-445e-4726-a3d9-46f7457a8478",
+        "position": 0,
+        "storage_path": "pieces/2/extras/6d8d6ffd-8f9d-4b87-b928-03c8bcf27320.jpg"
+      },
+      {
+        "id": "946770bf-9237-47d1-a773-7588cc71ed7d",
+        "position": 1,
+        "storage_path": "pieces/2/extras/9fbef124-f12c-461b-bbe2-73b60968e50d.jpg"
+      },
+      {
+        "id": "f7189304-14ca-40d9-8628-15e5dbca8114",
+        "position": 2,
+        "storage_path": "pieces/2/extras/29f9f5b8-09a3-4e97-929d-3a122cb1178f.jpg"
+      },
+      {
+        "id": "49c19002-1133-40ef-870f-06daeacf4c48",
+        "position": 3,
+        "storage_path": "pieces/2/extras/98816d74-0a7e-4e13-9e41-8e1020563630.jpg"
+      },
+      {
+        "id": "3eebde60-c943-4c32-8b25-043dc3852629",
+        "position": 5,
+        "storage_path": "pieces/2/main/7a788092-f727-4601-950d-2e5e19d83164.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 6,
+    "suitability_score": 35,
+    "suitability_reasons": [
+      "outdoor furniture (may have outdoor bg)",
+      "6 total photos/angles"
+    ]
+  },
+  {
+    "scope": "2::Private Swing",
+    "category_id": "2",
+    "category_name": "Outdoor Furniture",
+    "title": null,
+    "main_images": [
+      {
+        "id": "4f3ce04e-290f-48f5-bf49-a24e7cedf7e8",
+        "position": 0,
+        "storage_path": "pieces/2/main/0dd91d29-f8d3-4bc0-aa94-f88c1d0694fc.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "58baf887-69d9-4dae-9178-e467e9aa7b21",
+        "position": 0,
+        "storage_path": "pieces/2/extras/3bbd1882-b96f-4e4f-aa05-0c2199e497a1.jpg"
+      },
+      {
+        "id": "85adf48c-f2c2-4557-a27f-6fe539024839",
+        "position": 1,
+        "storage_path": "pieces/2/extras/951b4ff8-7d1b-48e3-ad09-84c1ab718692.jpg"
+      },
+      {
+        "id": "23eaeda3-05af-4c92-bb78-89b3aecf6c42",
+        "position": 2,
+        "storage_path": "pieces/2/extras/b49f44a5-58bd-41e2-84f5-24b0fc95db1c.jpg"
+      },
+      {
+        "id": "434545be-8615-4abc-8c60-352bb648b798",
+        "position": 3,
+        "storage_path": "pieces/2/extras/669edcf5-a32c-46c1-96ae-e76a76e3d4d0.jpg"
+      },
+      {
+        "id": "1ded55a7-8922-4bf3-b583-8cd50473a12d",
+        "position": 4,
+        "storage_path": "pieces/2/extras/f091440d-3903-4549-aa38-313836a39772.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 6,
+    "suitability_score": 35,
+    "suitability_reasons": [
+      "outdoor furniture (may have outdoor bg)",
+      "6 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::added::faa8794a-68c9-45ba-881c-9a2f2beba1c2",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [
+      {
+        "id": "dae0d863-0c2d-4daa-8e2a-9586fdc51d59",
+        "position": 0,
+        "storage_path": "pieces/3/studio/c5ade1ea-cb4e-4781-8eb4-b519fe8b88df.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "ecf7931c-d047-4e43-8a87-209688589040",
+        "position": 0,
+        "storage_path": "pieces/3/extras/b25d0edf-0ebe-49f8-9ed0-3f148c4a763e.png"
+      },
+      {
+        "id": "30881a02-9d84-43b4-8bcf-70e49f728c4c",
+        "position": 1,
+        "storage_path": "pieces/3/extras/19ab0eef-fed4-49ef-9c2d-e2da0b1c0cb5.png"
+      },
+      {
+        "id": "24351bf5-3278-45d3-9169-11b2e00e69d4",
+        "position": 2,
+        "storage_path": "pieces/3/extras/3108229c-d792-4506-a02d-a07eca838d3c.png"
+      },
+      {
+        "id": "5389c362-3779-4ff4-a77d-5986875dd4f3",
+        "position": 3,
+        "storage_path": "pieces/3/extras/b82ffe57-19f6-4fe9-b1ab-7f4faa1a8785.png"
+      },
+      {
+        "id": "2f3ee815-778a-4c0a-8c8a-dbd2c00a90d8",
+        "position": 4,
+        "storage_path": "pieces/3/extras/5001e310-4357-4b06-8a20-af75a226b1e6.png"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 6,
+    "suitability_score": 35,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "large architectural stage (poor single-image 3D)",
+      "6 total photos/angles"
+    ]
+  },
+  {
+    "scope": "2::CERVANTES GRASS-TOP\u00a0TABLE",
+    "category_id": "2",
+    "category_name": "Outdoor Furniture",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "dcb6f380-fe46-48b6-bd45-766bf4cbe606",
+        "position": 0,
+        "storage_path": "pieces/2/extras/5600211b-9f65-482c-98ef-83adb637cde9.jpg"
+      },
+      {
+        "id": "a8be20a6-f4f4-4b1c-9e61-6abd6c34fce3",
+        "position": 1,
+        "storage_path": "pieces/2/extras/86c0cfc1-4b8f-4989-93e8-827153518814.jpg"
+      },
+      {
+        "id": "242c86f2-7e3d-4851-abec-e5ecb6f548f8",
+        "position": 2,
+        "storage_path": "pieces/2/extras/66c8406b-5433-479b-ba35-d86a260a6769.jpg"
+      },
+      {
+        "id": "f36a59ac-d324-4db5-91e9-39016fc5a8d9",
+        "position": 3,
+        "storage_path": "pieces/2/extras/36c5e5c9-f8ee-4bfb-bb28-5eba4a3b8526.jpg"
+      },
+      {
+        "id": "f0fdd336-cff1-4a88-b83d-53761eb2fa7c",
+        "position": 4,
+        "storage_path": "pieces/2/extras/d63a2a3e-df8b-4bce-a02b-704957239bf2.jpg"
+      },
+      {
+        "id": "25e8790c-84ea-4bbd-b6c8-ffc493bd3e6c",
+        "position": 5,
+        "storage_path": "pieces/2/extras/628eab4f-bd93-493d-a189-3c3d41056457.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 6,
+    "suitability_score": 35,
+    "suitability_reasons": [
+      "outdoor furniture (may have outdoor bg)",
+      "6 total photos/angles"
+    ]
+  },
+  {
+    "scope": "2::Cervantes Special Table",
+    "category_id": "2",
+    "category_name": "Outdoor Furniture",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "7b7f0c61-9055-44b7-998e-a1b90fc6451e",
+        "position": 1,
+        "storage_path": "pieces/2/extras/04948cae-1c89-4208-aa0a-2adbe96bf8fc.jpg"
+      },
+      {
+        "id": "cf728c53-bbb2-4d15-8d68-664592162cf4",
+        "position": 2,
+        "storage_path": "pieces/2/extras/90656219-8709-4c13-8638-9e828c2e4a88.jpg"
+      },
+      {
+        "id": "116e4251-1613-41e8-a944-56707bc45b6b",
+        "position": 3,
+        "storage_path": "pieces/2/extras/c0919592-d19d-4b83-b2c2-5dc71905cd9f.jpg"
+      },
+      {
+        "id": "14552460-5723-4db2-99af-b1245f17f9ba",
+        "position": 3,
+        "storage_path": "pieces/2/extras/4043f877-a093-4a57-8968-98679305898d.jpg"
+      },
+      {
+        "id": "fd461b38-a1a0-43ce-9810-805382d7d6dd",
+        "position": 4,
+        "storage_path": "pieces/2/extras/42ea639d-52bc-4466-b93a-471b713dd79d.jpg"
+      },
+      {
+        "id": "b36314ff-025b-4dd3-bd8a-5a937ee9bc75",
+        "position": 5,
+        "storage_path": "pieces/2/extras/628966f0-8131-4840-a17e-e21539bc8c77.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 6,
+    "suitability_score": 35,
+    "suitability_reasons": [
+      "outdoor furniture (may have outdoor bg)",
+      "6 total photos/angles"
+    ]
+  },
+  {
+    "scope": "2::added::30882972-6ab8-49f6-a1c3-b3e485065d36",
+    "category_id": "2",
+    "category_name": "Outdoor Furniture",
+    "title": null,
+    "main_images": [
+      {
+        "id": "29e055e5-8aad-4773-816b-b38dd84b052a",
+        "position": 0,
+        "storage_path": "pieces/2/main/4d55b1ce-43fc-4772-8351-884804b02865.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "3296bfde-2a9a-4df1-8392-9b06dd103735",
+        "position": 0,
+        "storage_path": "pieces/2/extras/5e572064-7832-4619-9eb8-5f38ad3fb935.jpg"
+      },
+      {
+        "id": "c6b3646d-5466-4238-8ba8-8830c6f5a15d",
+        "position": 1,
+        "storage_path": "pieces/2/extras/9a25a18b-a40f-4969-ae6b-1717f0f59c9b.jpg"
+      },
+      {
+        "id": "844a0415-6ff3-479a-8fe8-067198dbf926",
+        "position": 2,
+        "storage_path": "pieces/2/extras/38e857ad-e840-4b58-8bfd-c0cc31e5414a.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 4,
+    "suitability_score": 32,
+    "suitability_reasons": [
+      "outdoor furniture (may have outdoor bg)",
+      "4 total photos/angles"
+    ]
+  },
+  {
+    "scope": "2::added::beea9cd7-541b-4de6-8cb3-77401987d4d5",
+    "category_id": "2",
+    "category_name": "Outdoor Furniture",
+    "title": null,
+    "main_images": [
+      {
+        "id": "df42ab37-4352-4bf5-968c-fc7fddf04439",
+        "position": 0,
+        "storage_path": "pieces/2/extras/a49eb77b-72a6-4c88-86f6-c7503347e02b.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "bd0a3f40-e517-4695-a595-d3ec908e57dd",
+        "position": 0,
+        "storage_path": "pieces/2/extras/620210aa-a344-4bfa-8b47-992c146f2f8f.jpg"
+      },
+      {
+        "id": "f42d1417-6ef8-4a6d-bc4c-a98f531f74fc",
+        "position": 1,
+        "storage_path": "pieces/2/extras/0cadeafc-a7c8-46d4-83cf-3978e7cc1a28.jpg"
+      },
+      {
+        "id": "4a1f0da1-387f-471a-80cb-597b62569e6a",
+        "position": 2,
+        "storage_path": "pieces/2/main/00214118-d5be-4c77-8cc4-231a419b95fb.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 4,
+    "suitability_score": 32,
+    "suitability_reasons": [
+      "outdoor furniture (may have outdoor bg)",
+      "4 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::added::d4b9c3a8-5af9-404d-b504-6dacadc28122",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [
+      {
+        "id": "45ddbf8b-c290-41d5-bec6-5a0084390b2a",
+        "position": 0,
+        "storage_path": "pieces/3/extras/studio/ec7f2add-3441-4a4b-a255-c5240c735aeb.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "b27f1a2c-e5ea-4ab0-8e42-523889f8243c",
+        "position": 0,
+        "storage_path": "pieces/3/extras/9bb7dcca-7796-414b-8a7b-354f0987b927.jpg"
+      },
+      {
+        "id": "46fbe4e1-35e7-4c27-a4e9-1dbb69fddba2",
+        "position": 1,
+        "storage_path": "pieces/3/extras/729f96a2-0d80-44bc-ab0f-e6124e52595f.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 3,
+    "suitability_score": 29,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "large architectural stage (poor single-image 3D)",
+      "3 total photos/angles"
+    ]
+  },
+  {
+    "scope": "2::Natural Swing",
+    "category_id": "2",
+    "category_name": "Outdoor Furniture",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "abc62272-fb35-49f8-904c-10f642ffb378",
+        "position": 0,
+        "storage_path": "pieces/2/extras/1d75d474-d1ef-41c7-8e15-dc82269cf111.png"
+      },
+      {
+        "id": "67b907fa-2705-4aa6-b7b1-6fa8a9851e53",
+        "position": 1,
+        "storage_path": "pieces/2/extras/d268c49c-d095-48d3-8784-0adeaa79341e.jpg"
+      },
+      {
+        "id": "6f5e8ddc-47a6-4804-b6ef-753496a896b6",
+        "position": 2,
+        "storage_path": "pieces/2/extras/728ba885-deee-4ab6-99c0-5fd3ba5d678a.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 3,
+    "suitability_score": 29,
+    "suitability_reasons": [
+      "outdoor furniture (may have outdoor bg)",
+      "3 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::Memorial Sconce",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [
+      {
+        "id": "c3c000d0-2ed5-4175-b289-805b4e065de6",
+        "position": 0,
+        "storage_path": "pieces/3/studio/e14a82f0-ab69-46b6-bcaf-1d91e14c2a1d.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "7ff18a92-8988-4102-b3b8-8a4c3c7038f1",
+        "position": 0,
+        "storage_path": "pieces/3/extras/f98db978-14b6-45d4-945b-23d91db711b3.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 2,
+    "suitability_score": 26,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "large architectural stage (poor single-image 3D)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::added::7b9584ef-bfca-4dfa-b451-e2e7d0d70813",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "55bc49c5-ae3f-4874-979b-8308d5eb530d",
+        "position": 0,
+        "storage_path": "pieces/1/extras/4de78c23-d7b8-4db9-832b-0146cf3b207f.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 17,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::added::615a0305-23c6-4672-b423-92cd4cc8cb07",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "d8c9e7c9-4cb4-4b61-ae10-739c6b4d9e8e",
+        "position": 0,
+        "storage_path": "pieces/1/main/03f92095-55b9-40db-b692-3e162062980e.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 19,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::added::32771ba3-47df-4f94-95ae-89a921cbe0ff",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "ee7f243c-cc88-46d7-8a2a-332af0945dfd",
+        "position": 0,
+        "storage_path": "pieces/1/main/e8114914-4f65-499a-b21d-7bb5271bda51.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 21,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::img::67f744281234ecb0c4fb9af3_Wood%20of%20a%20Kind-77.jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "a0af7dc9-271a-482a-98f9-1b43ae8d7f1d",
+        "position": 0,
+        "storage_path": "pieces/1/main/d732b335-3dbb-43b5-8c8c-20f40198b234.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 23,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::added::1cb5111c-b5c5-4b76-8fe7-3abdda1c45f2",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "9ed7f742-530f-4a34-89e3-dc8645f2d1a1",
+        "position": 0,
+        "storage_path": "pieces/1/main/1ac28010-ef12-45b3-9891-fe884042c55d.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": 26,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "8::added::f3508303-d52c-49b1-ad0c-5aa935d6a6a4",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [
+      {
+        "id": "ffd8c17e-af15-4938-b611-3d1511504af7",
+        "position": 0,
+        "storage_path": "pieces/8/main/783d95f9-9650-4cbf-b721-f528ca6320f7.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "0e3191ba-f5dd-4d09-8fab-fba9dc34e256",
+        "position": 0,
+        "storage_path": "pieces/8/extras/6da2cabd-9c08-4c4a-b9bf-ff4549a5323e.jpg"
+      },
+      {
+        "id": "b170879e-af7e-44b0-a198-d9f434cdac3f",
+        "position": 1,
+        "storage_path": "pieces/8/extras/ae2078e0-1b42-4c71-95cc-ec8a1857923c.jpg"
+      },
+      {
+        "id": "e3f43603-2024-424f-8e6d-76fe2a130235",
+        "position": 2,
+        "storage_path": "pieces/8/extras/459b7d6c-2afc-4f43-addd-881e8a47c13f.jpg"
+      },
+      {
+        "id": "76e9be24-c14e-464c-8911-303dd976de2d",
+        "position": 3,
+        "storage_path": "pieces/8/extras/736f6749-9d9e-4b56-b0e0-69033d249231.jpg"
+      },
+      {
+        "id": "6a9ff7fa-adce-406d-9ecb-704233ec5288",
+        "position": 4,
+        "storage_path": "pieces/8/extras/c9237c72-9e9a-4aff-8fc3-3b803a3477f9.jpg"
+      },
+      {
+        "id": "1b01517f-954f-440a-8ebb-a9484357c70c",
+        "position": 5,
+        "storage_path": "pieces/8/extras/eb5a651d-6571-4e47-974e-d9dccde067e5.jpg"
+      },
+      {
+        "id": "8c166079-54f7-4b2d-8b06-c0e98fcd6b3e",
+        "position": 6,
+        "storage_path": "pieces/8/extras/5ad852cf-9276-45e9-9a63-3baa50da3a04.jpg"
+      },
+      {
+        "id": "19032fca-4c5b-4ebf-a111-5f0fd5e535e4",
+        "position": 7,
+        "storage_path": "pieces/8/extras/fca2183a-bd62-4f51-96e6-c99cd4291242.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 9,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "9 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::659634e03854810b90f469ee_Wood%20of%20a%20Kind-29%20(Large).jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "11ec7347-0edc-4c78-aab1-ba8d63345e47",
+        "position": 0,
+        "storage_path": "pieces/1/extras/3add05dc-e44b-4abe-ab89-04bc2b51f0f1.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::added::272f9aca-0cb7-493e-ab05-ce405eb65396",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "1edfbedd-7d39-4913-b3a2-ae1ecb19eea7",
+        "position": 0,
+        "storage_path": "pieces/5/main/6a53fbcd-3656-4f3f-8525-fed9d3e9ce53.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::added::f5d93d23-a509-4fca-817b-f8834f79df3c",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "46b9e815-c383-49f2-900d-1941b867810a",
+        "position": 0,
+        "storage_path": "pieces/1/4dcca9a6-28dd-4fb1-bd84-57581cbb61b3.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::added::28f23931-58a0-445f-8210-b4098401791e",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "4bda0e97-d595-4adb-8554-2c0e825202cc",
+        "position": 0,
+        "storage_path": "pieces/1/8c8c9fa1-b54c-4317-936e-f52ef179fe87.png"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "8::added::84af6a80-3ab0-4014-b45c-e8e4495e4761",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "585673e2-ab55-4c78-b8ea-fc28a76d705c",
+        "position": 0,
+        "storage_path": "pieces/8/75de6989-3961-4fb2-b4a1-10a4b859be33.jpg"
+      },
+      {
+        "id": "94c98695-d75f-4f13-b7c3-1ffcb3ee1f79",
+        "position": 1,
+        "storage_path": "pieces/8/53e46b10-b8cf-4cae-8dc4-7bdae6fabfc5.jpg"
+      },
+      {
+        "id": "067ef793-80f0-4a5d-bd01-647c36d2f329",
+        "position": 2,
+        "storage_path": "pieces/8/9bd2c2e3-f235-4866-a32d-1ba0002df2d4.jpg"
+      },
+      {
+        "id": "4c4d1cda-cb8a-4c76-a859-13950988351e",
+        "position": 3,
+        "storage_path": "pieces/8/27ffa06d-72f5-457b-b60c-c28dbfebaa33.jpg"
+      },
+      {
+        "id": "30d65043-0dc1-41cc-8640-ee4882e92eec",
+        "position": 4,
+        "storage_path": "pieces/8/fb008f08-0945-457d-aac8-d78f1f81790d.jpg"
+      },
+      {
+        "id": "5a422f1c-148e-4d9c-814c-bcece17376ef",
+        "position": 5,
+        "storage_path": "pieces/8/a6fd5562-c6cb-4666-922a-6da1c9a9b014.jpg"
+      },
+      {
+        "id": "b18ba911-b6f6-4b15-a33d-6382a5ade841",
+        "position": 6,
+        "storage_path": "pieces/8/4719b262-a3cd-4633-a788-63378a9d211b.jpg"
+      },
+      {
+        "id": "be756b75-cc4b-4509-aa28-5a520581faa7",
+        "position": 7,
+        "storage_path": "pieces/8/741773d0-daa4-47ad-95a3-8225ba6243da.jpg"
+      },
+      {
+        "id": "8812ead1-c3d3-4e69-8335-66cd721e2be8",
+        "position": 8,
+        "storage_path": "pieces/8/426df516-f13c-4678-bc3e-fd771506298e.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 9,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "9 total photos/angles"
+    ]
+  },
+  {
+    "scope": "5::Pine Cone Earrings",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "8487aed7-978b-454c-a774-b1f44d98513c",
+        "position": 0,
+        "storage_path": "pieces/5/main/brightened-9c86649f.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "8::added::e2c19bc6-9541-4c3a-8004-5209d723f8e4",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [
+      {
+        "id": "8d4c3154-26ad-4297-ad75-6e285b967f1b",
+        "position": 0,
+        "storage_path": "pieces/8/extras/f280cea1-902a-4ff3-96e2-ff73fbdad215.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "d4c24e0e-c90c-4ee2-9f16-759050f7fd85",
+        "position": 2,
+        "storage_path": "pieces/8/e18cd492-40be-45d1-8165-c86aa4863ef1.jpg"
+      },
+      {
+        "id": "aa423c70-ab9e-40b5-bc3f-5caa6b5bf9b0",
+        "position": 3,
+        "storage_path": "pieces/8/a329abb8-8f0c-4884-aba0-0c85f5287196.jpg"
+      },
+      {
+        "id": "da4acfdb-929e-4bfc-94c9-f641a58d3a80",
+        "position": 4,
+        "storage_path": "pieces/8/fe90fbf8-1ca4-4394-81d4-f22966743642.jpg"
+      },
+      {
+        "id": "c5f2732b-d335-401e-88b3-ca1878ab1fba",
+        "position": 5,
+        "storage_path": "pieces/8/a836e013-1b17-4f35-bb28-c0d37fb2a860.jpg"
+      },
+      {
+        "id": "284ef058-1edd-48a3-87c1-ccbd71fde213",
+        "position": 6,
+        "storage_path": "pieces/8/d84b4e56-f2eb-49fd-a5b7-332636cb4926.jpg"
+      },
+      {
+        "id": "27f6fd1c-222b-4a71-8c52-4edcac44317d",
+        "position": 7,
+        "storage_path": "pieces/8/e5891d32-f421-455a-b33b-06c1ac2a313d.jpg"
+      },
+      {
+        "id": "af0f5e92-cf6c-400f-a6db-9bc581bb9857",
+        "position": 8,
+        "storage_path": "pieces/8/e1e40451-24b7-4f03-9d30-941ed1e2e287.jpg"
+      },
+      {
+        "id": "d0ada9f5-7f3c-4baf-bbdc-74c0172db65c",
+        "position": 9,
+        "storage_path": "pieces/8/662aa97b-42e7-4c5d-820b-f5ecbda93b27.jpg"
+      },
+      {
+        "id": "8b174f70-691e-4953-ae78-f7a79c83b559",
+        "position": 10,
+        "storage_path": "pieces/8/1a9f6749-4231-49cc-a438-084dcb9ffa24.jpg"
+      },
+      {
+        "id": "bee9b85d-dbf6-426b-ba05-9d2924418a92",
+        "position": 11,
+        "storage_path": "pieces/8/56455fc6-96a5-47ee-9d49-955606cff1dd.jpg"
+      },
+      {
+        "id": "1cd7cbbc-2be4-4419-a01b-f402574722e6",
+        "position": 12,
+        "storage_path": "pieces/8/0afa0102-1db5-4a4d-8ffb-ba07921de0a7.jpg"
+      },
+      {
+        "id": "acf07479-b352-4634-8464-3868677b5e1f",
+        "position": 13,
+        "storage_path": "pieces/8/913bfa17-ab6e-48ac-a192-9cd26d42ebc6.jpg"
+      },
+      {
+        "id": "a2c3ba74-5a78-46a0-b758-184aadf704f9",
+        "position": 14,
+        "storage_path": "pieces/8/6444ba10-b308-419e-b851-beba0f1c8c90.jpg"
+      },
+      {
+        "id": "2bcda593-9c6f-45b0-bf25-d6a86f8f4fa8",
+        "position": 15,
+        "storage_path": "pieces/8/extras/24ced2ec-0a61-4c36-a230-f946641fb506.webp"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 15,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "15 total photos/angles"
+    ]
+  },
+  {
+    "scope": "1::img::67f742b113c2a47b5e237f9c_Wood%20of%20a%20Kind-51.jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "a72acf27-29c7-491e-9773-5fdb921d752e",
+        "position": 0,
+        "storage_path": "pieces/1/extras/65f189b0-fd3b-4e52-b53f-e6c6ef6ff1d2.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::added::c3e459a8-b52c-4c3c-ab14-0e3be66edeef",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "c04f9daa-4a39-4e0a-936a-b33736019b85",
+        "position": 0,
+        "storage_path": "pieces/5/main/7d27aea7-f638-40c4-9b04-4ae11df79ab3.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::Complex Earrings",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "e169e690-097a-49d6-9a70-055baf329601",
+        "position": 0,
+        "storage_path": "pieces/5/main/e12361df-4edf-4211-a56c-6db4dd72df64.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "5::added::7fe13aa4-c1ce-43d3-a22a-ded93b035c4d",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "e3ca8626-838e-4815-91fb-3ed3e2ae2f5c",
+        "position": 0,
+        "storage_path": "pieces/5/main/6f913139-6124-436e-9a23-e5e4d351a82f.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "about",
+    "category_id": null,
+    "category_name": "Category None",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "e47999ed-b5b7-4dc2-9d35-4ecd2e665c29",
+        "position": 0,
+        "storage_path": "about/3cf0a9e0-0656-468f-a1d3-aece39b32843.jpg"
+      },
+      {
+        "id": "43e5e6b5-80f8-4cc0-9737-94cec2dc1ce4",
+        "position": 1,
+        "storage_path": "about/eef8a702-12df-4efd-90bf-168718d5b795.jpg"
+      },
+      {
+        "id": "10d9690b-16d5-4fbe-8c0f-06d2b1d8d331",
+        "position": 2,
+        "storage_path": "about/1d8cd4d7-d541-4455-9339-c19e7cf53f11.jpg"
+      },
+      {
+        "id": "9bc65b8a-54c4-4925-bf83-caa6971789ab",
+        "position": 3,
+        "storage_path": "about/199051f7-d360-484a-94f8-053be7db60a2.jpg"
+      },
+      {
+        "id": "c46e0d35-1008-496b-b9b3-73070e69cbb9",
+        "position": 4,
+        "storage_path": "about/572ca19a-c976-4f3c-b575-aaa4c708262e.png"
+      },
+      {
+        "id": "489f5df0-0a31-4332-b7d1-eb526151b1af",
+        "position": 5,
+        "storage_path": "about/af4c2440-a402-4625-b6b9-06f746a66c83.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 6,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "6 total photos/angles"
+    ]
+  },
+  {
+    "scope": "5::added::3d0617ca-ad9c-4822-a216-b20111671823",
+    "category_id": "5",
+    "category_name": "Carvings",
+    "title": null,
+    "main_images": [
+      {
+        "id": "eeaadc14-8191-4922-9981-3383048dc64e",
+        "position": 0,
+        "storage_path": "pieces/5/main/5efbb7c4-fe83-455a-b7e0-47ebe084bd7f.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Carvings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "1::img::66c95b84845f5d3555fa445f_Wood%20of%20a%20Kind-74.jpg",
+    "category_id": "1",
+    "category_name": "Indoor Furnishings",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "30bbc697-5ffb-4539-bb0e-4cdd70884afc",
+        "position": 1,
+        "storage_path": "pieces/1/extras/0d8e6c85-5fba-4ff8-be35-f2306fa2b1af.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 25,
+    "suitability_reasons": [
+      "standalone object category (Indoor Furnishings)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "contact",
+    "category_id": null,
+    "category_name": "Category None",
+    "title": "{\"x\":52,\"y\":0}",
+    "main_images": [
+      {
+        "id": "ca4d6084-b156-4107-9052-159e7937cd97",
+        "position": 0,
+        "storage_path": "contact/689afa5d-9e9f-453f-bbb6-1bcaeb1e49a4.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "a865bf1b-b2af-469b-abfd-9409b83069d0",
+        "position": 0,
+        "storage_path": "contact/99268b29-cd58-4bd8-9229-2af6523a4193.jpg"
+      },
+      {
+        "id": "681d8207-1497-4e63-a10c-cfbcd41bde5a",
+        "position": 1,
+        "storage_path": "contact/55655b58-cfd8-41f9-b621-8142898ada87.jpg"
+      },
+      {
+        "id": "5b86ca2e-a62a-435c-81e6-2491bf99eab9",
+        "position": 2,
+        "storage_path": "contact/38999db7-72cc-4662-8932-778b9bf6710d.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 4,
+    "suitability_score": 22,
+    "suitability_reasons": [
+      "4 total photos/angles"
+    ]
+  },
+  {
+    "scope": "8::added::a2a64978-6392-4796-8b09-fcd0a7d986a3",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [
+      {
+        "id": "3e9f2460-d325-4f94-8df3-b359dfdbc882",
+        "position": 0,
+        "storage_path": "pieces/8/main/af4bb1ed-80ac-4dbf-9f12-915d8e93308d.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "ced993c8-a82a-4f58-8035-718e91870690",
+        "position": 0,
+        "storage_path": "pieces/8/extras/dee6e6cf-a816-4cb2-b8ce-27238f5bac61.png"
+      },
+      {
+        "id": "3f5cdacb-8f57-4f65-a2c6-a875531b3ee8",
+        "position": 1,
+        "storage_path": "pieces/8/extras/260afc1f-b647-4eed-9274-a53e98204d6d.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 3,
+    "suitability_score": 19,
+    "suitability_reasons": [
+      "3 total photos/angles"
+    ]
+  },
+  {
+    "scope": "8::added::b297d6a0-8a3a-47fc-ab49-71a7c1141964",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "9e5ddbe9-6120-45b5-85d0-9af474c4068e",
+        "position": 0,
+        "storage_path": "pieces/8/ee46c7f5-5339-46e7-bac9-479014be3376.jpg"
+      },
+      {
+        "id": "64ebe00e-77e7-4037-a843-b29789b7308b",
+        "position": 1,
+        "storage_path": "pieces/8/df3ab9a8-ef9b-45c3-9ffb-c722f4c29f77.jpg"
+      },
+      {
+        "id": "0ca17c1e-45bf-454c-8dcc-83e694e0351c",
+        "position": 2,
+        "storage_path": "pieces/8/17a942f9-69a5-482a-a545-c12ad2ec91ba.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 3,
+    "suitability_score": 19,
+    "suitability_reasons": [
+      "3 total photos/angles"
+    ]
+  },
+  {
+    "scope": "8::added::497718de-c9b4-4464-b1d8-76d2c51c9c49",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [
+      {
+        "id": "e537e4db-dfd7-4e2c-8f08-814a8c926b51",
+        "position": 0,
+        "storage_path": "pieces/8/extras/69a6c72d-07e0-4ca0-ba84-54aec50ae34c.png"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "93b19f55-cee7-4b12-aae3-b17f9982aa0c",
+        "position": 0,
+        "storage_path": "pieces/8/main/adb75217-5365-4d4a-81f0-325091415fd5.png"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 2,
+    "suitability_score": 16,
+    "suitability_reasons": [
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "6::added::f1ae8e06-7a62-4173-846c-f88e915e64ee",
+    "category_id": "6",
+    "category_name": "Pinecone Jewelry",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "10978c98-0dd3-45f7-a899-47af8d72833d",
+        "position": 0,
+        "storage_path": "pieces/6/extras/f2c31c53-b8a6-4b80-b77c-8c2911ad3968.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 15,
+    "suitability_reasons": [
+      "small jewelry piece",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "3::added::49019664-26fd-4228-bc65-b60575086c35",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [
+      {
+        "id": "c2dd7d06-e8f1-4586-ab07-49b12e2dbf68",
+        "position": 0,
+        "storage_path": "pieces/3/creamy/023f8a13-338c-404b-a46a-bd17cc45e5c4.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": true,
+    "num_views": 1,
+    "suitability_score": 10,
+    "suitability_reasons": [
+      "clean studio/cutout shot",
+      "large architectural stage (poor single-image 3D)",
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "8::added::40b59b14-6215-4b74-9477-1985e28cfc67",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [
+      {
+        "id": "169a0946-853b-46a4-bd1e-4b1fe5d800fa",
+        "position": 0,
+        "storage_path": "pieces/8/main/carved-chain-cleaned-20261205.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "festival::Oregon Eclipse::static::0",
+    "category_id": "festival",
+    "category_name": "Category festival",
+    "title": null,
+    "main_images": [
+      {
+        "id": "364bc6ee-ecc5-400e-821b-e18e58e6b6c3",
+        "position": 0,
+        "storage_path": "festivals/oregon-eclipse/3107454f-74fb-4086-8111-78cd5ecc0f4d.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "press:514786c2-8521-4508-a5ad-fa6805518c20",
+    "category_id": null,
+    "category_name": "Category None",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "58cd439b-5b6e-4658-921e-2d4d369baaad",
+        "position": 0,
+        "storage_path": "press/514786c2-8521-4508-a5ad-fa6805518c20/db40845b-8bc9-4fee-b7ec-cd5a586c873c.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "festival::CRESTONE TOWN STAGE::static::0",
+    "category_id": "festival",
+    "category_name": "Category festival",
+    "title": null,
+    "main_images": [
+      {
+        "id": "5b21557c-8298-4e10-b97c-91b9416b5359",
+        "position": 0,
+        "storage_path": "festivals/crestone-town-stage/38690f04-f5b9-47d8-a10e-b54269d3a504.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "8::added::a7a2cc09-380f-466c-b0a3-3edfee924f93",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [
+      {
+        "id": "60cd8ad9-11f6-41f5-8d86-ce894ea35922",
+        "position": 0,
+        "storage_path": "pieces/8/main/4aae5ac4-cc2b-4760-b368-c4a80b08714d.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "8::added::830ca65a-cfa0-4fe0-9508-800e2dd527b9",
+    "category_id": "8",
+    "category_name": "Category 8",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "6b992407-5edb-4911-a726-7f7d8d056e51",
+        "position": 0,
+        "storage_path": "pieces/8/445e9d64-6b05-40d8-9593-2969ed6cff4e.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "press:445a8154-8f53-49b5-a3ce-16d2d890d11c",
+    "category_id": null,
+    "category_name": "Category None",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "7744bec3-b11e-49b7-9015-daf8310c4b45",
+        "position": 0,
+        "storage_path": "press/445a8154-8f53-49b5-a3ce-16d2d890d11c/68cef562-7dc6-4b73-947c-c6195036319f.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "festival::Sonic Bloom Hummingbird Stage::static::0",
+    "category_id": "festival",
+    "category_name": "Category festival",
+    "title": null,
+    "main_images": [
+      {
+        "id": "79ac247d-ce98-412b-a044-2ffd2b689d4a",
+        "position": 0,
+        "storage_path": "festivals/sonic-bloom-hummingbird-stage/f4111ef9-d112-4e34-b457-734dddb558a6.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "festival::Cervantes Outdoor Stage::static::1",
+    "category_id": "festival",
+    "category_name": "Category festival",
+    "title": null,
+    "main_images": [
+      {
+        "id": "9ebe4477-4c2a-4091-9f5a-72aded6e6ff3",
+        "position": 0,
+        "storage_path": "festivals/cervantes-outdoor-stage/4f5c2a98-4099-479b-a90b-c4156b803b8c.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "festival::SONIC BLOOM HUMMINGBIRD STAGE AND ENTERANCES::static::0",
+    "category_id": "festival",
+    "category_name": "Category festival",
+    "title": null,
+    "main_images": [
+      {
+        "id": "aa7be624-e17e-4c26-9c84-68ef656a36da",
+        "position": 0,
+        "storage_path": "festivals/sonic-bloom-hummingbird-stage-and-enterances/b1a71efe-4aa8-42f8-a763-0ce9f26a3459.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "press:c4c013b8-83f6-4942-9323-4779b36798f8",
+    "category_id": null,
+    "category_name": "Category None",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "ce0ff881-dbe2-45eb-8b28-a246ca004efa",
+        "position": 0,
+        "storage_path": "press/c4c013b8-83f6-4942-9323-4779b36798f8/60766468-d609-4f90-9451-b913771730ee.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "festival::Sonic Bloom Hummingbird Stage::static::2",
+    "category_id": "festival",
+    "category_name": "Category festival",
+    "title": null,
+    "main_images": [
+      {
+        "id": "d8f8d850-a46b-4777-825c-7043efbb34a1",
+        "position": 0,
+        "storage_path": "festivals/sonic-bloom-hummingbird-stage/412efb6e-017c-4740-8800-3c86ed6aac64.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "festival::Cervantes Outdoor Stage::static::2",
+    "category_id": "festival",
+    "category_name": "Category festival",
+    "title": null,
+    "main_images": [
+      {
+        "id": "e1382fee-fe90-4b9a-8035-624784acb41e",
+        "position": 0,
+        "storage_path": "festivals/cervantes-outdoor-stage/4dcbb1dc-3674-4e78-a595-31127d000328.png"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "festival::Sonic Bloom Hummingbird Stage::static::1",
+    "category_id": "festival",
+    "category_name": "Category festival",
+    "title": null,
+    "main_images": [
+      {
+        "id": "ec90f9ad-82eb-4d15-b125-b0a59a959dd5",
+        "position": 0,
+        "storage_path": "festivals/sonic-bloom-hummingbird-stage/a87e32eb-f732-40d2-887d-20b791aea183.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "press:944642cf-c0bd-44c7-80d3-0b4fbc371f62",
+    "category_id": null,
+    "category_name": "Category None",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "f4fda49b-25fb-47a2-aadd-963dc2aa99bb",
+        "position": 0,
+        "storage_path": "press/944642cf-c0bd-44c7-80d3-0b4fbc371f62/3ead9060-67f5-4d9e-bb82-d13aa89e53fc.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": 0,
+    "suitability_reasons": [
+      "1 photo"
+    ]
+  },
+  {
+    "scope": "3::Sacred Mushroom Altar",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "2d2bc152-da42-4d1b-86f5-6a4dfea15f9f",
+        "position": 0,
+        "storage_path": "pieces/3/extras/1f1e56c6-e7d3-4bf4-b483-915a1cb7069b.jpg"
+      },
+      {
+        "id": "37e54888-9b06-4156-a7a8-16cd3c310567",
+        "position": 1,
+        "storage_path": "pieces/3/extras/427d31a4-5581-4819-8eae-a5890f13d7ef.jpg"
+      },
+      {
+        "id": "1cee458a-1be0-49fc-989d-59bc57917ef5",
+        "position": 2,
+        "storage_path": "pieces/3/extras/0b8365a9-0924-4dcc-9561-de1be95e0423.jpg"
+      },
+      {
+        "id": "030b0ba5-537a-4215-8e5b-60fa88bbc670",
+        "position": 3,
+        "storage_path": "pieces/3/extras/9861ea1b-f1ed-45a7-88ef-d0fc5f4c8b5c.jpg"
+      },
+      {
+        "id": "6e928033-8dce-4591-91cd-0651f1778024",
+        "position": 4,
+        "storage_path": "pieces/3/extras/a95ea38f-6b32-4db6-840b-91be38a4fbdb.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 5,
+    "suitability_score": -5,
+    "suitability_reasons": [
+      "large architectural stage (poor single-image 3D)",
+      "5 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::Intricate Sculpture",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [
+      {
+        "id": "b808f1d6-b5d3-4299-ad5a-7e7a1d66a73e",
+        "position": 0,
+        "storage_path": "pieces/3/extras/c6dad9e2-ca4f-4f6b-9976-b205fd0c5a31.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "4907072e-ef43-4fa5-98ff-c538e3144aab",
+        "position": 0,
+        "storage_path": "pieces/3/extras/dea143a8-5c29-4c2c-b6b4-518c1849245a.jpg"
+      },
+      {
+        "id": "9f828386-674e-415d-bd46-05a976441b89",
+        "position": 2,
+        "storage_path": "pieces/3/extras/29dbdef4-6f8d-4aaa-9bfd-550979917eb2.jpg"
+      },
+      {
+        "id": "bab7c30b-0a85-46c3-a763-ac5a0fd3c2c0",
+        "position": 3,
+        "storage_path": "pieces/3/extras/dc525aaf-1d66-4dcc-b529-4acb8b6acb20.jpg"
+      },
+      {
+        "id": "373ece1d-bf20-4de0-beca-9b779a774409",
+        "position": 4,
+        "storage_path": "pieces/3/extras/72e2017b-f28b-4f89-a496-bfe9bca4d800.jpg"
+      },
+      {
+        "id": "f4d85650-22d3-4bc5-8cb0-db6944442416",
+        "position": 5,
+        "storage_path": "pieces/3/extras/5f6eab65-bc9c-41f8-bdf8-28a50492c8eb.jpg"
+      },
+      {
+        "id": "f62436e7-56c0-481a-bace-6933fe880ffd",
+        "position": 6,
+        "storage_path": "pieces/3/extras/95e672b8-aa2a-41ba-9eda-03930ec71f43.jpg"
+      },
+      {
+        "id": "e4fa86bc-878f-4f08-96a9-80f4cd1d0dec",
+        "position": 7,
+        "storage_path": "pieces/3/extras/141e33b5-962f-4756-91ed-0029d52062a0.jpg"
+      },
+      {
+        "id": "04daf5fe-69d5-446a-8e91-0b3f5f71e025",
+        "position": 8,
+        "storage_path": "pieces/3/extras/d74de09f-195b-4177-ab94-e72873e64e2e.jpg"
+      },
+      {
+        "id": "441ddf4f-d4a1-47cf-942a-64628cda1af6",
+        "position": 9,
+        "storage_path": "pieces/3/extras/e3db73bd-8d0e-4efc-a04c-42a37cd3bac6.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 10,
+    "suitability_score": -5,
+    "suitability_reasons": [
+      "large architectural stage (poor single-image 3D)",
+      "10 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::Portal Pipe",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "4ca4eaa5-f60e-41a6-8a87-5c089bf6fc6c",
+        "position": 0,
+        "storage_path": "pieces/3/extras/3cbcb61e-c029-47f4-9fdf-b179b13cc683.jpg"
+      },
+      {
+        "id": "9c8a40fc-f3a2-4703-b259-27631dc9af5c",
+        "position": 1,
+        "storage_path": "pieces/3/extras/df0f5951-d64a-4b01-8498-2ebe2aa7d94f.jpg"
+      },
+      {
+        "id": "e96699f0-3f7c-414e-a409-ede0e3000125",
+        "position": 2,
+        "storage_path": "pieces/3/extras/7f767254-a584-4ac3-9088-e061c57737e2.jpg"
+      },
+      {
+        "id": "426a46f1-462d-4a95-8538-84b4fd2fa882",
+        "position": 3,
+        "storage_path": "pieces/3/extras/5d1c87a6-4ce2-4ff8-a37b-4fdb15fd5f31.jpg"
+      },
+      {
+        "id": "00113fc4-0b5e-4942-a110-09650eb2c9d1",
+        "position": 4,
+        "storage_path": "pieces/3/extras/55c01843-96cf-45d8-a28a-575470bd56ed.jpg"
+      },
+      {
+        "id": "5ad28993-6ceb-49a5-8abb-b5f3c578018a",
+        "position": 5,
+        "storage_path": "pieces/3/extras/aeef8592-7767-48f5-a8ef-ee9e10a06f2b.jpg"
+      },
+      {
+        "id": "9245c969-0d9a-4b10-9fe3-f1c01c746916",
+        "position": 6,
+        "storage_path": "pieces/3/extras/8cc9feb5-21cf-4195-8479-5eac14c662a5.jpg"
+      },
+      {
+        "id": "a87a4229-cf24-40ab-9ee3-843fd7ebd923",
+        "position": 7,
+        "storage_path": "pieces/3/extras/5e7b55d1-bc11-4f8b-9153-f4185511654f.jpg"
+      },
+      {
+        "id": "ff273357-b7b6-4267-882e-48a731da5b4a",
+        "position": 8,
+        "storage_path": "pieces/3/extras/9813733f-3b89-42fa-bf51-778bfe4a1ffb.jpg"
+      },
+      {
+        "id": "365cc95e-9e5f-4628-b690-6a6593a62d8b",
+        "position": 9,
+        "storage_path": "pieces/3/extras/d8c4aa3c-2195-4c3d-b592-75cfcb59f344.jpg"
+      },
+      {
+        "id": "57c8920f-66d0-416f-9f57-85a33293415e",
+        "position": 10,
+        "storage_path": "pieces/3/extras/8a1966d6-a8a3-4a29-9d18-23f875a90d0c.jpg"
+      },
+      {
+        "id": "c5d0488f-86c9-4180-825d-ae9f098ea7d1",
+        "position": 11,
+        "storage_path": "pieces/3/extras/a0c64e72-7fb7-4b56-9fd4-821b0f520b46.jpg"
+      },
+      {
+        "id": "04d647e4-ca95-4d48-825f-72f0e813a603",
+        "position": 12,
+        "storage_path": "pieces/3/extras/dc75d747-4b81-465f-9c58-18fea07ac9e8.jpg"
+      },
+      {
+        "id": "0efcb2d0-d3cf-4510-9021-9c5a04868673",
+        "position": 13,
+        "storage_path": "pieces/3/extras/fb66eb37-733b-40cc-b90f-5b38e606d4dc.jpg"
+      },
+      {
+        "id": "967a46da-7110-431f-81be-0b3769dd8671",
+        "position": 14,
+        "storage_path": "pieces/3/extras/03df6659-6583-4a11-b919-950fd3186059.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 15,
+    "suitability_score": -5,
+    "suitability_reasons": [
+      "large architectural stage (poor single-image 3D)",
+      "15 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::Sacred Wood Pipe",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [
+      {
+        "id": "6c0cd50f-1590-48fb-92f3-ee1dd2c4d1c1",
+        "position": 0,
+        "storage_path": "pieces/3/main/93588fce-76ae-46e9-8b4d-33df5395db97.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "5d08c11b-1e63-4a4a-9f5c-8c3d0b39957d",
+        "position": 0,
+        "storage_path": "pieces/3/extras/d54cc02f-6340-4f6b-8c72-f786673e39d5.jpg"
+      },
+      {
+        "id": "78589891-2582-40dd-9cdd-8dd95f6752a5",
+        "position": 1,
+        "storage_path": "pieces/3/extras/75ffbf4e-3a3a-449c-a57c-ca736ce9df13.jpg"
+      },
+      {
+        "id": "fbe71760-aa4d-468f-8abf-8136563c8fa4",
+        "position": 2,
+        "storage_path": "pieces/3/extras/1912eb51-ee7c-44e0-bfab-106352cb37ce.jpg"
+      },
+      {
+        "id": "ca4ac3b1-77db-40f9-a33e-60b987dcc1b5",
+        "position": 3,
+        "storage_path": "pieces/3/extras/755af998-84d5-4467-b657-8d7808b56501.jpg"
+      },
+      {
+        "id": "1f463272-9ee2-44a8-ab95-4699d31bc737",
+        "position": 4,
+        "storage_path": "pieces/3/extras/7a733fe9-8a46-4788-b560-b5f387abc3f0.jpg"
+      },
+      {
+        "id": "224b1ed0-f408-4482-8bef-464de69af82c",
+        "position": 5,
+        "storage_path": "pieces/3/extras/41263fe9-2b83-40f3-bff2-06170b12ac7a.jpg"
+      },
+      {
+        "id": "f53d6312-193c-4a4e-99dc-a0de0fc77501",
+        "position": 6,
+        "storage_path": "pieces/3/extras/e54b9031-f476-4254-b2ba-85fb61def6c3.jpg"
+      },
+      {
+        "id": "efb52587-3d3c-4e24-96fd-cc0b770d3de1",
+        "position": 7,
+        "storage_path": "pieces/3/extras/af6e544f-5a08-42bc-8ee1-637aa2bb06fc.jpg"
+      },
+      {
+        "id": "b6ea39a3-ecfa-48a4-bbca-e5262e4f2ac5",
+        "position": 8,
+        "storage_path": "pieces/3/extras/108a4e97-5455-43ac-b40b-880a6ba3b1fc.jpg"
+      },
+      {
+        "id": "c6bdcf72-0b06-4ecc-ab29-de034ff047b6",
+        "position": 9,
+        "storage_path": "pieces/3/extras/46b42d9e-740b-4ba7-846f-f26f7100499d.jpg"
+      },
+      {
+        "id": "97c8adb8-b08c-4d8c-a750-5512d98bcb9d",
+        "position": 10,
+        "storage_path": "pieces/3/extras/27d2e204-829c-43ed-9fdf-ec69e9a1701b.jpg"
+      },
+      {
+        "id": "7e591af4-1cf4-4c99-8911-259588be7611",
+        "position": 11,
+        "storage_path": "pieces/3/extras/0006c9b3-eab7-47c8-940c-a9c87efef129.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 13,
+    "suitability_score": -5,
+    "suitability_reasons": [
+      "large architectural stage (poor single-image 3D)",
+      "13 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::Hollow Mushroom Boat",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [
+      {
+        "id": "d1e3d71b-a82e-4361-9aa9-85214bc1b017",
+        "position": 0,
+        "storage_path": "pieces/3/extras/c9e50323-dea7-4e52-8780-fa71d8494828.jpg"
+      }
+    ],
+    "extra_images": [
+      {
+        "id": "a3911b97-6e84-4e01-8c17-00a20b7d4999",
+        "position": 0,
+        "storage_path": "pieces/3/extras/b21b1e56-bc64-4966-b98e-cae0cab5a1b5.jpg"
+      },
+      {
+        "id": "565a33f7-b6a6-4308-9abb-9dc758bcff80",
+        "position": 1,
+        "storage_path": "pieces/3/extras/b9086f87-3a3d-4411-8431-4d93b65ed3ff.jpg"
+      },
+      {
+        "id": "d6301a23-f7d4-4c40-89d2-d28f04ce04d9",
+        "position": 2,
+        "storage_path": "pieces/3/extras/621a6d57-ea8e-4a4d-9395-498cfa8f8bca.jpg"
+      },
+      {
+        "id": "51209448-6454-4b9c-85fb-151a7b43eb6c",
+        "position": 3,
+        "storage_path": "pieces/3/main/00b69f47-300a-472f-a5d9-8ed4942725db.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 5,
+    "suitability_score": -5,
+    "suitability_reasons": [
+      "large architectural stage (poor single-image 3D)",
+      "5 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::Big Things Small Packed Pipe",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "bb607e93-1707-4de0-9fd5-e6b112c46270",
+        "position": 0,
+        "storage_path": "pieces/3/extras/2e57541e-b129-49d4-af5f-b4f24a3ae1ae.jpg"
+      },
+      {
+        "id": "38263f00-ac86-4a3c-8d5b-c0a26b24114f",
+        "position": 1,
+        "storage_path": "pieces/3/extras/fcd4bc29-fbc1-497a-8e3d-2eda17c8231c.jpg"
+      },
+      {
+        "id": "3e63c186-1deb-4537-af9f-d4647d71204a",
+        "position": 2,
+        "storage_path": "pieces/3/extras/f4ae634f-387a-4669-a95a-99d7133a001f.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 3,
+    "suitability_score": -11,
+    "suitability_reasons": [
+      "large architectural stage (poor single-image 3D)",
+      "3 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::Bonepipe",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [],
+    "extra_images": [
+      {
+        "id": "a51811dd-6fbe-43f1-8aef-97baca4682a2",
+        "position": 0,
+        "storage_path": "pieces/3/extras/56c037bc-4e6a-4e9a-84bf-16c267969eb2.jpg"
+      },
+      {
+        "id": "33d9de01-2127-480c-8d89-331fb4ea1960",
+        "position": 1,
+        "storage_path": "pieces/3/extras/0a2413a3-b0c9-4869-9da9-2828f7fb8664.jpg"
+      }
+    ],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 2,
+    "suitability_score": -14,
+    "suitability_reasons": [
+      "large architectural stage (poor single-image 3D)",
+      "2 total photos/angles"
+    ]
+  },
+  {
+    "scope": "3::added::ceff905e-1175-4a2d-94f1-328b44ed3e81",
+    "category_id": "3",
+    "category_name": "Festival Stages & Entrances",
+    "title": null,
+    "main_images": [
+      {
+        "id": "a9342ae7-6dca-40be-bd6f-bd081c2f4050",
+        "position": 0,
+        "storage_path": "pieces/3/main/d6d0a8b3-e3c6-47ec-a0bd-d6e6dc6cad01.jpg"
+      }
+    ],
+    "extra_images": [],
+    "dom_order": null,
+    "has_studio": false,
+    "num_views": 1,
+    "suitability_score": -30,
+    "suitability_reasons": [
+      "large architectural stage (poor single-image 3D)",
+      "1 photo"
+    ]
+  }
+]

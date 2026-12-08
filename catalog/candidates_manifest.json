@@ -1,0 +1,134 @@
+[
+  {
+    "index": 1,
+    "category": "Indoor Furnishings",
+    "title": null,
+    "num_views": 5,
+    "has_studio": false,
+    "score": 60,
+    "scope": "1::img::66ca59b6b14f1d2296ff63cc_Wood%20of%20a%20Kind-128.jpg",
+    "main_path": "pieces/1/main/0d3ade65-dc75-48c9-981d-cbd80c90667c.jpg",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/01_cat1_v5.jpg"
+  },
+  {
+    "index": 2,
+    "category": "Indoor Furnishings",
+    "title": null,
+    "num_views": 9,
+    "has_studio": true,
+    "score": 100,
+    "scope": "1::added::1a5c21e2-fc00-40fb-9c25-fd0183303117",
+    "main_path": "pieces/1/main/fa636751-8185-4e25-863b-dc1b8a33ee38.jpg",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/02_cat1_v9.jpg"
+  },
+  {
+    "index": 3,
+    "category": "Indoor Furnishings",
+    "title": null,
+    "num_views": 8,
+    "has_studio": true,
+    "score": 100,
+    "scope": "1::added::6daceaf8-c55d-4e53-a8c6-e53f2e18e22a",
+    "main_path": "pieces/1/extras/studio/dba8a0b8-63c4-47fa-b2ee-f2f6e2bd331a.png",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/03_cat1_v8.jpg"
+  },
+  {
+    "index": 4,
+    "category": "Indoor Furnishings",
+    "title": null,
+    "num_views": 4,
+    "has_studio": true,
+    "score": 97,
+    "scope": "1::added::1e45ae04-ce51-408f-8cd6-91251b0bb2ff",
+    "main_path": "pieces/1/studio/3b2a5a3d-e838-4482-a1d7-6914f05943c3.png",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/04_cat1_v4.jpg"
+  },
+  {
+    "index": 5,
+    "category": "Indoor Furnishings",
+    "title": null,
+    "num_views": 3,
+    "has_studio": true,
+    "score": 94,
+    "scope": "1::added::b6debf56-79ea-4723-89b7-7046ec0160ea",
+    "main_path": "pieces/1/extras/0e7ce6ef-1de6-4010-8fec-2a408ba2970b.png",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/05_cat1_v3.jpg"
+  },
+  {
+    "index": 6,
+    "category": "Indoor Furnishings",
+    "title": null,
+    "num_views": 2,
+    "has_studio": true,
+    "score": 91,
+    "scope": "1::added::35c83ae9-1c19-40a2-bc49-8c581cc2e342",
+    "main_path": "pieces/1/main/536c2a39-df97-46ad-bf81-c54a12165e55.jpg",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/06_cat1_v2.jpg"
+  },
+  {
+    "index": 7,
+    "category": "Indoor Furnishings",
+    "title": null,
+    "num_views": 2,
+    "has_studio": true,
+    "score": 91,
+    "scope": "1::img::6596355c3854810b90f4bcfc_Wood%20of%20a%20Kind-24%20(Large).jpg",
+    "main_path": "pieces/1/studio/8beaaead-d3ac-46e2-89f5-34e3cb6038c6.png",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/07_cat1_v2.jpg"
+  },
+  {
+    "index": 8,
+    "category": "Carvings",
+    "title": null,
+    "num_views": 3,
+    "has_studio": true,
+    "score": 84,
+    "scope": "5::Pendant",
+    "main_path": "pieces/5/studio/8ff20edf-06d8-4d8c-b118-2810b0f22421.png",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/08_cat5_v3.jpg"
+  },
+  {
+    "index": 9,
+    "category": "Carvings",
+    "title": null,
+    "num_views": 2,
+    "has_studio": true,
+    "score": 81,
+    "scope": "5::added::a1f05eca-2dc6-4ec3-9985-53368c53717d",
+    "main_path": "pieces/5/creamy/5f51dc95-3bce-4b34-82cc-12ea8af5d573.png",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/09_cat5_v2.jpg"
+  },
+  {
+    "index": 10,
+    "category": "Carvings",
+    "title": "Elk wedding set",
+    "num_views": 2,
+    "has_studio": true,
+    "score": 81,
+    "scope": "5::PINE, WREN & BURL SET",
+    "main_path": "pieces/5/creamy/ed560b0d-2a9c-4f17-9bf2-04d17fb9fb6e.png",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/10_cat5_v2.jpg"
+  },
+  {
+    "index": 11,
+    "category": "P2 BURLS",
+    "title": null,
+    "num_views": 12,
+    "has_studio": false,
+    "score": 50,
+    "scope": "9::added::af9ca00f-e091-4425-92b9-37dd0dedb23a",
+    "main_path": "pieces/9/main/81d424df-b536-4360-b864-5ce6fd8493ef.jpg",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/11_cat9_v12.jpg"
+  },
+  {
+    "index": 12,
+    "category": "Pinecone Jewelry",
+    "title": null,
+    "num_views": 1,
+    "has_studio": false,
+    "score": 15,
+    "scope": "6::added::f1ae8e06-7a62-4173-846c-f88e915e64ee",
+    "main_path": "pieces/6/extras/f2c31c53-b8a6-4b80-b77c-8c2911ad3968.jpg",
+    "preview": "/Users/jero/tommy-wood-of-a-kind/catalog/previews/12_cat6_v1.jpg"
+  }
+]
