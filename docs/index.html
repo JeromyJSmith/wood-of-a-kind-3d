@@ -1144,49 +1144,64 @@
       border-color: var(--ink);
     }
 
-    /* Floating Studio Soundtrack Pill */
-    .audio-dock {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 90;
+    /* Integrated Studio Music Player inside the 3D stage footer */
+    .stage-music-player {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 12px;
-      background: rgba(252, 251, 248, 0.94);
-      backdrop-filter: blur(12px);
+      flex-wrap: wrap;
+      padding: 5px 10px;
+      background: var(--surface);
       border: 1px solid var(--border-strong);
-      box-shadow: 0 14px 36px -12px rgba(58, 24, 13, 0.35);
       font-family: var(--font-mono);
       font-size: 10px;
       color: var(--ink);
     }
-    .audio-dock button {
+    .stage-music-player button {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
+      background: var(--bg);
+      color: var(--ink-deep);
       font-family: var(--font-ui);
-      font-size: 9px;
-      letter-spacing: 0.18em;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      padding: 5px 9px;
+      padding: 5px 10px;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
-    .audio-dock button:hover { background: var(--surface-warm); }
-    .audio-dock button.active {
+    .stage-music-player button:hover { background: var(--surface-warm); border-color: var(--ink); }
+    .stage-music-player button.active {
       background: var(--ink);
       color: var(--bg);
       border-color: var(--ink);
     }
+    .audio-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      padding: 0 2px;
+    }
+    .audio-bars span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--ink-muted);
+      transition: height 0.2s ease;
+    }
+    .stage-music-player.is-playing .audio-bars span {
+      animation: eq-bounce 0.8s ease-in-out infinite alternate;
+    }
+    .stage-music-player.is-playing .audio-bars span:nth-child(2) { animation-delay: 0.18s; }
+    .stage-music-player.is-playing .audio-bars span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes eq-bounce {
+      from { height: 3px; }
+      to   { height: 12px; }
+    }
     .audio-dock-title {
       letter-spacing: 0.08em;
       color: var(--ink-muted);
-      max-width: 150px;
-      overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
@@ -1879,16 +1894,10 @@
       .field-group input, .field-group textarea, .field-group select { font-size: 16px; }
       .ops-metrics-grid { grid-template-columns: 1fr 1fr; }
 
-      .audio-dock {
-        bottom: max(12px, env(safe-area-inset-bottom));
-        right: 12px;
-        left: 12px;
-        justify-content: space-between;
-        padding: 7px 10px;
-      }
-      .audio-dock-title { max-width: 140px; }
+      .stage-footer { padding: 12px 14px; gap: 10px; }
+      .stage-music-player { width: 100%; justify-content: space-between; }
       .toast-banner { right: 12px; left: 12px; max-width: none; top: 64px; }
-      footer.site-footer { padding-bottom: 84px; }
+      footer.site-footer { padding-bottom: 36px; }
     }
   </style>
 </head>
@@ -2015,7 +2024,6 @@
         <div class="pane-grain">
           <canvas id="grain-canvas" width="900" height="900"></canvas>
           <div class="grain-controls-bar">
-            <span class="tracks-label" id="grain-badge" style="margin:0;">Unbroken Line</span>
             <button class="topbar-tool-btn active" id="btn-grain-style" type="button">Style: Burl Growth</button>
             <div class="grain-slider-wrap">
               <span>GROWTH</span>
@@ -2072,8 +2080,13 @@
 
       <div class="stage-footer">
         <p class="stage-subtitle" id="active-subtitle"></p>
-        <div class="stage-specs">
-          <a href="https://woodofakind.com/works" target="_blank" rel="noopener">WoodOfAKind.com ↗</a>
+        <div class="stage-music-player" id="stage-music-player" aria-label="Wood of a Kind Studio Soundtrack">
+          <div class="audio-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+          <button type="button" id="dock-prev" aria-label="Previous track">‹</button>
+          <button type="button" id="dock-play">♪ Play Music</button>
+          <button type="button" id="dock-next" aria-label="Next track">›</button>
+          <span class="audio-dock-title" id="dock-title">Movement I (0:38)</span>
+          <audio id="bg-audio" preload="none"></audio>
         </div>
       </div>
     </section>
@@ -2202,14 +2215,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Floating Ambient Studio Soundtrack Dock -->
-  <div class="audio-dock" aria-label="Studio Soundtrack Player">
-    <button type="button" id="dock-play">♪ Play</button>
-    <button type="button" id="dock-next">Next ›</button>
-    <span class="audio-dock-title" id="dock-title">Studio Track 1</span>
-    <audio id="bg-audio" preload="none"></audio>
-  </div>
 
   <!-- Toast Notification -->
   <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
@@ -3020,7 +3025,7 @@
     const grainCanvas = document.getElementById("grain-canvas");
     const grainCtx = grainCanvas.getContext("2d");
     const grainSlider = document.getElementById("grain-slider");
-    const grainBadge = document.getElementById("grain-badge");
+    const grainBadge = { textContent: "" };
     const btnGrainStyle = document.getElementById("btn-grain-style");
     const btnGrainReplay = document.getElementById("btn-grain-replay");
     const btnGrainSvg = document.getElementById("btn-grain-svg");
@@ -3654,6 +3659,8 @@
     const btnFilmReel = document.getElementById("btn-film-reel");
     const tracksStrip = document.getElementById("tracks-strip");
     const bgAudio = document.getElementById("bg-audio");
+    const stagePlayerEl = document.getElementById("stage-music-player");
+    const dockPrev = document.getElementById("dock-prev");
     const dockPlay = document.getElementById("dock-play");
     const dockNext = document.getElementById("dock-next");
     const dockTitle = document.getElementById("dock-title");
@@ -3663,8 +3670,9 @@
 
     function syncAudioUI() {
       const playing = !bgAudio.paused && Boolean(bgAudio.src);
-      dockPlay.textContent = playing ? "❚❚ Pause" : "♪ Play";
+      dockPlay.textContent = playing ? "❚❚ Pause" : "♪ Play Music";
       dockPlay.classList.toggle("active", playing);
+      if (stagePlayerEl) stagePlayerEl.classList.toggle("is-playing", playing);
       dockTitle.textContent = `${STUDIO_TRACKS[trackIdx].title} (${STUDIO_TRACKS[trackIdx].dur})`;
       document.querySelectorAll(".track-chip").forEach((btn, idx) => {
         btn.classList.toggle("playing", playing && idx === trackIdx);
@@ -3694,6 +3702,7 @@
       tracksStrip.appendChild(chip);
     });
 
+    dockPrev.addEventListener("click", () => playTrack(trackIdx - 1));
     dockPlay.addEventListener("click", () => {
       if (!bgAudio.src || bgAudio.paused) playTrack(trackIdx);
       else { bgAudio.pause(); syncAudioUI(); }
