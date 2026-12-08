@@ -258,12 +258,12 @@
     ],
     "dimensions": "34\" Diameter \u00d7 4\" D",
     "shipping": "Insured Studio Crate",
-    "has3d": false,
+    "has3d": true,
     "hasGrain": true,
-    "model": null,
+    "model": "./models/12-sunburst-medallion.glb",
     "photo": "./photos/12-sunburst-medallion.webp",
-    "sizeBytes": 0,
-    "sizeLabel": "Carving 3D\u2026",
-    "pipelineLabel": "Unbroken Line Ready"
+    "sizeBytes": 803016,
+    "sizeLabel": "784 KB",
+    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
   }
 ]
