@@ -82,13 +82,13 @@
     ],
     "dimensions": "64\" W \u00d7 22\" D \u00d7 36\" H",
     "shipping": "Custom Crate Freight \u00b7 MDI Studio",
-    "has3d": true,
+    "has3d": false,
     "hasGrain": true,
-    "model": "./models/04-scarab-console.glb",
+    "model": null,
     "photo": "./photos/04-scarab-console.webp",
-    "sizeBytes": 531880,
-    "sizeLabel": "519 KB",
-    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
+    "sizeBytes": 0,
+    "sizeLabel": "Carving 3D\u2026",
+    "pipelineLabel": "Unbroken Line Ready"
   },
   {
     "slug": "05-burl-bed-frame",
