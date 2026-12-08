@@ -1,9 +1,19 @@
 [
   {
     "slug": "01-mushroom-vine-table",
+    "sku": "WOAK-001",
     "title": "Mushroom Vine Side Table",
     "category": "Indoor Furnishings",
     "subtitle": "Braided natural vine legs, wood-slice mosaic top & carved wooden mushrooms",
+    "price": 3850,
+    "status": "One of One \u00b7 Available",
+    "species": [
+      "Oriental Bittersweet Vine",
+      "Paper Birch",
+      "Northern White Cedar"
+    ],
+    "dimensions": "24\" W \u00d7 21\" D \u00d7 28\" H",
+    "shipping": "White-Glove Blanket Wrap \u00b7 MDI / Nationwide",
     "has3d": true,
     "hasGrain": true,
     "model": "./models/01-mushroom-vine-table.glb",
@@ -14,9 +24,19 @@
   },
   {
     "slug": "02-kings-throne",
+    "sku": "WOAK-002",
     "title": "King's Throne",
     "category": "Indoor Furnishings",
     "subtitle": "Sculptural driftwood & live-edge slab throne chair",
+    "price": 4600,
+    "status": "One of One \u00b7 Available",
+    "species": [
+      "Coastal Driftwood",
+      "Yellow Birch",
+      "Northern Red Oak"
+    ],
+    "dimensions": "31\" W \u00d7 28\" D \u00d7 58\" H",
+    "shipping": "White-Glove Blanket Wrap \u00b7 MDI / Nationwide",
     "has3d": true,
     "hasGrain": true,
     "model": "./models/02-kings-throne.glb",
@@ -27,9 +47,19 @@
   },
   {
     "slug": "03-mosaic-root-table",
+    "sku": "WOAK-003",
     "title": "Wood-Slice Mosaic Coffee Table",
     "category": "Indoor Furnishings",
     "subtitle": "End-grain timber mosaic top resting on an organic root base",
+    "price": 3400,
+    "status": "One of One \u00b7 Available",
+    "species": [
+      "Paper Birch",
+      "Northern White Cedar",
+      "Yellow Birch Root"
+    ],
+    "dimensions": "36\" W \u00d7 30\" D \u00d7 19\" H",
+    "shipping": "White-Glove Blanket Wrap \u00b7 MDI / Nationwide",
     "has3d": true,
     "hasGrain": true,
     "model": "./models/03-mosaic-root-table.glb",
@@ -40,9 +70,18 @@
   },
   {
     "slug": "04-scarab-console",
+    "sku": "WOAK-004",
     "title": "Carved Scarab Console Bar",
     "category": "Indoor Furnishings",
     "subtitle": "Polychrome relief-carved scarab & cedar log-end console table",
+    "price": 6200,
+    "status": "Collector Piece \u00b7 Inquire",
+    "species": [
+      "Northern White Cedar",
+      "Eastern White Pine"
+    ],
+    "dimensions": "64\" W \u00d7 22\" D \u00d7 36\" H",
+    "shipping": "Custom Crate Freight \u00b7 MDI Studio",
     "has3d": false,
     "hasGrain": true,
     "model": null,
@@ -53,9 +92,18 @@
   },
   {
     "slug": "05-burl-bed-frame",
+    "sku": "WOAK-005",
     "title": "Burl Headboard Bed Frame",
     "category": "Indoor Furnishings",
     "subtitle": "Hand-selected burl headboard & solid timber frame on round log feet",
+    "price": 7800,
+    "status": "Commission Reference",
+    "species": [
+      "Sugar Maple Burl",
+      "Eastern White Pine"
+    ],
+    "dimensions": "Queen / King Custom \u00b7 Solid Joinery",
+    "shipping": "Custom Freight & Installation Quote",
     "has3d": false,
     "hasGrain": true,
     "model": null,
@@ -66,9 +114,18 @@
   },
   {
     "slug": "06-live-edge-bench-set",
+    "sku": "WOAK-006",
     "title": "Live-Edge Bench & Side Table",
     "category": "Indoor Furnishings",
     "subtitle": "Hollowed log-base bench paired with a matching live-edge table",
+    "price": 2950,
+    "status": "One of One \u00b7 Available",
+    "species": [
+      "Eastern Hemlock",
+      "Northern White Cedar"
+    ],
+    "dimensions": "68\" W \u00d7 18\" D \u00d7 18\" H",
+    "shipping": "White-Glove Blanket Wrap",
     "has3d": false,
     "hasGrain": true,
     "model": null,
@@ -79,9 +136,18 @@
   },
   {
     "slug": "07-branch-wall-shelf",
+    "sku": "WOAK-007",
     "title": "Natural Branch Wall Shelf",
     "category": "Indoor Furnishings",
     "subtitle": "Multi-tier live-edge shelving supported by organic branching limbs",
+    "price": 1850,
+    "status": "One of One \u00b7 Available",
+    "species": [
+      "Yellow Birch",
+      "Eastern White Pine"
+    ],
+    "dimensions": "54\" W \u00d7 11\" D \u00d7 38\" H",
+    "shipping": "Insured Parcel / Freight",
     "has3d": false,
     "hasGrain": true,
     "model": null,
@@ -92,9 +158,18 @@
   },
   {
     "slug": "08-burl-bowl-board",
+    "sku": "WOAK-008",
     "title": "Serving Board & Burl Bowls",
     "category": "Indoor Furnishings",
     "subtitle": "Live-edge centerpiece board with hand-turned wood bowls",
+    "price": 1250,
+    "status": "One of One \u00b7 Available",
+    "species": [
+      "Sugar Maple Burl",
+      "Yellow Birch"
+    ],
+    "dimensions": "38\" W \u00d7 12\" D \u00d7 6\" H",
+    "shipping": "Insured Studio Parcel",
     "has3d": false,
     "hasGrain": true,
     "model": null,
@@ -105,9 +180,18 @@
   },
   {
     "slug": "09-branch-floating-shelf",
+    "sku": "WOAK-009",
     "title": "Branch-Pierced Floating Shelf",
     "category": "Indoor Furnishings",
     "subtitle": "Minimalist timber shelf pierced by a forked natural branch",
+    "price": 1100,
+    "status": "One of One \u00b7 Available",
+    "species": [
+      "Eastern White Pine",
+      "Yellow Birch"
+    ],
+    "dimensions": "32\" W \u00d7 10\" D \u00d7 22\" H",
+    "shipping": "Insured Studio Parcel",
     "has3d": false,
     "hasGrain": true,
     "model": null,
@@ -118,9 +202,18 @@
   },
   {
     "slug": "10-corner-display-desk",
+    "sku": "WOAK-010",
     "title": "Corner Display Desk",
     "category": "Indoor Furnishings",
     "subtitle": "L-shaped rustic timber display table with recessed showcase trays",
+    "price": 4200,
+    "status": "Collector Piece \u00b7 Inquire",
+    "species": [
+      "Eastern White Pine",
+      "Red Spruce"
+    ],
+    "dimensions": "60\" \u00d7 54\" L-Corner \u00d7 31\" H",
+    "shipping": "White-Glove Blanket Wrap",
     "has3d": false,
     "hasGrain": true,
     "model": null,
@@ -131,9 +224,18 @@
   },
   {
     "slug": "11-sacred-ring-box",
+    "sku": "WOAK-011",
     "title": "Sacred-Geometry Ring Box",
     "category": "Carvings",
     "subtitle": "Handcrafted hardwood ring box with pinecone inlay & carved lattice",
+    "price": 480,
+    "status": "One of One \u00b7 Available",
+    "species": [
+      "Black Walnut",
+      "Pitch Pine Cone Inlay"
+    ],
+    "dimensions": "3.5\" W \u00d7 3.5\" D \u00d7 3\" H",
+    "shipping": "Insured Express Parcel",
     "has3d": false,
     "hasGrain": true,
     "model": null,
@@ -144,9 +246,18 @@
   },
   {
     "slug": "12-sunburst-medallion",
+    "sku": "WOAK-012",
     "title": "Driftwood Sunburst Medallion",
     "category": "Indoor Furnishings",
     "subtitle": "Radiating driftwood wall sculpture with inlaid spiral center",
+    "price": 1450,
+    "status": "One of One \u00b7 Available",
+    "species": [
+      "Coastal Driftwood",
+      "Northern White Cedar"
+    ],
+    "dimensions": "34\" Diameter \u00d7 4\" D",
+    "shipping": "Insured Studio Crate",
     "has3d": false,
     "hasGrain": true,
     "model": null,

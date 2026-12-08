@@ -370,16 +370,38 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      display: none !important;
     }
     .ring-loader-svg-wrap {
-      width: clamp(190px, 27vw, 258px);
-      height: clamp(190px, 27vw, 258px);
+      width: clamp(220px, 30vw, 290px);
+      height: clamp(220px, 30vw, 290px);
       position: relative;
       display: grid;
       place-items: center;
       transform: rotateX(0deg) scale(1) translateY(0);
       transition: transform 0.6s ease, opacity 0.6s ease;
       transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .year-ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-deep);
+      background: rgba(252, 251, 248, 0.94);
+      border: 1px solid var(--border-strong);
+      padding: 4px 11px;
+      margin-top: 2px;
+    }
+    .year-ticker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8c3d19;
     }
     .ring-loader-svg-wrap svg {
       width: 100%;
@@ -1135,6 +1157,371 @@
       .atlas-body { grid-template-columns: 1fr; }
     }
 
+    /* =========================================================================
+       Headless E-Commerce Storefront, Collector Bag & Studio Ops Admin Preview
+       ========================================================================= */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-deep);
+      font-family: var(--font-ui);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { background: var(--surface-warm); border-color: var(--ink); }
+    .nav-pill-btn.primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .nav-pill-btn.primary:hover { background: var(--ink-deep); }
+    .count-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      background: #8c3d19;
+      color: #fcfbf8;
+      padding: 1px 5px;
+      border-radius: 9px;
+    }
+
+    .commerce-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: #fcfbf8;
+    }
+    .commerce-price-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .commerce-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .commerce-price {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink-deep);
+    }
+    .commerce-status {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #355e3b;
+      background: rgba(53, 94, 59, 0.1);
+      border: 1px solid rgba(53, 94, 59, 0.28);
+      padding: 3px 8px;
+    }
+    .commerce-meta-line {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .commerce-species-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .species-tag-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--font-ui);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    .species-tag-btn:hover { border-color: var(--ink); color: var(--ink-deep); }
+    .commerce-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-commerce {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-commerce:hover { background: var(--ink-deep); }
+    .btn-commerce.outline {
+      background: transparent;
+      color: var(--ink);
+    }
+    .btn-commerce.outline:hover { background: var(--surface); }
+
+    .work-price-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .work-price-line strong {
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--ink-deep);
+      font-weight: 600;
+    }
+
+    /* Omnichannel Strip */
+    .channels-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      margin-top: 26px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .channel-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      padding: 5px 10px;
+      transition: all 0.15s ease;
+    }
+    .channel-pill:hover { background: var(--ink); color: var(--bg); }
+
+    /* Slide-over Drawers & Modals */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(26, 15, 8, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: min(560px, 100vw);
+      height: 100%;
+      background: var(--bg);
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: -24px 0 60px rgba(26, 15, 8, 0.25);
+    }
+    .drawer-panel.wide { width: min(760px, 100vw); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .drawer-head h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink-deep);
+    }
+    .drawer-close {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .drawer-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .preview-banner {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      background: var(--accent-sand);
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      line-height: 1.5;
+    }
+    .bag-item {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .bag-item img {
+      width: 74px;
+      height: 58px;
+      object-fit: contain;
+      background: var(--bg);
+      padding: 4px;
+    }
+    .bag-summary {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .bag-row { display: flex; justify-content: space-between; }
+    .bag-row.total {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-deep);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .field-group input, .field-group textarea, .field-group select {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-deep);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      padding: 9px 11px;
+      width: 100%;
+    }
+    .field-group textarea { min-height: 92px; resize: vertical; font-family: var(--font-editorial); font-size: 16px; }
+
+    .ops-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+    .ops-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ops-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-soft);
+    }
+    .ops-tag {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 2px 7px;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .ops-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ops-metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+    .ops-metric span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .ops-metric strong {
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--ink-deep);
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 76px;
+      right: 20px;
+      z-index: 160;
+      background: var(--ink-deep);
+      color: var(--bg);
+      border: 1px solid var(--accent-sand);
+      padding: 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      max-width: 340px;
+      box-shadow: 0 18px 40px rgba(26, 15, 8, 0.35);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast-banner.show { opacity: 1; transform: translateY(0); }
+
     @media (max-width: 900px) {
       .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stage-viewport.split-mode { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 78vh; }
@@ -1160,8 +1547,11 @@
       <a href="#stage" class="active">3D Gallery</a>
       <a href="#film">Film &amp; Music</a>
       <a href="#forestry">Acadian Forest</a>
-      <a href="https://woodofakind.com/works" target="_blank" rel="noopener">Works ↗</a>
-      <a href="https://woodofakind.com/contact" target="_blank" rel="noopener">Contact ↗</a>
+      <a href="https://woodofakind.com/works" target="_blank" rel="noopener">Original Site ↗</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="nav-pill-btn" id="btn-open-ops">Studio Ops <span class="count-badge" id="ops-badge">2</span></button>
+      <button type="button" class="nav-pill-btn primary" id="btn-open-bag">Bag <span class="count-badge" id="bag-badge" style="background:#f5e6ce;color:#3a180d;">0</span></button>
     </div>
   </nav>
 
@@ -1194,18 +1584,22 @@
           <span class="orbit-hint">Drag to Orbit · Scroll to Zoom</span>
 
           <div class="ring-loader-overlay" id="ring-loader" aria-live="polite">
-            <div class="ring-loader-svg-wrap" id="loader-rings-slot">
-              <span class="ring-loader-pct" id="loader-pct">0%</span>
+            <div class="ring-loader-svg-wrap" id="loader-rings-slot" title="Click to enter 3D immediately">
+              <span class="ring-loader-pct" id="loader-pct">1928</span>
+            </div>
+            <div class="year-ticker-pill" id="year-ticker">
+              <span class="year-ticker-dot"></span>
+              <span id="year-ticker-text">Reading trunk growth history…</span>
             </div>
             <div class="botanical-card">
-              <div class="botanical-kicker" id="botanical-kicker">DENDROCHRONOLOGY · WOOD ANATOMY</div>
+              <div class="botanical-kicker" id="botanical-kicker">ECCENTRIC TRUNK CROSS-SECTION · MAINE DENDROCHRONOLOGY</div>
               <div class="botanical-species">
-                <span id="botanical-name">Quaking Aspen</span>
-                <span class="botanical-latin" id="botanical-latin">Populus tremuloides</span>
+                <span id="botanical-name">Red Spruce</span>
+                <span class="botanical-latin" id="botanical-latin">Picea rubens</span>
               </div>
               <p class="botanical-fact" id="botanical-fact"></p>
             </div>
-            <button type="button" class="loader-skip-btn" id="btn-loader-skip">Enter 3D ›</button>
+            <button type="button" class="loader-skip-btn" id="btn-loader-skip">Enter 3D Now ›</button>
           </div>
 
           <model-viewer
@@ -1258,6 +1652,26 @@
         </div>
       </div>
 
+      <div class="commerce-bar" id="commerce-bar">
+        <div class="commerce-price-group">
+          <div class="commerce-price-row">
+            <span class="commerce-price" id="active-price">$3,850</span>
+            <span class="commerce-status" id="active-status">One of One · Available</span>
+            <span class="tracks-label" id="active-sku" style="margin:0;">WOAK-001</span>
+          </div>
+          <div class="commerce-meta-line">
+            <span id="active-dims"></span>
+            <span>·</span>
+            <span id="active-shipping"></span>
+          </div>
+          <div class="commerce-species-tags" id="active-species-tags"></div>
+        </div>
+        <div class="commerce-cta-group">
+          <button type="button" class="btn-commerce" id="btn-add-bag">Add to Collector Bag</button>
+          <button type="button" class="btn-commerce outline" id="btn-inquire">Inquire / Reserve</button>
+        </div>
+      </div>
+
       <div class="stage-footer">
         <p class="stage-subtitle" id="active-subtitle"></p>
         <div class="stage-specs">
@@ -1271,6 +1685,15 @@
     <section aria-label="3D Collection Gallery">
       <div class="tabs-bar" id="category-tabs"></div>
       <div class="works-grid" id="works-grid"></div>
+      <div class="channels-strip" aria-label="Connected Platforms">
+        <span class="tracks-label">Omnichannel Hub:</span>
+        <a class="channel-pill" href="https://woodofakind.com/works" target="_blank" rel="noopener">WoodOfAKind.com ↗</a>
+        <a class="channel-pill" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram Feed</a>
+        <a class="channel-pill" href="https://www.1stdibs.com/" target="_blank" rel="noopener">1stDibs Sync</a>
+        <a class="channel-pill" href="https://www.chairish.com/" target="_blank" rel="noopener">Chairish Sync</a>
+        <a class="channel-pill" href="https://www.etsy.com/" target="_blank" rel="noopener">Etsy Jewelry</a>
+        <a class="channel-pill" href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest 3D Pins</a>
+      </div>
     </section>
 
     <!-- Film & Original Studio Soundtrack -->
@@ -1390,6 +1813,105 @@
     <button type="button" id="dock-next">Next ›</button>
     <span class="audio-dock-title" id="dock-title">Studio Track 1</span>
     <audio id="bg-audio" preload="none"></audio>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Collector Bag & Stripe-Ready Checkout Preview Drawer -->
+  <div class="drawer-backdrop" id="bag-drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>Collector Bag</h3>
+        <button type="button" class="drawer-close" data-close-drawer="bag-drawer">Close ✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="preview-banner">
+          HEADLESS COMMERCE PREVIEW · Stripe Payment Element / Apple Pay / ACH-ready architecture (zero Shopify lock-in). No real payment is processed in this demo.
+        </div>
+        <div id="bag-items"></div>
+        <div class="bag-summary" id="bag-summary" style="display:none;">
+          <div class="bag-row"><span>Artwork Subtotal</span><span id="bag-subtotal">$0</span></div>
+          <div class="bag-row"><span>White-Glove MDI Freight (est.)</span><span id="bag-freight">$385</span></div>
+          <div class="bag-row total"><span>Estimated Total</span><span id="bag-total">$0</span></div>
+          <div class="field-group" style="margin-top:8px;">
+            <label for="checkout-email">Collector Email (Receipt &amp; Crate Tracking)</label>
+            <input id="checkout-email" type="email" placeholder="collector@domain.com" />
+          </div>
+          <div class="field-group">
+            <label for="checkout-zip">Delivery ZIP Code (Freight Zone)</label>
+            <input id="checkout-zip" type="text" placeholder="04609 (Bar Harbor, ME)" value="04609" />
+          </div>
+          <div class="field-group">
+            <label for="checkout-method">Payment Rail (Stripe Preview)</label>
+            <select id="checkout-method">
+              <option>Stripe Card / Apple Pay / Link</option>
+              <option>ACH Bank Transfer (High-Ticket Art)</option>
+              <option>50% Studio Deposit + Balance on Crating</option>
+            </select>
+          </div>
+          <button type="button" class="btn-commerce" id="btn-demo-checkout" style="width:100%;margin-top:6px;">Complete Preview Checkout (No Charge)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collector Inquiry Modal (Feeds Live into Studio Ops AI Draft Engine) -->
+  <div class="drawer-backdrop" id="inquire-drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>Inquire / Reserve Piece</h3>
+        <button type="button" class="drawer-close" data-close-drawer="inquire-drawer">Close ✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="preview-banner">
+          LIVE STUDIO AUTOMATION DEMO · Submitting triggers an instant notification to Wood of a Kind and auto-generates an AI draft reply in Tommy’s voice inside <strong>Studio Ops</strong>.
+        </div>
+        <form id="inquire-form" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="field-group">
+            <label>Selected Piece</label>
+            <input id="inq-piece" type="text" readonly />
+          </div>
+          <div class="field-group">
+            <label for="inq-name">Your Name</label>
+            <input id="inq-name" type="text" required placeholder="Elena Vance" />
+          </div>
+          <div class="field-group">
+            <label for="inq-email">Your Email</label>
+            <input id="inq-email" type="email" required placeholder="elena@coastalhome.com" />
+          </div>
+          <div class="field-group">
+            <label for="inq-intent">Inquiry Type</label>
+            <select id="inq-intent">
+              <option value="Acquisition & Freight">Acquire Original Piece &amp; Freight Quote</option>
+              <option value="Studio Appointment">Mount Desert Island Studio Visit</option>
+              <option value="Custom Scale">Similar Timber / Custom Dimensions Question</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="inq-msg">Message</label>
+            <textarea id="inq-msg" required placeholder="Tell Tommy about your space, shipping city, or questions about the wood species…"></textarea>
+          </div>
+          <button type="submit" class="btn-commerce" style="width:100%;">Send Inquiry &amp; Generate AI Draft</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Studio Ops Admin, AI Inquiry Draft Responder & Marketing Engine Drawer -->
+  <div class="drawer-backdrop" id="ops-drawer" aria-hidden="true">
+    <div class="drawer-panel wide">
+      <div class="drawer-head">
+        <h3>Wood of a Kind · Studio Ops</h3>
+        <button type="button" class="drawer-close" data-close-drawer="ops-drawer">Close ✕</button>
+      </div>
+      <div class="ops-tabs" id="ops-tabs">
+        <button type="button" class="mode-pill active" data-ops-tab="inbox">Inquiries &amp; AI Drafts</button>
+        <button type="button" class="mode-pill" data-ops-tab="analytics">Analytics &amp; Marketing</button>
+        <button type="button" class="mode-pill" data-ops-tab="stack">Headless React / TanStack Blueprint</button>
+      </div>
+      <div class="drawer-body" id="ops-body"></div>
+    </div>
   </div>
 
   <footer class="site-footer">
@@ -1520,15 +2042,44 @@
       },
     ];
 
+    /* =========================================================================
+       Authentic Eccentric Maine Trunk Cross-Section Generator
+       Real dendrochronology: off-center reaction-wood pith, drought-pinched
+       doublets, wide post-fire release rings, V-shaped 1947 cat-face fire scar
+       with healing callus curls, radial drying checks, and chunky bark plates.
+       ========================================================================= */
+    const TRUNK_CHRONOLOGY = [
+      { year: 1928, dr: 3.4, event: "1928 · Shaded Sapling Pith" },
+      { year: 1931, dr: 3.1, event: null },
+      { year: 1934, dr: 3.6, event: null },
+      { year: 1938, dr: 5.4, lean: true, event: "1938 · Hurricane Lean (Reaction Wood)" },
+      { year: 1941, dr: 4.0, event: null },
+      { year: 1944, dr: 3.2, event: null },
+      { year: 1947, dr: 2.3, scar: true, event: "1947 · Great Fire Cat-Face Scar" },
+      { year: 1949, dr: 10.8, event: "1949 · Post-Fire Canopy Release" },
+      { year: 1953, dr: 11.4, event: "1953 · Booming Sunlight Growth" },
+      { year: 1958, dr: 8.6, event: null },
+      { year: 1962, dr: 5.5, event: null },
+      { year: 1965, dr: 2.0, drought: true, event: "1965 · Low-Water Drought Pinched" },
+      { year: 1966, dr: 2.1, drought: true, event: null },
+      { year: 1971, dr: 7.4, event: "1971 · Wet Coastal Summers" },
+      { year: 1978, dr: 2.5, drought: true, event: "1978 · Spruce Budworm Contraction" },
+      { year: 1981, dr: 2.8, drought: true, event: null },
+      { year: 1988, dr: 7.9, event: null },
+      { year: 1995, dr: 6.8, event: null },
+      { year: 1998, dr: 3.4, check: true, event: "1998 · Ice Storm Frost Check" },
+      { year: 2006, dr: 7.2, event: null },
+      { year: 2015, dr: 5.8, event: null },
+      { year: 2026, dr: 5.2, event: "2026 · Outer Bark & Salvage Harvest" },
+    ];
+
     function buildTreeRingsSVG({
       variant = "loader", // "loader" | "ambient" | "emblem"
       species = TREE_SPECIES[0],
       seed = species.seed || 17,
-      speedScale = 1.0,
       animateDraw = false,
     } = {}) {
       const NS = "http://www.w3.org/2000/svg";
-      const cx = 200, cy = 200;
       const svg = document.createElementNS(NS, "svg");
       svg.setAttribute("viewBox", "0 0 400 400");
       svg.setAttribute("fill", "none");
@@ -1539,257 +2090,242 @@
         return (s - 1) / 2147483646;
       };
 
-      function organicPath(baseR, amp, phases, steps = 112, barkMode = null) {
+      // Real eccentric pith — never dead center! Driven by slope/windward lean
+      const leanAngle = rand() * Math.PI * 2;
+      const pithOffset = 22 + rand() * 14;
+      const pithX = 200 - Math.cos(leanAngle) * pithOffset;
+      const pithY = 200 - Math.sin(leanAngle) * pithOffset;
+
+      // Natural buttress lobe harmonics of this specific trunk slab
+      const lobePh = [rand() * 6.28, rand() * 6.28, rand() * 6.28, rand() * 6.28];
+      const lobeWeights = [
+        0.09 + species.wobble * 0.85,
+        0.06 + species.wobble * 0.65,
+        0.04 + species.wobble * 0.45,
+        0.025 + species.wobble * 0.3,
+      ];
+
+      // Fire / lightning cat-face scar angle on one side of trunk
+      const scarAngle = leanAngle + Math.PI * 0.65 + (rand() - 0.5) * 0.5;
+      const scarIdx = TRUNK_CHRONOLOGY.findIndex(y => y.scar);
+
+      function angleDiff(a, b) {
+        let d = (a - b + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+        return d;
+      }
+
+      // Compute asymmetric point on a given annual ring
+      function trunkRingPoints(cumR, ringIdx, totalRings, isBark = false, barkExtra = 0) {
+        const steps = isBark ? 156 : 112;
+        const frac = ringIdx / Math.max(1, totalRings - 1);
         const pts = [];
+        // Reaction wood shifts growth center gradually toward leeward side after 1938 hurricane
+        const shiftFrac = ringIdx >= 3 ? Math.min(1, (ringIdx - 2) / (totalRings - 2)) : 0;
+        const cx = pithX + Math.cos(leanAngle) * pithOffset * 0.92 * shiftFrac;
+        const cy = pithY + Math.sin(leanAngle) * pithOffset * 0.92 * shiftFrac;
+
         for (let i = 0; i < steps; i++) {
           const t = (i / steps) * Math.PI * 2;
-          let r = baseR
-            + Math.sin(t * 2 + phases[0]) * amp * 0.52
-            + Math.cos(t * 3 + phases[1]) * amp * 0.38
-            + Math.sin(t * 5 + phases[2]) * amp * 0.22
-            + Math.cos(t * 7 + phases[3]) * amp * 0.14;
-          if (barkMode === "furrowed" || barkMode === "diamond") {
-            r += Math.sin(t * 17 + phases[0]) * 4.2 + Math.cos(t * 29 + phases[2]) * 2.8;
-          } else if (barkMode === "knobby") {
-            r += Math.sin(t * 9 + phases[1]) * 6.0 + Math.cos(t * 19 + phases[3]) * 3.1;
-          } else if (barkMode === "plated" || barkMode === "fibrous") {
-            r += Math.sign(Math.sin(t * 14 + phases[0])) * 2.8 + Math.cos(t * 28 + phases[2]) * 1.8;
-          } else if (barkMode === "peeling") {
-            r += Math.sin(t * 11 + phases[0]) * 2.1 + Math.max(0, Math.sin(t * 5 + phases[1])) * 3.5;
-          } else if (barkMode === "lenticel" || barkMode === "smooth") {
-            r += Math.sin(t * 6 + phases[0]) * 1.5 + Math.cos(t * 13 + phases[2]) * 0.8;
+          // Reaction-wood eccentricity: wider on leeward side, pinched on windward side
+          const ecc = 1.0 + Math.cos(t - leanAngle) * (0.24 * Math.min(1, frac * 1.4));
+          // Buttress lobes intensify as the tree matures
+          const lobeFactor = Math.pow(frac, 0.85);
+          const lobes = 1.0
+            + Math.sin(t * 2 + lobePh[0]) * lobeWeights[0] * lobeFactor
+            + Math.cos(t * 3 + lobePh[1]) * lobeWeights[1] * lobeFactor
+            + Math.sin(t * 5 + lobePh[2]) * lobeWeights[2] * lobeFactor
+            + Math.cos(t * 7 + lobePh[3]) * lobeWeights[3] * lobeFactor;
+
+          let r = cumR * ecc * lobes + barkExtra;
+
+          // 1947 Cat-face Fire Scar indentation + healing callus roll on subsequent years
+          if (ringIdx >= scarIdx) {
+            const ad = Math.abs(angleDiff(t, scarAngle));
+            const yearsAfter = ringIdx - scarIdx;
+            const scarHalfWidth = Math.max(0.11, 0.34 - yearsAfter * 0.013);
+            if (ad < scarHalfWidth) {
+              // Flat charred wound face pulling inward toward the 1947 ring
+              const pull = Math.cos((ad / scarHalfWidth) * Math.PI * 0.5);
+              r -= pull * Math.min(34, 10 + yearsAfter * 1.65);
+            } else if (ad < scarHalfWidth + 0.14) {
+              // Callus lip bulging slightly at wound edge as cambium heals over
+              const bulge = Math.sin(((ad - scarHalfWidth) / 0.14) * Math.PI);
+              r += bulge * 3.8;
+            }
           }
+
+          if (isBark) {
+            // Chunky fractured bark slabs & irregular fissures
+            const fiss = Math.sin(t * 19 + lobePh[0]) * 4.2
+              + Math.cos(t * 31 + lobePh[2]) * 2.9
+              + Math.sin(t * 47 + lobePh[3]) * 1.6;
+            r += fiss;
+          }
+
           pts.push([cx + Math.cos(t) * r, cy + Math.sin(t) * r]);
         }
+        return pts;
+      }
+
+      function ptsToPath(pts) {
         let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
         for (let i = 1; i < pts.length; i++) d += ` L ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
         return d + " Z";
       }
 
-      const basePhases = [0.6, 1.9, 3.1, 4.7].map(p => p + rand() * 1.4);
+      // Normalize cumulative radii to fit cleanly inside viewBox
+      const rawCum = [];
+      let acc = 6.5;
+      for (let i = 0; i < TRUNK_CHRONOLOGY.length; i++) {
+        // Species-tuned slight scale variation while preserving drought/release story
+        const spScale = species.id === "white-cedar" ? 0.92 : (species.id === "white-pine" ? 1.08 : 1.0);
+        acc += TRUNK_CHRONOLOGY[i].dr * spScale * (0.92 + rand() * 0.16);
+        rawCum.push(acc);
+      }
+      const maxRaw = rawCum[rawCum.length - 1];
+      const targetMaxR = 136 - species.barkThickness * 0.35;
+      const cumRadii = rawCum.map(v => (v / maxRaw) * targetMaxR);
 
-      // Optional subtle heartwood tint (for Black Walnut, Red Oak, Cedar, White Pine)
-      if (variant === "loader" && species.heartwoodR > 0) {
+      // Base warm cut-wood slab fill (subtle parchment heartwood)
+      const outerCambiumPts = trunkRingPoints(cumRadii[cumRadii.length - 1], TRUNK_CHRONOLOGY.length - 1, TRUNK_CHRONOLOGY.length, false, 0);
+      const outerBarkPts = trunkRingPoints(cumRadii[cumRadii.length - 1], TRUNK_CHRONOLOGY.length - 1, TRUNK_CHRONOLOGY.length, true, species.barkThickness);
+
+      if (variant === "loader") {
+        const slab = document.createElementNS(NS, "path");
+        slab.setAttribute("d", ptsToPath(outerCambiumPts));
+        slab.setAttribute("fill", "rgba(241, 228, 204, 0.42)");
+        svg.appendChild(slab);
+
+        // Heartwood core tint (eccentric around inner half of rings)
+        const hwIdx = Math.floor(TRUNK_CHRONOLOGY.length * 0.48);
+        const hwPts = trunkRingPoints(cumRadii[hwIdx], hwIdx, TRUNK_CHRONOLOGY.length, false, 0);
         const hw = document.createElementNS(NS, "path");
-        hw.setAttribute("d", organicPath(species.heartwoodR, species.heartwoodR * species.wobble, basePhases, 96, null));
-        hw.setAttribute("fill", "rgba(74, 44, 21, 0.085)");
-        if (animateDraw) {
-          hw.setAttribute("class", "ring-fade-el");
-          hw.style.setProperty("--draw-delay", "0.55s");
-          hw.style.setProperty("--target-op", "1");
-        }
+        hw.setAttribute("d", ptsToPath(hwPts));
+        hw.setAttribute("fill", species.heartwoodR > 0 ? "rgba(92, 52, 24, 0.13)" : "rgba(107, 68, 35, 0.06)");
         svg.appendChild(hw);
       }
 
-      // 1. SPECIES-SPECIFIC OUTER BARK COLLAR
-      const barkGroup = document.createElementNS(NS, "g");
-      barkGroup.setAttribute("class", "ring-spin-ccw");
-      barkGroup.style.setProperty("--dur", `${(64 * speedScale).toFixed(1)}s`);
+      // 1. DRAW ANNUAL GROWTH RINGS YEAR-BY-YEAR FROM ECCENTRIC PITH OUTWARD
+      TRUNK_CHRONOLOGY.forEach((yr, idx) => {
+        const pts = trunkRingPoints(cumRadii[idx], idx, TRUNK_CHRONOLOGY.length, false, 0);
+        const ring = document.createElementNS(NS, "path");
+        ring.setAttribute("d", ptsToPath(pts));
 
-      const outerBarkR = 178;
-      const innerBarkR = outerBarkR - species.barkThickness;
-      const outerBarkD = organicPath(outerBarkR, 6.8, basePhases, 160, species.barkStyle);
-      const innerBarkD = organicPath(innerBarkR, 5.6, basePhases, 128, null);
+        // Drought & fire-scar years have darker, tighter latewood lines; release years are cleaner
+        const isScar = Boolean(yr.scar);
+        const isDrought = Boolean(yr.drought);
+        ring.setAttribute("stroke", isScar ? "#240e06" : (isDrought ? "#3a180d" : (idx % 2 === 0 ? "#4a2c15" : "#6b4423")));
+        ring.setAttribute("stroke-width", isScar ? "2.2" : (isDrought ? "1.35" : (yr.dr > 9 ? "1.05" : "0.9")));
+        ring.setAttribute("opacity", isScar ? "0.96" : (isDrought ? "0.88" : "0.72"));
 
+        if (animateDraw) {
+          const approxLen = Math.round(2 * Math.PI * cumRadii[idx] * 1.35);
+          ring.classList.add("ring-draw-path");
+          ring.style.setProperty("--plen", String(approxLen));
+          ring.style.setProperty("--draw-dur", "0.52s");
+          ring.style.setProperty("--draw-delay", `${(0.08 + idx * 0.10).toFixed(2)}s`);
+        }
+        svg.appendChild(ring);
+
+        // Species anatomy details: Red Oak earlywood pores or White Pine resin canals on wide rings
+        if (variant === "loader" && (species.features === "ring-pores-and-rays" || species.features === "semi-ring-pores") && idx > 2 && idx % 2 === 0) {
+          const step = Math.max(4, Math.floor(pts.length / 26));
+          for (let j = 0; j < pts.length; j += step) {
+            const dot = document.createElementNS(NS, "circle");
+            dot.setAttribute("cx", pts[j][0].toFixed(1));
+            dot.setAttribute("cy", pts[j][1].toFixed(1));
+            dot.setAttribute("r", species.features === "ring-pores-and-rays" ? "1.45" : "1.05");
+            dot.setAttribute("stroke", "#4a2c15");
+            dot.setAttribute("stroke-width", "0.65");
+            dot.setAttribute("fill", "#fcfbf8");
+            if (animateDraw) {
+              dot.classList.add("ring-fade-el");
+              dot.style.setProperty("--draw-delay", `${(0.28 + idx * 0.10).toFixed(2)}s`);
+              dot.style.setProperty("--target-op", "0.78");
+            }
+            svg.appendChild(dot);
+          }
+        }
+      });
+
+      // 2. ECCENTRIC PITH HEART + RADIAL DRYING CHECKS (REAL CRACKS FROM PITH!)
+      const pithDot = document.createElementNS(NS, "circle");
+      pithDot.setAttribute("cx", pithX.toFixed(1));
+      pithDot.setAttribute("cy", pithY.toFixed(1));
+      pithDot.setAttribute("r", "3.2");
+      pithDot.setAttribute("fill", "#3a180d");
+      svg.appendChild(pithDot);
+
+      const crackAngles = [scarAngle, scarAngle + 2.15, scarAngle - 1.85, leanAngle + 0.9];
+      crackAngles.forEach((a, i) => {
+        const len = i === 0 ? cumRadii[scarIdx] * 0.95 : (58 + rand() * 54);
+        const x1 = pithX + Math.cos(a) * 4;
+        const y1 = pithY + Math.sin(a) * 4;
+        const xm = pithX + Math.cos(a + (i % 2 ? 0.06 : -0.05)) * (len * 0.55);
+        const ym = pithY + Math.sin(a + (i % 2 ? 0.06 : -0.05)) * (len * 0.55);
+        const x2 = pithX + Math.cos(a) * len;
+        const y2 = pithY + Math.sin(a) * len;
+        const crack = document.createElementNS(NS, "path");
+        crack.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${xm.toFixed(1)} ${ym.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+        crack.setAttribute("stroke", "#240e06");
+        crack.setAttribute("stroke-width", i === 0 ? "1.65" : "1.1");
+        crack.setAttribute("opacity", i === 0 ? "0.8" : "0.52");
+        if (animateDraw) {
+          crack.classList.add("ring-draw-path");
+          crack.style.setProperty("--plen", "160");
+          crack.style.setProperty("--draw-dur", "0.65s");
+          crack.style.setProperty("--draw-delay", `${(1.1 + i * 0.25).toFixed(2)}s`);
+        }
+        svg.appendChild(crack);
+      });
+
+      // 3. THICK ASYMMETRIC OUTER BARK COLLAR + DEEP FISSURE PLATES
       const barkFill = document.createElementNS(NS, "path");
-      barkFill.setAttribute("d", `${outerBarkD} ${innerBarkD}`);
-      barkFill.setAttribute("fill", variant === "loader" ? "rgba(58, 24, 13, 0.17)" : "rgba(58, 24, 13, 0.22)");
+      barkFill.setAttribute("d", `${ptsToPath(outerBarkPts)} ${ptsToPath(outerCambiumPts)}`);
+      barkFill.setAttribute("fill", variant === "loader" ? "rgba(58, 24, 13, 0.24)" : "rgba(58, 24, 13, 0.2)");
       barkFill.setAttribute("fill-rule", "evenodd");
-      barkFill.setAttribute("stroke", "#3a180d");
-      barkFill.setAttribute("stroke-width", variant === "emblem" ? "3.2" : "2.3");
+      barkFill.setAttribute("stroke", "#2d1308");
+      barkFill.setAttribute("stroke-width", variant === "emblem" ? "3.0" : "2.2");
       barkFill.setAttribute("stroke-linejoin", "round");
       if (animateDraw) {
         barkFill.classList.add("ring-draw-path");
         barkFill.style.setProperty("--plen", "2400");
-        barkFill.style.setProperty("--draw-dur", "1.55s");
-        barkFill.style.setProperty("--draw-delay", "0.05s");
+        barkFill.style.setProperty("--draw-dur", "0.95s");
+        barkFill.style.setProperty("--draw-delay", "2.15s");
       }
-      barkGroup.appendChild(barkFill);
+      svg.appendChild(barkFill);
 
-      // Species bark fissures, peeling strips, or lenticels
-      const midBark = document.createElementNS(NS, "path");
-      midBark.setAttribute("d", organicPath((outerBarkR + innerBarkR) * 0.5, 6.0, basePhases.map(p => p + 0.14), 140, species.barkStyle));
-      midBark.setAttribute("stroke", "#4a2c15");
-      midBark.setAttribute("stroke-width", species.barkStyle === "peeling" ? "1.3" : "1.0");
-      midBark.setAttribute("stroke-dasharray", species.barkStyle === "lenticel" ? "3 9 2 7" : "8 4 3 4");
-      midBark.setAttribute("opacity", "0.72");
-      barkGroup.appendChild(midBark);
-
-      const fissures = species.barkStyle === "smooth" ? 14 : (species.barkStyle === "diamond" ? 44 : 34);
-      for (let i = 0; i < fissures; i++) {
-        const t = (i / fissures) * Math.PI * 2 + (rand() - 0.5) * 0.08;
-        const rIn = innerBarkR - 0.5 + Math.sin(t * 3 + basePhases[1]) * 2.5;
-        const rOut = outerBarkR + 1.0 + Math.sin(t * 2 + basePhases[0]) * 3.0;
-        const tilt = species.barkStyle === "diamond" ? (i % 2 === 0 ? 0.07 : -0.07) : 0.025;
+      // Bark fissure struts bridging inner cambium to outer bark plates
+      const fCount = 34;
+      for (let i = 0; i < fCount; i++) {
+        const bi = Math.floor((i / fCount) * outerBarkPts.length);
+        const ci = Math.floor((i / fCount) * outerCambiumPts.length);
         const line = document.createElementNS(NS, "line");
-        line.setAttribute("x1", (cx + Math.cos(t) * rIn).toFixed(1));
-        line.setAttribute("y1", (cy + Math.sin(t) * rIn).toFixed(1));
-        line.setAttribute("x2", (cx + Math.cos(t + tilt) * rOut).toFixed(1));
-        line.setAttribute("y2", (cy + Math.sin(t + tilt) * rOut).toFixed(1));
-        line.setAttribute("stroke", "#3a180d");
-        line.setAttribute("stroke-width", i % 2 === 0 ? "1.5" : "0.85");
-        line.setAttribute("opacity", i % 2 === 0 ? "0.72" : "0.4");
-        barkGroup.appendChild(line);
-      }
-      svg.appendChild(barkGroup);
-
-      // 2. CONCENTRIC WIREFRAME ANNUAL GROWTH RINGS (alternating CW / CCW, staggered draw-in)
-      const ringRadii = species.ringRadii;
-      ringRadii.forEach((rad, idx) => {
-        const g = document.createElementNS(NS, "g");
-        const isCW = idx % 2 === 0;
-        g.setAttribute("class", isCW ? "ring-spin-cw" : "ring-spin-ccw");
-        const baseDur = variant === "loader" ? (12 + idx * 3.8) : (26 + idx * 7.5);
-        g.style.setProperty("--dur", `${(baseDur * speedScale).toFixed(1)}s`);
-
-        const ph = basePhases.map((p, k) => p + idx * 0.27 + k * 0.11);
-        const amp = Math.max(2.2, rad * species.wobble);
-        const pathD = organicPath(rad, amp, ph, 108, null);
-
-        const ring = document.createElementNS(NS, "path");
-        ring.setAttribute("d", pathD);
-        ring.setAttribute("stroke", idx % 2 === 0 ? "#4a2c15" : "#6b4423");
-        ring.setAttribute("stroke-width", idx === 0 ? "1.65" : (idx % 3 === 0 ? "1.3" : "0.95"));
-        ring.setAttribute("opacity", (0.88 - idx * 0.035).toFixed(2));
+        line.setAttribute("x1", outerCambiumPts[ci][0].toFixed(1));
+        line.setAttribute("y1", outerCambiumPts[ci][1].toFixed(1));
+        line.setAttribute("x2", outerBarkPts[bi][0].toFixed(1));
+        line.setAttribute("y2", outerBarkPts[bi][1].toFixed(1));
+        line.setAttribute("stroke", "#2d1308");
+        line.setAttribute("stroke-width", i % 2 === 0 ? "1.5" : "0.9");
+        line.setAttribute("opacity", i % 2 === 0 ? "0.7" : "0.4");
         if (animateDraw) {
-          const approxLen = Math.round(2 * Math.PI * rad * 1.15);
-          ring.classList.add("ring-draw-path");
-          ring.style.setProperty("--plen", String(approxLen));
-          ring.style.setProperty("--draw-dur", `${(0.95 + idx * 0.08).toFixed(2)}s`);
-          // Draw from pith outward (reverse idx order) like a tree growing year by year!
-          const fromCenterIdx = ringRadii.length - 1 - idx;
-          ring.style.setProperty("--draw-delay", `${(0.18 + fromCenterIdx * 0.16).toFixed(2)}s`);
-        } else if (idx % 3 === 2) {
-          ring.setAttribute("stroke-dasharray", "16 4 5 3");
+          line.classList.add("ring-fade-el");
+          line.style.setProperty("--draw-delay", "2.35s");
+          line.style.setProperty("--target-op", i % 2 === 0 ? "0.7" : "0.4");
         }
-        g.appendChild(ring);
-
-        // Species-specific anatomical micro-structures!
-        if (variant === "loader") {
-          const fromCenterIdx = ringRadii.length - 1 - idx;
-          const featDelay = `${(0.45 + fromCenterIdx * 0.16).toFixed(2)}s`;
-
-          if (species.features === "ring-pores-and-rays" || species.features === "semi-ring-pores") {
-            // Earlywood vessel pores dotting the start of each annual ring
-            const poreCount = Math.max(10, Math.round(rad * (species.features === "ring-pores-and-rays" ? 0.34 : 0.22)));
-            for (let j = 0; j < poreCount; j++) {
-              const t = (j / poreCount) * Math.PI * 2 + idx * 0.21;
-              const pr = rad - 2.4 + Math.sin(t * 2 + ph[0]) * amp * 0.52 + Math.cos(t * 3 + ph[1]) * amp * 0.38;
-              const dot = document.createElementNS(NS, "circle");
-              dot.setAttribute("cx", (cx + Math.cos(t) * pr).toFixed(1));
-              dot.setAttribute("cy", (cy + Math.sin(t) * pr).toFixed(1));
-              dot.setAttribute("r", species.features === "ring-pores-and-rays" ? "1.6" : "1.15");
-              dot.setAttribute("stroke", "#4a2c15");
-              dot.setAttribute("stroke-width", "0.75");
-              dot.setAttribute("fill", "rgba(252,251,248,0.85)");
-              if (animateDraw) {
-                dot.classList.add("ring-fade-el");
-                dot.style.setProperty("--draw-delay", featDelay);
-                dot.style.setProperty("--target-op", "0.78");
-              }
-              g.appendChild(dot);
-            }
-          } else if (species.features === "resin-canals" && idx % 2 === 0) {
-            // Scattered epithelial resin canals in White Pine
-            const count = Math.max(5, Math.round(rad / 18));
-            for (let j = 0; j < count; j++) {
-              const t = (j / count) * Math.PI * 2 + rand() * 0.5;
-              const pr = rad - 4;
-              const dot = document.createElementNS(NS, "circle");
-              dot.setAttribute("cx", (cx + Math.cos(t) * pr).toFixed(1));
-              dot.setAttribute("cy", (cy + Math.sin(t) * pr).toFixed(1));
-              dot.setAttribute("r", "2.1");
-              dot.setAttribute("fill", "rgba(107, 68, 35, 0.35)");
-              dot.setAttribute("stroke", "#3a180d");
-              dot.setAttribute("stroke-width", "0.7");
-              if (animateDraw) {
-                dot.classList.add("ring-fade-el");
-                dot.style.setProperty("--draw-delay", featDelay);
-                dot.style.setProperty("--target-op", "0.75");
-              }
-              g.appendChild(dot);
-            }
-          } else if (species.features === "burl-knots" && idx > 0 && idx < ringRadii.length - 1 && idx % 2 === 1) {
-            // Swirled dormant epicormic bud knots in Sugar Maple Burl
-            for (let k = 0; k < 3; k++) {
-              const t = k * 2.1 + idx * 0.9;
-              const kx = cx + Math.cos(t) * rad;
-              const ky = cy + Math.sin(t) * rad;
-              for (const kr of [3.2, 6.2]) {
-                const knot = document.createElementNS(NS, "circle");
-                knot.setAttribute("cx", kx.toFixed(1));
-                knot.setAttribute("cy", ky.toFixed(1));
-                knot.setAttribute("r", String(kr));
-                knot.setAttribute("stroke", "#3a180d");
-                knot.setAttribute("stroke-width", "0.85");
-                if (animateDraw) {
-                  knot.classList.add("ring-fade-el");
-                  knot.style.setProperty("--draw-delay", featDelay);
-                  knot.style.setProperty("--target-op", "0.68");
-                }
-                g.appendChild(knot);
-              }
-            }
-          } else {
-            // Subtle medullary ray ticks along wireframe ring
-            const tickCount = Math.max(6, Math.round(rad / 12));
-            for (let j = 0; j < tickCount; j++) {
-              const t = (j / tickCount) * Math.PI * 2 + idx * 0.4;
-              const tick = document.createElementNS(NS, "line");
-              tick.setAttribute("x1", (cx + Math.cos(t) * (rad - 2.5)).toFixed(1));
-              tick.setAttribute("y1", (cy + Math.sin(t) * (rad - 2.5)).toFixed(1));
-              tick.setAttribute("x2", (cx + Math.cos(t) * (rad + 2.5)).toFixed(1));
-              tick.setAttribute("y2", (cy + Math.sin(t) * (rad + 2.5)).toFixed(1));
-              tick.setAttribute("stroke", "#4a2c15");
-              tick.setAttribute("stroke-width", "0.7");
-              tick.setAttribute("opacity", "0.42");
-              g.appendChild(tick);
-            }
-          }
-        }
-        svg.appendChild(g);
-      });
-
-      // 3. MEDULLARY RAYS & HEARTWOOD CHECKS (extra bold for Red Oak & American Beech)
-      const raysGroup = document.createElementNS(NS, "g");
-      raysGroup.setAttribute("class", "ring-spin-cw");
-      raysGroup.style.setProperty("--dur", `${(46 * speedScale).toFixed(1)}s`);
-      const rayCount = (species.features === "ring-pores-and-rays" || species.features === "broad-rays") ? 18 : 5;
-      for (let i = 0; i < rayCount; i++) {
-        const a = (i / rayCount) * Math.PI * 2 + 0.31;
-        const rStart = 16 + (i % 3) * 5;
-        const rEnd = (species.features === "ring-pores-and-rays" || species.features === "broad-rays") ? (innerBarkR - 2) : (105 + (i % 2) * 35);
-        const ray = document.createElementNS(NS, "path");
-        const x1 = cx + Math.cos(a) * rStart;
-        const y1 = cy + Math.sin(a) * rStart;
-        const xm = cx + Math.cos(a + 0.03) * ((rStart + rEnd) * 0.5);
-        const ym = cy + Math.sin(a + 0.03) * ((rStart + rEnd) * 0.5);
-        const x2 = cx + Math.cos(a - 0.015) * rEnd;
-        const y2 = cy + Math.sin(a - 0.015) * rEnd;
-        ray.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${xm.toFixed(1)} ${ym.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
-        ray.setAttribute("stroke", "#3a180d");
-        ray.setAttribute("stroke-width", species.features === "broad-rays" ? "1.35" : "0.85");
-        ray.setAttribute("opacity", (species.features === "ring-pores-and-rays" || species.features === "broad-rays") ? "0.48" : "0.34");
-        if (animateDraw) {
-          ray.classList.add("ring-draw-path");
-          ray.style.setProperty("--plen", "180");
-          ray.style.setProperty("--draw-dur", "1.1s");
-          ray.style.setProperty("--draw-delay", `${(0.55 + (i % 5) * 0.12).toFixed(2)}s`);
-        }
-        raysGroup.appendChild(ray);
+        svg.appendChild(line);
       }
-      svg.appendChild(raysGroup);
 
       return svg;
     }
 
-    // Mount ambient & footer tree-ring emblems using distinct Maine species
-    document.getElementById("hero-rings-bg").appendChild(buildTreeRingsSVG({ variant: "ambient", species: TREE_SPECIES[2], speedScale: 1.5 }));
-    document.getElementById("stage-rings-ambient").appendChild(buildTreeRingsSVG({ variant: "ambient", species: TREE_SPECIES[4], speedScale: 1.7 }));
-    document.getElementById("footer-rings-emblem").appendChild(buildTreeRingsSVG({ variant: "emblem", species: TREE_SPECIES[1], speedScale: 1.4 }));
+    // Mount subtle static trunk cross-section emblems in hero, stage backdrop, and footer
+    document.getElementById("hero-rings-bg").appendChild(buildTreeRingsSVG({ variant: "ambient", species: TREE_SPECIES[2] }));
+    document.getElementById("stage-rings-ambient").appendChild(buildTreeRingsSVG({ variant: "ambient", species: TREE_SPECIES[4] }));
+    document.getElementById("footer-rings-emblem").appendChild(buildTreeRingsSVG({ variant: "emblem", species: TREE_SPECIES[1] }));
 
     /* =========================================================================
-       Interactive Gallery, Botanical 3D Morph Loader & Model-Viewer Controller
+       Interactive Gallery, Guaranteed 3D Morph Transition & Commerce Controller
        ========================================================================= */
     const LIGHTING_PRESETS = [
       { label: "Gallery", exposure: 1.06, shadow: 0.85, bg: "radial-gradient(circle at 50% 42%, #ffffff 0%, #f9f6f0 58%, #f1eadf 100%)", dark: false },
@@ -1816,32 +2352,41 @@
     const elLoader = document.getElementById("ring-loader");
     const elLoaderSlot = document.getElementById("loader-rings-slot");
     const elLoaderPct = document.getElementById("loader-pct");
+    const elYearTicker = document.getElementById("year-ticker-text");
     const elAmbientRings = document.getElementById("stage-rings-ambient");
     const elBotKicker = document.getElementById("botanical-kicker");
     const elBotName = document.getElementById("botanical-name");
     const elBotLatin = document.getElementById("botanical-latin");
     const elBotFact = document.getElementById("botanical-fact");
 
-    // Deliberate minimum showcase dwell (~3.6s) so every species cross-section draws out & morphs into 3D
-    const MIN_LOADER_MS = 3600;
+    // Guaranteed transition timers: trunk story draws for ~3.1s, then ALWAYS reveals live 3D model!
+    const STORY_DWELL_MS = 3150;
+    const HARD_FAILSAFE_MS = 4400;
     let loaderShownAt = 0;
     let modelReadyForReveal = false;
     let revealTimer = null;
     let morphTimer = null;
+    let failsafeTimer = null;
+    let tickerTimers = [];
 
-    function mountNextSpeciesLoader(labelPrefix = "0%") {
+    function clearLoaderTimers() {
       clearTimeout(revealTimer);
       clearTimeout(morphTimer);
+      clearTimeout(failsafeTimer);
+      tickerTimers.forEach(t => clearTimeout(t));
+      tickerTimers = [];
+    }
+
+    function mountNextSpeciesLoader() {
+      clearLoaderTimers();
       speciesIdx = (speciesIdx + 1) % TREE_SPECIES.length;
       const sp = TREE_SPECIES[speciesIdx];
 
-      // Replace previous SVG cleanly
       const oldSvg = elLoaderSlot.querySelector("svg");
       if (oldSvg) oldSvg.remove();
       elLoaderSlot.prepend(buildTreeRingsSVG({
         variant: "loader",
         species: sp,
-        speedScale: 0.72,
         animateDraw: true,
       }));
 
@@ -1849,26 +2394,45 @@
       elBotName.textContent = sp.name;
       elBotLatin.textContent = sp.latin;
       elBotFact.textContent = sp.fact;
-      elLoaderPct.textContent = labelPrefix;
+      elLoaderPct.textContent = "1928";
+      elYearTicker.textContent = "1928 · Shaded Sapling Pith";
 
+      elLoader.style.display = "flex";
       elLoader.classList.remove("is-hidden", "is-morphing");
       viewer.classList.remove("entering-3d");
       loaderShownAt = performance.now();
       modelReadyForReveal = false;
+
+      // Sync year & weather event ticker to the exact ring draw timings!
+      TRUNK_CHRONOLOGY.forEach((yr, idx) => {
+        if (!yr.event) return;
+        const ms = Math.round((0.08 + idx * 0.10) * 1000);
+        tickerTimers.push(setTimeout(() => {
+          elLoaderPct.textContent = String(yr.year);
+          elYearTicker.textContent = yr.event;
+        }, ms));
+      });
+
+      // HARD FAILSAFE: NEVER stay stuck on the loader — ALWAYS reveal the live 3D model!
+      failsafeTimer = setTimeout(() => {
+        triggerMorphReveal(true);
+      }, HARD_FAILSAFE_MS);
     }
 
     function showLoader() {
-      mountNextSpeciesLoader("0%");
+      mountNextSpeciesLoader();
     }
 
     function triggerMorphReveal(immediate = false) {
       clearTimeout(revealTimer);
       clearTimeout(morphTimer);
+      clearTimeout(failsafeTimer);
       const elapsed = performance.now() - loaderShownAt;
-      const waitMs = immediate ? 0 : Math.max(0, MIN_LOADER_MS - elapsed);
+      const waitMs = immediate ? 0 : Math.max(0, STORY_DWELL_MS - elapsed);
 
       revealTimer = setTimeout(() => {
         elLoaderPct.textContent = "3D";
+        elYearTicker.textContent = "Entering Interactive 3D Sculpture…";
         elLoader.classList.add("is-morphing");
         viewer.classList.remove("entering-3d");
         void viewer.offsetWidth;
@@ -1877,38 +2441,34 @@
         morphTimer = setTimeout(() => {
           elLoader.classList.add("is-hidden");
           elLoader.classList.remove("is-morphing");
-        }, 820);
+          elLoader.style.display = "none";
+        }, 680);
       }, waitMs);
     }
 
     function onModelLoaded() {
       modelReadyForReveal = true;
-      elLoaderPct.textContent = "100%";
       triggerMorphReveal(false);
     }
 
-    document.getElementById("btn-loader-skip").addEventListener("click", () => {
-      triggerMorphReveal(true);
-    });
+    document.getElementById("btn-loader-skip").addEventListener("click", () => triggerMorphReveal(true));
+    elLoaderSlot.addEventListener("click", () => triggerMorphReveal(true));
 
     document.getElementById("btn-specimen").addEventListener("click", () => {
       if (currentViewMode !== "model-only" && currentViewMode !== "split-mode") {
         setViewMode("model-only");
       }
-      mountNextSpeciesLoader("SPECIMEN");
+      mountNextSpeciesLoader();
       modelReadyForReveal = true;
       triggerMorphReveal(false);
     });
 
     viewer.addEventListener("progress", (ev) => {
       const pct = Math.round((ev.detail?.totalProgress ?? 0) * 100);
-      if (!modelReadyForReveal) elLoaderPct.textContent = `${pct}%`;
       if (pct >= 100 && !modelReadyForReveal) onModelLoaded();
     });
     viewer.addEventListener("load", onModelLoaded);
-    viewer.addEventListener("error", () => {
-      elLoaderPct.textContent = "ERR";
-    });
+    viewer.addEventListener("error", () => triggerMorphReveal(true));
 
     function selectPiece(slug, scrollToStage = false) {
       const piece = pieces.find(p => p.slug === slug) || pieces[0];
@@ -1923,6 +2483,35 @@
       elPhoto.src = piece.photo;
       elPhoto.alt = `${piece.title} — handcrafted woodwork by Tommy Lyle`;
 
+      // Update commerce bar (price, status, dimensions, clickable species provenance tags)
+      document.getElementById("active-price").textContent = `$${(piece.price || 0).toLocaleString()}`;
+      document.getElementById("active-status").textContent = piece.status || "One of One";
+      document.getElementById("active-sku").textContent = piece.sku || piece.slug.toUpperCase();
+      document.getElementById("active-dims").textContent = piece.dimensions || "Studio Original";
+      document.getElementById("active-shipping").textContent = piece.shipping || "White-Glove Freight";
+      const spWrap = document.getElementById("active-species-tags");
+      spWrap.innerHTML = "";
+      (piece.species || []).forEach(spName => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "species-tag-btn";
+        b.textContent = `🪵 ${spName}`;
+        b.onclick = () => {
+          const match = MDI_ATLAS.find(m =>
+            spName.toLowerCase().includes(m.name.toLowerCase().split(" ")[0]) ||
+            m.name.toLowerCase().includes(spName.toLowerCase().split(" ")[0])
+          );
+          if (match) {
+            atlasGroup = "all";
+            renderAtlasChips();
+            selectAtlasSpecies(match.id);
+          }
+          document.getElementById("forestry").scrollIntoView({ behavior: "smooth" });
+        };
+        spWrap.appendChild(b);
+      });
+      trackMetric("views", piece.title);
+
       const has3d = piece.has3d !== false && Boolean(piece.model);
       elDownload.style.display = has3d ? "" : "none";
       if (has3d) {
@@ -1934,11 +2523,11 @@
       if (!has3d && (currentViewMode === "model-only" || currentViewMode === "split-mode")) {
         setViewMode("grain-only");
       } else if (has3d && changed) {
+        if (currentViewMode === "grain-only" || currentViewMode === "photo-only") {
+          setViewMode("model-only");
+        }
         showLoader();
         viewer.src = piece.model;
-        if (currentViewMode === "grain-only") {
-          startGrainForActivePiece(true);
-        }
       } else if (!has3d) {
         if (currentViewMode === "grain-only") {
           startGrainForActivePiece(true);
@@ -1987,6 +2576,7 @@
         card.className = "work-card" + (piece.slug === activeSlug ? " selected" : "");
         card.dataset.slug = piece.slug;
         const badgeText = (piece.has3d !== false && piece.model) ? "3D · 1-LINE" : "1-LINE · CARVING 3D";
+        const priceStr = piece.price ? `$${piece.price.toLocaleString()}` : "Inquire";
         card.innerHTML = `
           <div class="work-caption">
             <span class="work-title">${piece.title}</span>
@@ -1995,6 +2585,10 @@
           <div class="work-thumb-wrap">
             <img src="${piece.photo}" alt="${piece.title}" loading="lazy" />
             <span class="badge-3d">${badgeText}</span>
+          </div>
+          <div class="work-price-line">
+            <strong>${priceStr}</strong>
+            <span>${piece.status || "One of One"}</span>
           </div>
         `;
         card.onclick = () => selectPiece(piece.slug, true);
@@ -2870,6 +3464,328 @@
       btn.addEventListener("mouseenter", () => setCoreEra(idx));
     });
     setCoreEra(0);
+
+    /* =========================================================================
+       Headless Storefront Controller: Bag, Checkout Preview, Inquiry AI Drafts,
+       Live Session Analytics & Studio Ops Admin Drawer
+       ========================================================================= */
+    const toastEl = document.getElementById("toast-banner");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3600);
+    }
+
+    const sessionMetrics = {
+      views: 0,
+      orbits: 0,
+      bagAdds: 0,
+      svgExports: 0,
+      inquiries: 0,
+      recentEvents: [],
+    };
+    function trackMetric(kind, label) {
+      if (typeof sessionMetrics[kind] === "number") sessionMetrics[kind]++;
+      sessionMetrics.recentEvents.unshift(`${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })} · ${kind.toUpperCase()} · ${label}`);
+      if (sessionMetrics.recentEvents.length > 14) sessionMetrics.recentEvents.pop();
+    }
+    viewer.addEventListener("camera-change", (() => {
+      let last = 0;
+      return () => {
+        const now = Date.now();
+        if (now - last > 2500) {
+          last = now;
+          trackMetric("orbits", activeSlug || "3d-viewer");
+        }
+      };
+    })());
+
+    // Collector Bag State
+    let collectorBag = [];
+    function openDrawer(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+    }
+    function closeDrawer(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("open");
+      el.setAttribute("aria-hidden", "true");
+    }
+    document.querySelectorAll("[data-close-drawer]").forEach(btn => {
+      btn.addEventListener("click", () => closeDrawer(btn.dataset.closeDrawer));
+    });
+    document.querySelectorAll(".drawer-backdrop").forEach(bd => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) closeDrawer(bd.id);
+      });
+    });
+
+    function renderBag() {
+      const itemsWrap = document.getElementById("bag-items");
+      const summaryEl = document.getElementById("bag-summary");
+      document.getElementById("bag-badge").textContent = String(collectorBag.length);
+      if (collectorBag.length === 0) {
+        itemsWrap.innerHTML = `<p style="font-family:var(--font-editorial);font-style:italic;font-size:17px;color:var(--ink-muted);padding:16px 0;">Your collector bag is empty. Select any one-of-one piece from the 3D gallery to reserve or estimate white-glove freight.</p>`;
+        summaryEl.style.display = "none";
+        return;
+      }
+      itemsWrap.innerHTML = "";
+      let subtotal = 0;
+      collectorBag.forEach(item => {
+        subtotal += item.price || 0;
+        const row = document.createElement("div");
+        row.className = "bag-item";
+        row.innerHTML = `
+          <img src="${item.photo}" alt="${item.title}" />
+          <div>
+            <div style="font-family:var(--font-display);font-size:15px;color:var(--ink-deep);font-weight:600;">${item.title}</div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);margin-top:2px;">${item.sku} · ${item.dimensions}</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink);margin-top:4px;">$${(item.price || 0).toLocaleString()}</div>
+          </div>
+          <button type="button" class="drawer-close" data-remove-slug="${item.slug}">Remove</button>
+        `;
+        row.querySelector("[data-remove-slug]").addEventListener("click", () => {
+          collectorBag = collectorBag.filter(x => x.slug !== item.slug);
+          renderBag();
+        });
+        itemsWrap.appendChild(row);
+      });
+      const freight = subtotal >= 5000 ? 495 : (subtotal >= 1500 ? 345 : 85);
+      document.getElementById("bag-subtotal").textContent = `$${subtotal.toLocaleString()}`;
+      document.getElementById("bag-freight").textContent = `$${freight.toLocaleString()}`;
+      document.getElementById("bag-total").textContent = `$${(subtotal + freight).toLocaleString()}`;
+      summaryEl.style.display = "flex";
+    }
+
+    document.getElementById("btn-open-bag").addEventListener("click", () => {
+      renderBag();
+      openDrawer("bag-drawer");
+    });
+
+    document.getElementById("btn-add-bag").addEventListener("click", () => {
+      const piece = pieces.find(p => p.slug === activeSlug) || pieces[0];
+      if (!piece) return;
+      if (!collectorBag.some(x => x.slug === piece.slug)) {
+        collectorBag.push(piece);
+        trackMetric("bagAdds", piece.title);
+      }
+      renderBag();
+      openDrawer("bag-drawer");
+      showToast(`Added "${piece.title}" to Collector Bag`);
+    });
+
+    document.getElementById("btn-demo-checkout").addEventListener("click", () => {
+      const email = document.getElementById("checkout-email").value.trim() || "collector@example.com";
+      const zip = document.getElementById("checkout-zip").value.trim() || "04609";
+      const method = document.getElementById("checkout-method").value;
+      const names = collectorBag.map(x => x.title).join(", ");
+      const total = document.getElementById("bag-total").textContent;
+      addStudioInquiry({
+        fromName: "Collector Checkout Preview",
+        fromEmail: email,
+        pieceTitle: names,
+        intent: "Reservation / Payment Intent",
+        message: `Preview checkout initiated for ${names} (${total}) via ${method} · Delivery ZIP ${zip}.`,
+      });
+      collectorBag = [];
+      renderBag();
+      closeDrawer("bag-drawer");
+      showToast("Preview checkout logged → AI confirmation draft created in Studio Ops!");
+    });
+
+    // AI Draft Reply Generator in Tommy Lyle's Wood of a Kind Voice
+    function generateWoodOfAKindDraft({ fromName, pieceTitle, intent, message, species }) {
+      const first = (fromName || "there").split(" ")[0];
+      const spLine = species && species.length ? ` It features ${species.join(", ")} harvested with forest health first.` : "";
+      return `Hi ${first},\n\nThank you so much for reaching out about ${pieceTitle}.${spLine} Every Wood of a Kind piece is built one of one here on Mount Desert Island—honoring the natural bend, grain, and story of the timber.\n\nRegarding your note ("${message.slice(0, 110)}${message.length > 110 ? "…" : ""}"): I’d be glad to share exact close-up grain measurements, discuss studio pickup in Maine or white-glove blanket-wrap freight to your address, and hold the piece while we coordinate.\n\nWarmly,\nTommy Lyle\nWood of a Kind · Mount Desert Island, ME\nwoodofakind.com`;
+    }
+
+    const studioInquiries = [
+      {
+        id: "inq-1",
+        receivedAt: "Today · 06:42 AM",
+        fromName: "Claire H. (Camden, ME)",
+        fromEmail: "claire.henderson@coastalarch.com",
+        pieceTitle: "Mushroom Vine Side Table",
+        intent: "Acquisition & Freight",
+        status: "AI Draft Ready · SMS Sent",
+        message: "We just rotated the 3D model in AR right next to our hearth—is this exact piece still available for pickup on MDI next weekend?",
+        draft: generateWoodOfAKindDraft({
+          fromName: "Claire",
+          pieceTitle: "Mushroom Vine Side Table",
+          intent: "Acquisition & Freight",
+          message: "is this exact piece still available for pickup on MDI next weekend?",
+          species: ["salvaged Oriental Bittersweet vine", "Paper Birch", "Northern White Cedar"],
+        }),
+      },
+      {
+        id: "inq-2",
+        receivedAt: "Yesterday · 4:18 PM",
+        fromName: "Marcus D. (Denver, CO)",
+        fromEmail: "marcus@frontrangeinteriors.co",
+        pieceTitle: "King's Throne",
+        intent: "White-Glove Crate Quote",
+        status: "AI Draft Ready · Email Alert",
+        message: "Saw your Cervantes patio build years ago! Can you quote white-glove blanket freight for King's Throne to Boulder, CO?",
+        draft: generateWoodOfAKindDraft({
+          fromName: "Marcus",
+          pieceTitle: "King's Throne",
+          intent: "White-Glove Crate Quote",
+          message: "Can you quote white-glove blanket freight for King's Throne to Boulder, CO?",
+          species: ["sculptural coastal driftwood", "Yellow Birch", "Northern Red Oak"],
+        }),
+      },
+    ];
+
+    function addStudioInquiry({ fromName, fromEmail, pieceTitle, intent, message, species }) {
+      const rec = {
+        id: `inq-${Date.now()}`,
+        receivedAt: "Just now",
+        fromName,
+        fromEmail,
+        pieceTitle,
+        intent,
+        status: "NEW · Push/SMS Alert + AI Draft Ready",
+        message,
+        draft: generateWoodOfAKindDraft({ fromName, pieceTitle, intent, message, species }),
+      };
+      studioInquiries.unshift(rec);
+      document.getElementById("ops-badge").textContent = String(studioInquiries.length);
+      trackMetric("inquiries", pieceTitle);
+      if (document.getElementById("ops-drawer").classList.contains("open")) {
+        renderOpsBody();
+      }
+    }
+
+    document.getElementById("btn-inquire").addEventListener("click", () => {
+      const piece = pieces.find(p => p.slug === activeSlug) || pieces[0];
+      document.getElementById("inq-piece").value = piece ? `${piece.title} (${piece.sku})` : "Wood of a Kind Inquiry";
+      openDrawer("inquire-drawer");
+    });
+
+    document.getElementById("inquire-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const piece = pieces.find(p => p.slug === activeSlug) || pieces[0];
+      addStudioInquiry({
+        fromName: document.getElementById("inq-name").value.trim(),
+        fromEmail: document.getElementById("inq-email").value.trim(),
+        pieceTitle: piece ? piece.title : document.getElementById("inq-piece").value,
+        intent: document.getElementById("inq-intent").value,
+        message: document.getElementById("inq-msg").value.trim(),
+        species: piece?.species || [],
+      });
+      e.target.reset();
+      closeDrawer("inquire-drawer");
+      opsTab = "inbox";
+      renderOpsBody();
+      openDrawer("ops-drawer");
+      showToast("Notification dispatched to Wood of a Kind · AI Draft Reply Ready!");
+    });
+
+    // Studio Ops Drawer Tabs
+    let opsTab = "inbox";
+    const opsBody = document.getElementById("ops-body");
+
+    function renderOpsBody() {
+      document.querySelectorAll("#ops-tabs button").forEach(b => {
+        b.classList.toggle("active", b.dataset.opsTab === opsTab);
+      });
+      if (opsTab === "inbox") {
+        opsBody.innerHTML = `
+          <div class="preview-banner">
+            INBOUND EMAIL &amp; AI DRAFT ENGINE PREVIEW · In production, Resend Inbound webhooks pipe emails &amp; form submissions into Supabase, alert Tommy via SMS/Email, and generate editable brand-voice drafts automatically.
+          </div>
+        `;
+        studioInquiries.forEach(inq => {
+          const card = document.createElement("div");
+          card.className = "ops-card";
+          card.innerHTML = `
+            <div class="ops-meta">
+              <span><strong>${inq.fromName}</strong> &lt;${inq.fromEmail}&gt;</span>
+              <span class="ops-tag">${inq.status}</span>
+            </div>
+            <div class="ops-meta">
+              <span>Piece: <strong>${inq.pieceTitle}</strong> · ${inq.intent}</span>
+              <span>${inq.receivedAt}</span>
+            </div>
+            <p style="font-family:var(--font-editorial);font-size:16px;color:var(--ink);background:#fff;padding:10px 12px;border:1px solid var(--border);">“${inq.message}”</p>
+            <div class="field-group">
+              <label>AI-Generated Draft Reply (Editable before sending)</label>
+              <textarea>${inq.draft}</textarea>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-commerce" style="padding:8px 14px;" data-approve="${inq.id}">Approve &amp; Send (Preview)</button>
+              <button type="button" class="btn-commerce outline" style="padding:8px 14px;" data-copy="${inq.id}">Copy Draft</button>
+            </div>
+          `;
+          card.querySelector("[data-approve]").addEventListener("click", () => {
+            inq.status = "Approved · Queued (Preview)";
+            renderOpsBody();
+            showToast(`Draft approved for ${inq.fromName}`);
+          });
+          card.querySelector("[data-copy]").addEventListener("click", () => {
+            navigator.clipboard?.writeText(card.querySelector("textarea").value);
+            showToast("Draft reply copied to clipboard");
+          });
+          opsBody.appendChild(card);
+        });
+      } else if (opsTab === "analytics") {
+        opsBody.innerHTML = `
+          <div class="preview-banner">
+            LIVE TELEMETRY &amp; MARKETING ENGINE · Tracks real collector engagement in this session (PostHog / Meta Pixel / Resend broadcast ready).
+          </div>
+          <div class="ops-metrics-grid">
+            <div class="ops-metric"><span>Piece Views (Live Session)</span><strong>${sessionMetrics.views}</strong></div>
+            <div class="ops-metric"><span>3D Orbit Interactions</span><strong>${sessionMetrics.orbits}</strong></div>
+            <div class="ops-metric"><span>Collector Bag Adds</span><strong>${sessionMetrics.bagAdds}</strong></div>
+            <div class="ops-metric"><span>Inquiries &amp; AI Drafts</span><strong>${studioInquiries.length}</strong></div>
+          </div>
+          <div class="ops-card">
+            <div class="ops-meta"><strong>Automated Marketing Flows (Zero-Shopify)</strong><span class="ops-tag">Ready to Wire</span></div>
+            <ul style="padding-left:18px;font-family:var(--font-editorial);font-size:16px;line-height:1.6;color:var(--ink);">
+              <li><strong>New Piece Drop Broadcast:</strong> Auto-emails collectors via Resend whenever a new 3D `.glb` + studio listing publishes to Supabase.</li>
+              <li><strong>Abandoned Collector Bag Recovery:</strong> 2-hour gentle follow-up with the piece’s 3D AR link &amp; white-glove shipping quote.</li>
+              <li><strong>Omnichannel Product Feed (`/feed.json`):</strong> Syncs one-of-one inventory status automatically across Instagram Shop, Pinterest 3D Pins, 1stDibs, and Chairish.</li>
+            </ul>
+          </div>
+          <div class="ops-card">
+            <div class="ops-meta"><strong>Live Event Stream</strong><span>${sessionMetrics.recentEvents.length} events</span></div>
+            <pre style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);white-space:pre-wrap;line-height:1.6;">${sessionMetrics.recentEvents.join("\n") || "Interact with the 3D models or bag to see live telemetry…"}</pre>
+          </div>
+        `;
+      } else {
+        opsBody.innerHTML = `
+          <div class="preview-banner">
+            PORTABLE REACT / TANSTACK START ARCHITECTURE · <code>woodofakind.com</code> already uses TanStack Router + Supabase — this entire storefront ports straight in with zero Shopify monthly lock-in.
+          </div>
+          <div class="ops-card">
+            <div class="ops-meta"><strong>Drop-In Production Stack</strong><span class="ops-tag">TanStack Start / Next.js</span></div>
+            <p style="font-family:var(--font-editorial);font-size:16.5px;line-height:1.58;">
+              <strong>1. Catalog &amp; Inventory Lock:</strong> Existing Supabase Postgres + Storage holds pieces, 3D Draco GLBs, and atomic <code>available → reserved → sold</code> locks.<br/>
+              <strong>2. Payments &amp; Freight:</strong> Stripe Checkout / Payment Element (Cards, Apple Pay, Link, ACH bank wire for $3k–$10k+ sculptures) — 0% platform commission.<br/>
+              <strong>3. Notifications &amp; AI Drafts:</strong> Resend Inbound routes <code>inquiries@woodofakind.com</code> to a Supabase Edge Function → texts Tommy via Twilio + writes an editable brand-voice reply into the Studio Ops queue.<br/>
+              <strong>4. Analytics &amp; Attribution:</strong> PostHog tracks 3D orbit depth, AR room previews, and collector conversion funnels across Instagram, YouTube, and 1stDibs.
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    document.querySelectorAll("#ops-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        opsTab = btn.dataset.opsTab;
+        renderOpsBody();
+      });
+    });
+    document.getElementById("btn-open-ops").addEventListener("click", () => {
+      renderOpsBody();
+      openDrawer("ops-drawer");
+    });
   </script>
 </body>
 </html>
