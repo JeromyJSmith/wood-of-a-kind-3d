@@ -111,8 +111,8 @@ def main():
 
     curated = json.loads((ROOT / "catalog/curated_pieces.json").read_text())
     if args.slugs:
-        wanted = set(args.slugs)
-        curated = [c for c in curated if c["slug"] in wanted]
+        by_slug = {c["slug"]: c for c in curated}
+        curated = [by_slug[s] for s in args.slugs if s in by_slug]
 
     site_models = ROOT / "docs/models"
     site_models.mkdir(parents=True, exist_ok=True)
@@ -168,8 +168,11 @@ def main():
         mesh = pipe.run(cutout, seed=args.seed, pipeline_type=ptype, preprocess_image=False)[0]
         print(f"  Generated in {time.time() - t_gen:.1f}s: {len(mesh.vertices):,} verts, {len(mesh.faces):,} faces", flush=True)
 
-        # Pre-simplify BEFORE o_voxel.to_glb to avoid 30-min trimesh/xatlas stalls on multi-million face outputs
+        # Pre-simplify BEFORE o_voxel.to_glb; if non-manifold soup still exceeds 120k faces (like Scarab Console),
+        # switch to watertight voxel remesh (384^3) so xatlas finishes cleanly with 100% solid manifold geometry!
         sim_verts, sim_faces = fast_pre_simplify(mesh.vertices, mesh.faces, args.decimation_target)
+        repair_mode = "watertight" if len(sim_faces) > 120000 else "basic"
+        print(f"  Using mesh_repair_mode={repair_mode!r} (sim_faces={len(sim_faces):,})", flush=True)
 
         baking_mode = "dense_mps" if ptype == "512" else "sparse_mps"
         t_bake = time.time()
@@ -186,7 +189,8 @@ def main():
                 texture_size=args.texture_size,
                 texture_baking_mode=baking_mode,
                 alpha_mode="OPAQUE",
-                mesh_repair_mode="basic",
+                mesh_repair_mode=repair_mode,
+                watertight_resolution=384,
                 verbose=True,
             )
         except Exception as e:
@@ -203,7 +207,8 @@ def main():
                 texture_size=args.texture_size,
                 texture_baking_mode="dense_cpu",
                 alpha_mode="OPAQUE",
-                mesh_repair_mode="basic",
+                mesh_repair_mode=repair_mode,
+                watertight_resolution=384,
                 verbose=True,
             )
 

@@ -1216,13 +1216,38 @@
     .decomp-canvas-wrap {
       position: relative;
       width: 100%;
-      height: clamp(230px, 32vw, 320px);
-      background: radial-gradient(circle at 50% 35%, #fcfbf8 0%, #f9f6f0 68%, #f0e8d9 100%);
+      height: clamp(330px, 44vw, 450px);
+      background: radial-gradient(circle at 50% 24%, #fcfbf8 0%, #f9f6f0 58%, #ece2cf 100%);
     }
     #decomp-canvas {
       width: 100%;
       height: 100%;
       display: block;
+    }
+    .decomp-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 20px;
+      border-top: 1px solid var(--border);
+      background: #f5efe4;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .decomp-stat span {
+      display: block;
+      font-size: 8.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .decomp-stat strong {
+      color: var(--ink-deep);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    @media (max-width: 680px) {
+      .decomp-telemetry { grid-template-columns: repeat(2, 1fr); padding: 10px 14px; }
     }
     .decomp-phase-bar {
       display: flex;
@@ -2191,24 +2216,34 @@
         <p>Every piece of Wood of a Kind begins in the biology of Downeast Maine—where the boreal spruce-fir canopy collides with northern hardwoods on glaciated granite.</p>
       </div>
 
-      <!-- One-Line Earthen Time-Lapse: Falling Leaves -> Mycelium Decomposition -> Mushrooms & Nurse-Log Rebirth -->
-      <div class="decomp-stage" aria-label="One-line forest decomposition and mushroom emergence time-lapse">
+      <!-- Scientific One-Line Soil-Horizon Ecology Plate: Maine Litterfall -> Differential Decay & N Mineralization -> Mycelial Colonization -> Fruiting -->
+      <div class="decomp-stage" aria-label="Scientific Acadian forest floor decomposition and mycelial fruiting time-lapse">
         <div class="decomp-topbar">
           <div class="stage-piece-meta">
-            <span class="stage-piece-cat">Saprotrophic Ecology · One-Line Time-Lapse</span>
-            <h3 class="stage-piece-title" style="font-size:19px;">Fall, Breakdown &amp; Fruiting</h3>
+            <span class="stage-piece-cat">Acadian Soil Horizons · Saprotrophic Ecology &amp; Nitrogen Cycle</span>
+            <h3 class="stage-piece-title" style="font-size:19px;">Litterfall, Differential Decay &amp; Mycelial Fruiting</h3>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <div class="grain-slider-wrap" style="padding:0;">
+              <span>CYCLE</span>
+              <input type="range" id="decomp-slider" min="0" max="100" value="0" />
+            </div>
             <button type="button" class="topbar-tool-btn active" id="btn-decomp-toggle">Pause</button>
-            <button type="button" class="topbar-tool-btn" id="btn-decomp-replay">Restart Cycle</button>
+            <button type="button" class="topbar-tool-btn" id="btn-decomp-replay">Restart</button>
           </div>
         </div>
         <div class="decomp-canvas-wrap">
           <canvas id="decomp-canvas"></canvas>
         </div>
+        <div class="decomp-telemetry">
+          <div class="decomp-stat"><span>Soil Moisture</span><strong id="tel-moisture">36%</strong></div>
+          <div class="decomp-stat"><span>Litter C:N Ratio</span><strong id="tel-cn">62 : 1</strong></div>
+          <div class="decomp-stat"><span>Mineral N (NH₄⁺ / NO₃⁻)</span><strong id="tel-nitrogen">Low · Immobilized</strong></div>
+          <div class="decomp-stat"><span>Fungal State</span><strong id="tel-mycelium">Dormant Spores</strong></div>
+        </div>
         <div class="decomp-phase-bar">
-          <span class="decomp-phase-text" id="decomp-phase-text">Autumn canopy fall — birch and oak leaves drift onto a fallen nurse log…</span>
-          <span class="tracks-label" id="decomp-stage-tag" style="margin:0;">STAGE I · LEAF FALL</span>
+          <span class="decomp-phase-text" id="decomp-phase-text">Autumn canopy abscission — Sugar Maple, Red Oak, Paper Birch &amp; White Pine needles build the O_i litter layer…</span>
+          <span class="tracks-label" id="decomp-stage-tag" style="margin:0;">STAGE I · O_i LITTER ACCUMULATION</span>
         </div>
       </div>
 
@@ -4457,8 +4492,11 @@
     })();
 
     /* =========================================================================
-       One-Line Forest Floor Decomposition & Mushroom Emergence Time-Lapse
-       Falling leaves -> underground mycelium breakdown -> mushrooms & rebirth
+       Scientific Acadian Forest Floor Soil-Horizon Time-Lapse (#decomp-canvas)
+       Real botanical Maine leaves (Sugar Maple, Red Oak, Paper Birch, White Pine)
+       -> wet O_i litter buildup & leaching -> differential decay rates & C:N drop
+       -> true branching mycelial colonization & rhizomorphs -> primordial hyphal
+       knots strictly at mycelial tips -> mushrooms & turkey-tail emergence.
        ========================================================================= */
     (function initDecompositionTimelapse() {
       const cvs = document.getElementById("decomp-canvas");
@@ -4468,13 +4506,18 @@
       const stageTag = document.getElementById("decomp-stage-tag");
       const btnToggle = document.getElementById("btn-decomp-toggle");
       const btnReplay = document.getElementById("btn-decomp-replay");
+      const slider = document.getElementById("decomp-slider");
+      const elMoisture = document.getElementById("tel-moisture");
+      const elCN = document.getElementById("tel-cn");
+      const elNitrogen = document.getElementById("tel-nitrogen");
+      const elMycelium = document.getElementById("tel-mycelium");
 
-      let W = 900, H = 300;
+      let W = 960, H = 420;
       function resize() {
         const rect = cvs.getBoundingClientRect();
         const dpr = Math.min(2, window.devicePixelRatio || 1);
         W = Math.max(320, Math.round(rect.width));
-        H = Math.max(210, Math.round(rect.height));
+        H = Math.max(300, Math.round(rect.height));
         cvs.width = W * dpr;
         cvs.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -4482,138 +4525,330 @@
       resize();
       window.addEventListener("resize", resize);
 
-      // Deterministic PRNG for organic leaves, mycelium branches, mushrooms & spores
-      let seed = 913;
+      let seed = 1947;
       const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
-      const leaves = Array.from({ length: 28 }, (_, i) => ({
-        xNorm: 0.08 + rand() * 0.84,
-        startT: rand() * 0.22,
-        fallDur: 0.14 + rand() * 0.12,
-        swayAmp: 14 + rand() * 22,
-        swayFreq: 2.2 + rand() * 2.5,
-        rotBase: (rand() - 0.5) * 1.4,
-        size: 8 + rand() * 7,
-        kind: i % 3, // 0: birch, 1: oak, 2: maple
-        landOffY: (rand() - 0.5) * 16,
+      // 44 BIG recognizable Maine leaves & pine needle fascicles with real species-specific decay rates!
+      // Species: "birch" (fastest, 1.8x), "maple" (fast, 1.45x), "oak" (tannin/lignin slow, 0.55x), "pine" (waxy acidic, 0.35x)
+      const LEAF_SPECIES = [
+        { kind: "maple", decayRate: 1.45, sizeMin: 24, sizeMax: 34 },
+        { kind: "oak",   decayRate: 0.52, sizeMin: 26, sizeMax: 36 },
+        { kind: "birch", decayRate: 1.85, sizeMin: 19, sizeMax: 27 },
+        { kind: "pine",  decayRate: 0.35, sizeMin: 24, sizeMax: 32 },
+      ];
+      const leaves = Array.from({ length: 44 }, (_, i) => {
+        const sp = LEAF_SPECIES[i % LEAF_SPECIES.length];
+        const layer = Math.floor(i / 11); // stacks 4 real litter layers deep!
+        return {
+          kind: sp.kind,
+          decayRate: sp.decayRate,
+          xNorm: 0.10 + rand() * 0.84,
+          startT: (layer * 0.055) + rand() * 0.08,
+          fallDur: 0.10 + rand() * 0.08,
+          swayAmp: 18 + rand() * 28,
+          swayFreq: 1.8 + rand() * 2.2,
+          rotLand: (rand() - 0.5) * 1.15,
+          size: sp.sizeMin + rand() * (sp.sizeMax - sp.sizeMin),
+          stackLift: layer * 6.5 + rand() * 4,
+        };
+      });
+
+      // Coastal rain & dissolved nitrogen leach droplets
+      const raindrops = Array.from({ length: 36 }, () => ({
+        xNorm: 0.08 + rand() * 0.88,
+        phase: rand(),
+        speed: 1.3 + rand() * 0.9,
+      }));
+      const nIons = Array.from({ length: 28 }, () => ({
+        xNorm: 0.14 + rand() * 0.76,
+        phase: rand(),
+        speed: 0.65 + rand() * 0.45,
       }));
 
-      // Recursive underground mycelium threads branching from beneath the nurse log
-      const hyphae = [];
-      function spawnHypha(x0, y0, angle, len, depth, delay) {
-        if (depth <= 0 || len < 8) return;
-        const x1 = x0 + Math.cos(angle) * len;
-        const y1 = y0 + Math.sin(angle) * len;
-        const cx = (x0 + x1) * 0.5 + (rand() - 0.5) * 14;
-        const cy = (y0 + y1) * 0.5 + (rand() - 0.5) * 10;
-        hyphae.push({ x0, y0, cx, cy, x1, y1, depth, delay });
-        const branches = depth > 2 ? 2 : (rand() > 0.35 ? 2 : 1);
-        for (let b = 0; b < branches; b++) {
-          const da = (b === 0 ? -1 : 1) * (0.28 + rand() * 0.42) + (rand() - 0.5) * 0.18;
-          spawnHypha(x1, y1, angle + da, len * (0.68 + rand() * 0.14), depth - 1, delay + 0.055);
-        }
-      }
-      // Build hyphae in normalized [0..1] coords under the log (groundY ~ 0.64)
-      for (let i = 0; i < 8; i++) {
-        const rx = 0.22 + (i / 7) * 0.56;
-        spawnHypha(rx, 0.64, Math.PI * 0.5 + (rand() - 0.5) * 0.7, 0.075 + rand() * 0.03, 4, 0.24 + rand() * 0.08);
-      }
-
-      // Mushrooms popping out along the top of the nurse log & humus bed
-      const mushrooms = [
-        { xNorm: 0.27, stemH: 42, capW: 24, capH: 15, tilt: -0.18, delay: 0.50 },
-        { xNorm: 0.31, stemH: 28, capW: 16, capH: 11, tilt: -0.06, delay: 0.54 },
-        { xNorm: 0.42, stemH: 58, capW: 34, capH: 21, tilt: -0.08, delay: 0.48 },
-        { xNorm: 0.47, stemH: 36, capW: 21, capH: 13, tilt: 0.14, delay: 0.56 },
-        { xNorm: 0.55, stemH: 64, capW: 38, capH: 23, tilt: 0.05, delay: 0.51 },
-        { xNorm: 0.60, stemH: 34, capW: 19, capH: 12, tilt: 0.22, delay: 0.59 },
-        { xNorm: 0.68, stemH: 48, capW: 28, capH: 17, tilt: -0.10, delay: 0.55 },
-        { xNorm: 0.73, stemH: 26, capW: 15, capH: 10, tilt: 0.18, delay: 0.61 },
+      // CAUSAL MYCELIUM NETWORK -> RHIZOMORPH CORDS -> HYPHAL KNOTS (PRIMORDIA) -> MUSHROOMS
+      // Every fruiting body is anchored strictly to an exact mycelial knot reached by a growing rhizomorph!
+      const fruitingSites = [
+        { x: 0.25, yBase: 0.535, stemH: 52, capW: 30, capH: 18, tilt: -0.14, arriveT: 0.50, type: "agaric", onLog: false },
+        { x: 0.29, yBase: 0.545, stemH: 34, capW: 19, capH: 12, tilt: 0.12,  arriveT: 0.54, type: "agaric", onLog: false },
+        { x: 0.41, yBase: 0.475, stemH: 64, capW: 36, capH: 22, tilt: -0.08, arriveT: 0.47, type: "agaric", onLog: true  },
+        { x: 0.46, yBase: 0.470, stemH: 40, capW: 23, capH: 14, tilt: 0.15,  arriveT: 0.53, type: "agaric", onLog: true  },
+        { x: 0.54, yBase: 0.468, stemH: 72, capW: 40, capH: 24, tilt: 0.04,  arriveT: 0.49, type: "agaric", onLog: true  },
+        { x: 0.61, yBase: 0.478, stemH: 44, capW: 26, capH: 15, tilt: 0.18,  arriveT: 0.55, type: "agaric", onLog: true  },
+        { x: 0.76, yBase: 0.535, stemH: 54, capW: 31, capH: 19, tilt: -0.10, arriveT: 0.56, type: "agaric", onLog: false },
+        { x: 0.80, yBase: 0.545, stemH: 32, capW: 18, capH: 11, tilt: 0.20,  arriveT: 0.60, type: "agaric", onLog: false },
       ];
 
-      const spores = Array.from({ length: 34 }, () => ({
-        xNorm: 0.24 + rand() * 0.52,
-        driftX: (rand() - 0.5) * 32,
-        riseH: 45 + rand() * 95,
-        delay: 0.72 + rand() * 0.18,
-      }));
+      // Build branching mycelial network in normalized coords: starts deep in wet duff/log core (y ~ 0.68..0.76),
+      // branches laterally to weave the wood-wide web, AND sends primary rhizomorph cords UP to each fruitingSite!
+      const hyphae = [];
+      function addHyphaBranch(x0, y0, angle, len, depth, tStart, thickness) {
+        if (depth <= 0 || len < 0.015) return;
+        const x1 = x0 + Math.cos(angle) * len;
+        const y1 = Math.max(0.50, Math.min(0.93, y0 + Math.sin(angle) * len * 1.45));
+        const cx = (x0 + x1) * 0.5 + (rand() - 0.5) * 0.025;
+        const cy = (y0 + y1) * 0.5 + (rand() - 0.5) * 0.025;
+        hyphae.push({ x0, y0, cx, cy, x1, y1, tStart, dur: 0.075, thickness });
+        const kids = depth >= 3 ? 2 : (rand() > 0.3 ? 2 : 1);
+        for (let k = 0; k < kids; k++) {
+          const da = (k === 0 ? -1 : 1) * (0.32 + rand() * 0.45);
+          addHyphaBranch(x1, y1, angle + da, len * (0.68 + rand() * 0.16), depth - 1, tStart + 0.045, thickness * 0.76);
+        }
+      }
+      // Lateral & downward saprotrophic soil mycelium web across O_e / O_a horizons
+      for (let i = 0; i < 11; i++) {
+        const sx = 0.16 + (i / 10) * 0.70;
+        const sy = 0.63 + (rand() - 0.5) * 0.04;
+        addHyphaBranch(sx, sy, Math.PI * 0.5 + (rand() - 0.5) * 1.2, 0.055 + rand() * 0.02, 4, 0.27 + rand() * 0.06, 1.55);
+      }
+      // Dedicated primary rhizomorph cords climbing directly from mycelial hub up into each fruiting knot!
+      const rhizomorphs = fruitingSites.map((site) => {
+        const startX = site.x + (rand() - 0.5) * 0.06;
+        const startY = 0.73 + rand() * 0.06;
+        const midX = (startX + site.x) * 0.5 + (rand() - 0.5) * 0.035;
+        const midY = (startY + site.yBase) * 0.5;
+        return {
+          x0: startX, y0: startY, cx: midX, cy: midY, x1: site.x, y1: site.yBase,
+          tStart: site.arriveT - 0.16, tEnd: site.arriveT,
+        };
+      });
 
-      function drawOneLineLeaf(x, y, size, rot, kind, alpha) {
+      const spores = Array.from({ length: 44 }, (_, i) => {
+        const src = fruitingSites[i % fruitingSites.length];
+        return {
+          x0: src.x,
+          y0: src.yBase,
+          stemH: src.stemH,
+          driftX: (rand() - 0.5) * 54,
+          riseH: 40 + rand() * 90,
+          delay: 0.74 + rand() * 0.16,
+        };
+      });
+
+      // Botanically recognizable Maine leaves drawn in single-line woodcut ink + skeletonization during decay!
+      function drawMaineLeaf(x, y, size, rot, kind, localDecay) {
+        if (localDecay >= 0.98) return;
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(rot);
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = "#4a2c15";
-        ctx.lineWidth = 1.25;
-        ctx.beginPath();
-        // Single continuous stroke: stem -> left blade -> tip -> right blade -> center midrib
-        ctx.moveTo(0, size * 0.9);
-        if (kind === 1) {
-          // Lobed oak leaf
-          ctx.bezierCurveTo(-size * 0.9, size * 0.5, -size * 0.35, 0, -size * 0.85, -size * 0.35);
-          ctx.quadraticCurveTo(-size * 0.3, -size * 0.7, 0, -size);
-          ctx.quadraticCurveTo(size * 0.3, -size * 0.7, size * 0.85, -size * 0.35);
-          ctx.bezierCurveTo(size * 0.35, 0, size * 0.9, size * 0.5, 0, size * 0.6);
-        } else {
-          // Pointed birch / beech leaf
-          ctx.bezierCurveTo(-size * 0.85, size * 0.35, -size * 0.75, -size * 0.45, 0, -size);
-          ctx.bezierCurveTo(size * 0.75, -size * 0.45, size * 0.85, size * 0.35, 0, size * 0.6);
-        }
-        ctx.lineTo(0, -size * 0.72); // central vein
-        ctx.stroke();
-        ctx.restore();
-      }
 
-      function drawOneLineMushroom(x, baseY, stemH, capW, capH, tilt, growth) {
-        if (growth <= 0.01) return;
-        const g = Math.min(1, growth);
-        const ease = 1 - Math.pow(1 - g, 3);
-        const h = stemH * ease;
-        const cw = capW * Math.max(0.15, Math.min(1, (g - 0.15) / 0.85));
-        const ch = capH * Math.max(0.15, Math.min(1, (g - 0.15) / 0.85));
+        // Warm leaf fill fades first as chlorophyll/mesophyll breaks down; dark structural veins remain longer (skeletonization!)
+        const bladeAlpha = Math.max(0, 1 - localDecay * 1.15);
+        const veinAlpha = Math.max(0.12, 1 - localDecay * 0.82);
 
-        ctx.save();
-        ctx.translate(x, baseY);
-        ctx.rotate(tilt * ease);
-        ctx.strokeStyle = "#3a180d";
-        ctx.lineWidth = 1.55;
+        const fillColors = {
+          maple: `rgba(178, 92, 42, ${(0.28 * bladeAlpha).toFixed(3)})`,
+          oak:   `rgba(134, 78, 38, ${(0.28 * bladeAlpha).toFixed(3)})`,
+          birch: `rgba(196, 146, 58, ${(0.28 * bladeAlpha).toFixed(3)})`,
+          pine:  `rgba(92, 102, 58, ${(0.25 * bladeAlpha).toFixed(3)})`,
+        };
+
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
-        // Soft warm wood-cap tint
-        ctx.fillStyle = "rgba(186, 134, 72, 0.22)";
-        ctx.beginPath();
-        ctx.moveTo(-cw, -h);
-        ctx.bezierCurveTo(-cw * 0.9, -h - ch * 1.15, cw * 0.9, -h - ch * 1.15, cw, -h);
-        ctx.quadraticCurveTo(0, -h + ch * 0.28, -cw, -h);
-        ctx.fill();
-
-        // Single unbroken contour: base -> left stem -> cap underside -> dome -> right cap -> right stem -> base
-        ctx.beginPath();
-        ctx.moveTo(-4.5, 2);
-        ctx.quadraticCurveTo(-3.2, -h * 0.5, -2.5, -h + 2);
-        ctx.lineTo(-cw, -h);
-        ctx.bezierCurveTo(-cw * 0.92, -h - ch * 1.18, cw * 0.92, -h - ch * 1.18, cw, -h);
-        ctx.quadraticCurveTo(0, -h + ch * 0.3, -cw * 0.88, -h + 0.5);
-        ctx.moveTo(2.5, -h + 2);
-        ctx.quadraticCurveTo(3.4, -h * 0.5, 4.8, 2);
-        ctx.stroke();
-
-        // Delicate underside gill strokes when unfurled
-        if (g > 0.55) {
-          ctx.strokeStyle = "rgba(74, 44, 21, 0.45)";
+        if (kind === "maple") {
+          // 5-lobed Sugar Maple (Acer saccharum) palmate silhouette
+          ctx.beginPath();
+          ctx.moveTo(0, size * 0.75); // petiole base
+          ctx.lineTo(0, size * 0.25);
+          ctx.lineTo(-size * 0.58, size * 0.34);  // lower-left lobe
+          ctx.quadraticCurveTo(-size * 0.35, size * 0.14, -size * 0.85, -size * 0.08); // mid-left lobe
+          ctx.quadraticCurveTo(-size * 0.42, -size * 0.24, -size * 0.48, -size * 0.62); // upper-left point
+          ctx.quadraticCurveTo(-size * 0.20, -size * 0.50, 0, -size * 0.92); // center apex
+          ctx.quadraticCurveTo(size * 0.20, -size * 0.50, size * 0.48, -size * 0.62);
+          ctx.quadraticCurveTo(size * 0.42, -size * 0.24, size * 0.85, -size * 0.08);
+          ctx.quadraticCurveTo(size * 0.35, size * 0.14, size * 0.58, size * 0.34);
+          ctx.lineTo(0, size * 0.25);
+          if (bladeAlpha > 0.04) {
+            ctx.fillStyle = fillColors.maple;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(58, 24, 13, ${(0.82 * bladeAlpha).toFixed(2)})`;
+            ctx.lineWidth = 1.25;
+            if (localDecay > 0.3) ctx.setLineDash([4, 3]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          // Palmate veins remain visible as leaf skeletonizes!
+          ctx.strokeStyle = `rgba(74, 44, 21, ${(0.72 * veinAlpha).toFixed(2)})`;
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(0, size * 0.65); ctx.lineTo(0, -size * 0.75);
+          ctx.moveTo(0, size * 0.20); ctx.lineTo(-size * 0.66, -size * 0.06);
+          ctx.moveTo(0, size * 0.20); ctx.lineTo(size * 0.66, -size * 0.06);
+          ctx.moveTo(0, size * 0.20); ctx.lineTo(-size * 0.44, size * 0.28);
+          ctx.moveTo(0, size * 0.20); ctx.lineTo(size * 0.44, size * 0.28);
+          ctx.stroke();
+        } else if (kind === "oak") {
+          // Large bristle-lobed Northern Red Oak (Quercus rubra)
+          ctx.beginPath();
+          ctx.moveTo(0, size * 0.85);
+          ctx.lineTo(0, size * 0.48);
+          ctx.quadraticCurveTo(-size * 0.25, size * 0.38, -size * 0.55, size * 0.25);
+          ctx.quadraticCurveTo(-size * 0.25, size * 0.12, -size * 0.70, -size * 0.08);
+          ctx.quadraticCurveTo(-size * 0.32, -size * 0.22, -size * 0.54, -size * 0.54);
+          ctx.quadraticCurveTo(-size * 0.18, -size * 0.62, 0, -size * 0.95);
+          ctx.quadraticCurveTo(size * 0.18, -size * 0.62, size * 0.54, -size * 0.54);
+          ctx.quadraticCurveTo(size * 0.32, -size * 0.22, size * 0.70, -size * 0.08);
+          ctx.quadraticCurveTo(size * 0.25, size * 0.12, size * 0.55, size * 0.25);
+          ctx.quadraticCurveTo(size * 0.25, size * 0.38, 0, size * 0.48);
+          if (bladeAlpha > 0.04) {
+            ctx.fillStyle = fillColors.oak;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(58, 24, 13, ${(0.86 * bladeAlpha).toFixed(2)})`;
+            ctx.lineWidth = 1.35;
+            ctx.stroke();
+          }
+          ctx.strokeStyle = `rgba(74, 44, 21, ${(0.75 * veinAlpha).toFixed(2)})`;
+          ctx.lineWidth = 0.95;
+          ctx.beginPath();
+          ctx.moveTo(0, size * 0.75); ctx.lineTo(0, -size * 0.82);
+          ctx.moveTo(0, size * 0.15); ctx.lineTo(-size * 0.52, -size * 0.06);
+          ctx.moveTo(0, size * 0.15); ctx.lineTo(size * 0.52, -size * 0.06);
+          ctx.moveTo(0, -size * 0.22); ctx.lineTo(-size * 0.42, -size * 0.46);
+          ctx.moveTo(0, -size * 0.22); ctx.lineTo(size * 0.42, -size * 0.46);
+          ctx.stroke();
+        } else if (kind === "birch") {
+          // Ovate serrated Paper Birch (Betula papyrifera) — fast N-rich breakdown
+          ctx.beginPath();
+          ctx.moveTo(0, size * 0.78);
+          ctx.lineTo(0, size * 0.45);
+          ctx.bezierCurveTo(-size * 0.68, size * 0.35, -size * 0.62, -size * 0.32, 0, -size * 0.85);
+          ctx.bezierCurveTo(size * 0.62, -size * 0.32, size * 0.68, size * 0.35, 0, size * 0.45);
+          if (bladeAlpha > 0.04) {
+            ctx.fillStyle = fillColors.birch;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(58, 24, 13, ${(0.8 * bladeAlpha).toFixed(2)})`;
+            ctx.lineWidth = 1.2;
+            if (localDecay > 0.25) ctx.setLineDash([3, 3]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          // Pinnate birch veins
+          ctx.strokeStyle = `rgba(74, 44, 21, ${(0.68 * veinAlpha).toFixed(2)})`;
           ctx.lineWidth = 0.85;
           ctx.beginPath();
-          for (let k = -2; k <= 2; k++) {
-            ctx.moveTo(k * (cw * 0.24), -h + 1.5);
-            ctx.lineTo(k * (cw * 0.36), -h + ch * 0.18);
+          ctx.moveTo(0, size * 0.68); ctx.lineTo(0, -size * 0.72);
+          for (let v = -2; v <= 1; v++) {
+            const vy = v * size * 0.22;
+            ctx.moveTo(0, vy + size * 0.1); ctx.lineTo(-size * 0.34, vy - size * 0.12);
+            ctx.moveTo(0, vy + size * 0.1); ctx.lineTo(size * 0.34, vy - size * 0.12);
+          }
+          ctx.stroke();
+        } else {
+          // Eastern White Pine (Pinus strobus) 5-needle fascicle bundle!
+          ctx.strokeStyle = `rgba(58, 42, 20, ${(0.82 * veinAlpha).toFixed(2)})`;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          for (let n = -2; n <= 2; n++) {
+            const a = -Math.PI * 0.5 + n * 0.17;
+            ctx.moveTo(0, size * 0.55);
+            ctx.quadraticCurveTo(Math.cos(a) * size * 0.6, size * 0.1, Math.cos(a) * size * 1.15, size * 0.55 + Math.sin(a) * size * 1.35);
           }
           ctx.stroke();
         }
         ctx.restore();
       }
 
-      const CYCLE_SEC = 15.0;
+      function drawFruitingMushroom(x, baseY, stemH, capW, capH, tilt, pinP, fruP) {
+        // Phase A: Hyphal knot / primordium swelling strictly on top of the mycelial cord
+        if (pinP > 0 && fruP < 0.25) {
+          const r = 2.5 + pinP * 4.5;
+          ctx.save();
+          ctx.fillStyle = "rgba(244, 234, 214, 0.92)";
+          ctx.strokeStyle = "#3a180d";
+          ctx.lineWidth = 1.35;
+          ctx.beginPath();
+          ctx.ellipse(x, baseY - r * 0.4, r * 1.15, r * 0.85, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        if (fruP <= 0.01) return;
+        const g = Math.min(1, fruP);
+        const ease = 1 - Math.pow(1 - g, 3);
+        const h = stemH * ease;
+        const open = Math.max(0.18, Math.min(1, (g - 0.14) / 0.86));
+        const cw = capW * open;
+        const ch = capH * (0.45 + 0.55 * open);
+
+        ctx.save();
+        ctx.translate(x, baseY);
+        ctx.rotate(tilt * ease);
+        ctx.strokeStyle = "#3a180d";
+        ctx.lineWidth = 1.65;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        // Basal mycelial mat gripping the substrate
+        ctx.strokeStyle = "rgba(74, 44, 21, 0.55)";
+        ctx.lineWidth = 1.0;
+        ctx.beginPath();
+        ctx.moveTo(-9, 3); ctx.quadraticCurveTo(-4, 0, -3.5, -2);
+        ctx.moveTo(9, 3);  ctx.quadraticCurveTo(4, 0, 3.5, -2);
+        ctx.stroke();
+
+        // Warm glazed wooden mushroom cap
+        ctx.fillStyle = "rgba(182, 124, 60, 0.28)";
+        ctx.beginPath();
+        ctx.moveTo(-cw, -h);
+        ctx.bezierCurveTo(-cw * 0.92, -h - ch * 1.2, cw * 0.92, -h - ch * 1.2, cw, -h);
+        ctx.quadraticCurveTo(0, -h + ch * 0.34, -cw, -h);
+        ctx.fill();
+
+        // Single unbroken contour
+        ctx.strokeStyle = "#3a180d";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-5.2, 2);
+        ctx.quadraticCurveTo(-3.6, -h * 0.5, -2.8, -h + 2);
+        ctx.lineTo(-cw, -h);
+        ctx.bezierCurveTo(-cw * 0.92, -h - ch * 1.22, cw * 0.92, -h - ch * 1.22, cw, -h);
+        ctx.quadraticCurveTo(0, -h + ch * 0.34, -cw * 0.9, -h + 0.6);
+        ctx.moveTo(2.8, -h + 2);
+        ctx.quadraticCurveTo(3.8, -h * 0.5, 5.4, 2);
+        ctx.stroke();
+
+        // Radial gill lines under cap once expanded
+        if (g > 0.45) {
+          ctx.strokeStyle = "rgba(74, 44, 21, 0.46)";
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          for (let k = -3; k <= 3; k++) {
+            ctx.moveTo(k * (cw * 0.18), -h + 1.5);
+            ctx.lineTo(k * (cw * 0.28), -h + ch * 0.22);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Tiered Turkey-Tail (Trametes versicolor) brackets growing along the colonized nurse log side
+      function drawTurkeyTailCluster(x, y, scale, growth) {
+        if (growth <= 0.02) return;
+        const g = Math.min(1, growth);
+        ctx.save();
+        ctx.translate(x, y);
+        for (let k = 0; k < 4; k++) {
+          const w = (16 - k * 2.5) * scale * g;
+          const ox = (k % 2 ? 1 : -1) * k * 5;
+          const oy = k * 5.5;
+          ctx.fillStyle = "rgba(142, 92, 48, 0.24)";
+          ctx.strokeStyle = "#3a180d";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(ox, oy, w, w * 0.42, (k - 1.5) * 0.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Concentric Trametes color zone band
+          ctx.beginPath();
+          ctx.ellipse(ox, oy, w * 0.62, w * 0.24, (k - 1.5) * 0.1, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(74, 44, 21, 0.45)";
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      const CYCLE_SEC = 20.0;
       let paused = false;
       let elapsed = 0;
       let lastTs = 0;
@@ -4629,181 +4864,256 @@
         btnToggle.textContent = "Pause";
         btnToggle.classList.add("active");
       });
+      slider.addEventListener("input", () => {
+        paused = true;
+        btnToggle.textContent = "Play";
+        btnToggle.classList.remove("active");
+        elapsed = (Number(slider.value) / 100) * CYCLE_SEC;
+      });
 
       function render(ts) {
         if (!lastTs) lastTs = ts;
         const dt = Math.min(0.08, (ts - lastTs) / 1000);
         lastTs = ts;
-        if (!paused) elapsed = (elapsed + dt) % CYCLE_SEC;
-        const p = elapsed / CYCLE_SEC; // 0..1 cycle progress
+        if (!paused) {
+          elapsed = (elapsed + dt) % CYCLE_SEC;
+          slider.value = String(Math.round((elapsed / CYCLE_SEC) * 100));
+        }
+        const p = elapsed / CYCLE_SEC;
 
-        // Update ecological narrative caption
-        if (p < 0.26) {
-          stageTag.textContent = "STAGE I · AUTUMN LEAF FALL";
-          phaseText.textContent = "Birch and oak leaves drift down onto a storm-felled Maine nurse log…";
-        } else if (p < 0.52) {
-          stageTag.textContent = "STAGE II · MYCELIUM DECOMPOSITION";
-          phaseText.textContent = "Underground fungal hyphae branch through the leaf litter, breaking lignin and wood fibers into rich humus…";
-        } else if (p < 0.82) {
-          stageTag.textContent = "STAGE III · MUSHROOM FRUITING & REBIRTH";
-          phaseText.textContent = "Mushrooms erupt from the softened nurse log as nutrients cycle back upward into new forest life…";
+        // Live scientific soil telemetry
+        const moist = Math.round(36 + Math.min(1, p / 0.35) * 44 - Math.max(0, p - 0.85) * 40);
+        const cn = Math.round(62 - Math.min(1, Math.max(0, (p - 0.22) / 0.55)) * 39);
+        elMoisture.textContent = `${moist}%`;
+        elCN.textContent = `${cn} : 1`;
+        if (p < 0.25) {
+          elNitrogen.textContent = "Low · Locked in Litter";
+          elMycelium.textContent = "Dormant Spores";
+          stageTag.textContent = "STAGE I · O_i LITTER ACCUMULATION";
+          phaseText.textContent = "Big Sugar Maple, Red Oak, Paper Birch leaves & White Pine needles pile up into a wet O_i blanket over the fallen nurse log.";
+        } else if (p < 0.48) {
+          elNitrogen.textContent = "Leaching → O_e Duff";
+          elMycelium.textContent = "Hyphae Colonizing";
+          stageTag.textContent = "STAGE II · DIFFERENTIAL DECAY & N-RELEASE";
+          phaseText.textContent = "Birch & Maple skeletonize rapidly, lowering C:N and releasing nitrogen; tannin-rich Oak & waxy Pine persist while white-rot hyphae branch beneath.";
+        } else if (p < 0.78) {
+          elNitrogen.textContent = "Peak NH₄⁺ / NO₃⁻ Cycling";
+          elMycelium.textContent = "Rhizomorphs → Primordia";
+          stageTag.textContent = "STAGE III · MYCELIAL KNOTS & FRUITING";
+          phaseText.textContent = "Rhizomorph cords reach the wet nutrient-rich litter & nurse log, swelling into primordial hyphal knots that push mushrooms and Turkey-Tail brackets upward.";
         } else {
-          stageTag.textContent = "STAGE IV · SPORE DRIFT & RENEWAL";
-          phaseText.textContent = "Microscopic spores lift on coastal air — decay turning effortlessly into tomorrow’s canopy.";
+          elNitrogen.textContent = "Humus O_a Enriched";
+          elMycelium.textContent = "Basidiospore Dispersal";
+          stageTag.textContent = "STAGE IV · SPORE DISPERSAL & RENEWAL";
+          phaseText.textContent = "Mature fruiting bodies release basidiospores back onto the thickened O_a humus horizon, seeding the next generation of Maine forest decay.";
         }
 
         ctx.clearRect(0, 0, W, H);
-        const groundY = H * 0.64;
-        const logLeft = W * 0.20;
-        const logRight = W * 0.80;
-        const logTop = groundY - 26;
-        const logBot = groundY + 12;
+        const floorY = H * 0.56;
+        const duffY = H * 0.66;
+        const decayGlobal = Math.max(0, Math.min(1, (p - 0.22) / 0.52));
+        // O_a dark humus horizon visibly thickens as leaves decompose!
+        const humusThickness = H * (0.045 + decayGlobal * 0.085);
+        const humusBottomY = duffY + humusThickness;
+        const logLeft = W * 0.34;
+        const logRight = W * 0.68;
+        const logTop = floorY - 38;
+        const logBot = floorY + 12;
 
-        // Breakdown amount: 0 before p=0.25, smoothly rises to 1 by p=0.75
-        const decay = Math.max(0, Math.min(1, (p - 0.24) / 0.48));
-        // Soft cycle reset fade at very end (0.95 -> 1.0)
-        const cycleAlpha = p > 0.94 ? Math.max(0, 1 - (p - 0.94) / 0.06) : (p < 0.04 ? p / 0.04 : 1);
+        // 1. REAL SOIL HORIZON BANDS (O_e Duff -> O_a Dark Humus -> A/E Mineral Soil)
+        ctx.fillStyle = `rgba(130, 92, 54, ${(0.08 + decayGlobal * 0.09).toFixed(3)})`;
+        ctx.fillRect(0, floorY, W, duffY - floorY);
+        ctx.fillStyle = `rgba(58, 30, 14, ${(0.12 + decayGlobal * 0.16).toFixed(3)})`;
+        ctx.fillRect(0, duffY, W, humusThickness);
+        ctx.fillStyle = "rgba(116, 86, 58, 0.08)";
+        ctx.fillRect(0, humusBottomY, W, H - humusBottomY);
+
+        // Soil horizon guide lines & scientific labels on left edge
+        const horizons = [
+          { y: floorY - 12, lbl: "O_i  LITTER" },
+          { y: floorY + (duffY - floorY) * 0.55, lbl: "O_e  DUFF" },
+          { y: duffY + humusThickness * 0.55, lbl: "O_a  HUMUS" },
+          { y: Math.min(H - 14, humusBottomY + 22), lbl: "A   MINERAL" },
+        ];
         ctx.save();
-        ctx.globalAlpha = cycleAlpha;
-
-        // 1. FOREST FLOOR HORIZON LINE (soft earthen undulating contour)
-        ctx.beginPath();
-        ctx.moveTo(0, groundY + 6);
-        for (let x = 0; x <= W; x += 24) {
-          const y = groundY + 6 + Math.sin(x * 0.014) * 5 + Math.cos(x * 0.031) * 2.5;
-          ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = "rgba(74, 44, 21, 0.48)";
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-
-        // 2. FALLEN NURSE LOG (one-line bark & wood grain; bottom dissolves into broken humus fibers during decay!)
-        ctx.save();
-        ctx.fillStyle = `rgba(107, 68, 35, ${(0.12 - decay * 0.05).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(logLeft, logTop + 8);
-        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logTop - 6, logRight, logTop + 10);
-        ctx.quadraticCurveTo(logRight + 10, (logTop + logBot) * 0.5, logRight - 4, logBot);
-        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logBot + 5, logLeft + 4, logBot);
-        ctx.quadraticCurveTo(logLeft - 10, (logTop + logBot) * 0.5, logLeft, logTop + 8);
-        ctx.fill();
-
-        // Top silhouette of nurse log stays legible; underside breaks into dashed decomposing fibers as decay increases!
-        ctx.strokeStyle = "#3a180d";
-        ctx.lineWidth = 1.7;
-        ctx.beginPath();
-        ctx.moveTo(logLeft + 2, logBot - 2);
-        ctx.quadraticCurveTo(logLeft - 10, (logTop + logBot) * 0.5, logLeft, logTop + 8);
-        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logTop - 6, logRight, logTop + 10);
-        ctx.quadraticCurveTo(logRight + 10, (logTop + logBot) * 0.5, logRight - 4, logBot);
-        ctx.stroke();
-
-        // Decomposing underside of log — solid at start, breaking into porous humus segments
-        ctx.save();
-        if (decay > 0.05) ctx.setLineDash([Math.max(2, 16 * (1 - decay)), 3 + decay * 9]);
-        ctx.strokeStyle = `rgba(74, 44, 21, ${(0.85 - decay * 0.45).toFixed(2)})`;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(logLeft + 4, logBot);
-        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logBot + 5, logRight - 4, logBot);
-        ctx.stroke();
+        ctx.font = '500 9px "IBM Plex Mono", monospace';
+        ctx.fillStyle = "rgba(58, 24, 13, 0.62)";
+        horizons.forEach(hz => ctx.fillText(hz.lbl, 10, hz.y));
         ctx.restore();
 
-        // Longitudinal wood grain lines inside the nurse log softening over time
-        ctx.strokeStyle = `rgba(74, 44, 21, ${(0.46 - decay * 0.16).toFixed(2)})`;
-        ctx.lineWidth = 0.95;
-        for (let g = 0; g < 3; g++) {
+        // Undulating forest floor surface line
+        ctx.beginPath();
+        ctx.moveTo(0, floorY);
+        for (let x = 0; x <= W; x += 24) {
+          ctx.lineTo(x, floorY + Math.sin(x * 0.015) * 4 + Math.cos(x * 0.032) * 2);
+        }
+        ctx.strokeStyle = "rgba(74, 44, 21, 0.55)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // 2. COASTAL RAIN & DISSOLVED NITROGEN LEACHING (wetting the forest floor!)
+        if (p > 0.06 && p < 0.62) {
+          const rainA = Math.sin(Math.min(1, (p - 0.06) / 0.56) * Math.PI) * 0.32;
+          ctx.strokeStyle = `rgba(74, 44, 21, ${rainA.toFixed(2)})`;
+          ctx.lineWidth = 0.85;
           ctx.beginPath();
-          const gy = logTop + 11 + g * 8;
-          if (decay > 0.2) ctx.setLineDash([Math.max(4, 28 * (1 - decay * 0.7)), 2 + decay * 7]);
-          ctx.moveTo(logLeft + 14, gy);
-          ctx.bezierCurveTo(W * 0.38, gy - 4 + g * 2, W * 0.62, gy + 5 - g * 2, logRight - 14, gy + 1);
+          raindrops.forEach(r => {
+            const ry = ((p * r.speed * 4 + r.phase) % 1) * (floorY + 10);
+            const rx = r.xNorm * W - ry * 0.14;
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 3, ry + 11);
+          });
+          ctx.stroke();
+        }
+        if (p > 0.22 && p < 0.78) {
+          const ionA = Math.sin(Math.min(1, (p - 0.22) / 0.56) * Math.PI) * 0.45;
+          ctx.fillStyle = `rgba(62, 92, 54, ${ionA.toFixed(2)})`;
+          nIons.forEach(n => {
+            const ny = floorY + ((p * n.speed * 3 + n.phase) % 1) * (humusBottomY - floorY + 26);
+            const nx = n.xNorm * W + Math.sin(ny * 0.05) * 4;
+            ctx.beginPath();
+            ctx.arc(nx, ny, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // 3. FALLEN NURSE LOG (colonized internally by white-rot hyphae; underside softens into humus)
+        ctx.save();
+        ctx.fillStyle = `rgba(112, 72, 38, ${(0.18 - decayGlobal * 0.06).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(logLeft, logTop + 10);
+        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logTop - 8, logRight, logTop + 12);
+        ctx.quadraticCurveTo(logRight + 14, (logTop + logBot) * 0.5, logRight - 4, logBot);
+        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logBot + 7, logLeft + 4, logBot);
+        ctx.quadraticCurveTo(logLeft - 14, (logTop + logBot) * 0.5, logLeft, logTop + 10);
+        ctx.fill();
+
+        ctx.strokeStyle = "#3a180d";
+        ctx.lineWidth = 1.75;
+        ctx.beginPath();
+        ctx.moveTo(logLeft + 2, logBot - 2);
+        ctx.quadraticCurveTo(logLeft - 14, (logTop + logBot) * 0.5, logLeft, logTop + 10);
+        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logTop - 8, logRight, logTop + 12);
+        ctx.quadraticCurveTo(logRight + 14, (logTop + logBot) * 0.5, logRight - 4, logBot);
+        ctx.stroke();
+
+        // Decomposing underside of log dissolves into humus fibers
+        if (decayGlobal > 0.08) ctx.setLineDash([Math.max(2, 18 * (1 - decayGlobal)), 3 + decayGlobal * 10]);
+        ctx.strokeStyle = `rgba(74, 44, 21, ${(0.88 - decayGlobal * 0.45).toFixed(2)})`;
+        ctx.lineWidth = 1.45;
+        ctx.beginPath();
+        ctx.moveTo(logLeft + 4, logBot);
+        ctx.quadraticCurveTo((logLeft + logRight) * 0.5, logBot + 7, logRight - 4, logBot);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Wood grain fibers inside log softening over time
+        ctx.strokeStyle = `rgba(74, 44, 21, ${(0.45 - decayGlobal * 0.15).toFixed(2)})`;
+        ctx.lineWidth = 0.95;
+        for (let g = 0; g < 4; g++) {
+          const gy = logTop + 12 + g * 9;
+          ctx.beginPath();
+          if (decayGlobal > 0.2) ctx.setLineDash([Math.max(4, 26 * (1 - decayGlobal * 0.65)), 2 + decayGlobal * 6]);
+          ctx.moveTo(logLeft + 16, gy);
+          ctx.bezierCurveTo(W * 0.44, gy - 4 + g * 2, W * 0.58, gy + 5 - g * 2, logRight - 16, gy + 1);
           ctx.stroke();
         }
         ctx.setLineDash([]);
         ctx.restore();
 
-        // 3. UNDERGROUND SAPROTROPHIC MYCELIUM WEB (grows beneath the log & breaks down litter)
-        if (p > 0.22) {
+        // 4. UNDERGROUND MYCELIAL WEB & PRIMARY RHIZOMORPH CORDS (GROWS FIRST!)
+        if (p > 0.25) {
           ctx.save();
           ctx.lineCap = "round";
+          // Fine branching soil hyphae
           for (let i = 0; i < hyphae.length; i++) {
             const h = hyphae[i];
-            const grow = Math.max(0, Math.min(1, (p - h.delay) / 0.14));
-            if (grow <= 0) continue;
+            const g = Math.max(0, Math.min(1, (p - h.tStart) / h.dur));
+            if (g <= 0) continue;
             const x0 = h.x0 * W, y0 = h.y0 * H;
             const cx = h.cx * W, cy = h.cy * H;
             const x1 = h.x1 * W, y1 = h.y1 * H;
-            // Interpolate partial quadratic bezier for live growing tip
-            const gx = (1 - grow) * (1 - grow) * x0 + 2 * (1 - grow) * grow * cx + grow * grow * x1;
-            const gy = (1 - grow) * (1 - grow) * y0 + 2 * (1 - grow) * grow * cy + grow * grow * y1;
-            const mcx = x0 + (cx - x0) * grow;
-            const mcy = y0 + (cy - y0) * grow;
-
-            ctx.strokeStyle = h.depth >= 3 ? "rgba(58, 24, 13, 0.55)" : "rgba(107, 68, 35, 0.38)";
-            ctx.lineWidth = 0.55 + h.depth * 0.26;
-            ctx.beginPath();
-            ctx.moveTo(x0, y0);
-            ctx.quadraticCurveTo(mcx, mcy, gx, gy);
-            ctx.stroke();
+            const gx = (1 - g) * (1 - g) * x0 + 2 * (1 - g) * g * cx + g * g * x1;
+            const gy = (1 - g) * (1 - g) * y0 + 2 * (1 - g) * g * cy + g * g * y1;
+            const mcx = x0 + (cx - x0) * g;
+            const mcy = y0 + (cy - y0) * g;
+            ctx.strokeStyle = "rgba(252, 248, 238, 0.72)";
+            ctx.lineWidth = h.thickness + 0.9;
+            ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mcx, mcy, gx, gy); ctx.stroke();
+            ctx.strokeStyle = "rgba(74, 44, 21, 0.62)";
+            ctx.lineWidth = h.thickness * 0.85;
+            ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mcx, mcy, gx, gy); ctx.stroke();
           }
-          // Fine dissolving humus particles beneath the log
-          if (decay > 0.1) {
-            ctx.fillStyle = `rgba(74, 44, 21, ${(decay * 0.34).toFixed(2)})`;
-            for (let d = 0; d < 42; d++) {
-              const dx = logLeft + ((d * 73) % Math.max(10, logRight - logLeft));
-              const dy = logBot + 2 + ((d * 29) % 34) * decay;
-              ctx.fillRect(dx, dy, 2, 2);
-            }
+          // Thick rhizomorph cords climbing directly up to every fruiting anchor!
+          for (let i = 0; i < rhizomorphs.length; i++) {
+            const rz = rhizomorphs[i];
+            const g = Math.max(0, Math.min(1, (p - rz.tStart) / Math.max(0.01, rz.tEnd - rz.tStart)));
+            if (g <= 0) continue;
+            const x0 = rz.x0 * W, y0 = rz.y0 * H;
+            const cx = rz.cx * W, cy = rz.cy * H;
+            const x1 = rz.x1 * W, y1 = rz.y1 * H;
+            const gx = (1 - g) * (1 - g) * x0 + 2 * (1 - g) * g * cx + g * g * x1;
+            const gy = (1 - g) * (1 - g) * y0 + 2 * (1 - g) * g * cy + g * g * y1;
+            const mcx = x0 + (cx - x0) * g;
+            const mcy = y0 + (cy - y0) * g;
+            ctx.strokeStyle = "#3a180d";
+            ctx.lineWidth = 2.0;
+            ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mcx, mcy, gx, gy); ctx.stroke();
           }
           ctx.restore();
         }
 
-        // 4. FALLING & DECOMPOSING ONE-LINE LEAVES
+        // 5. BIG MAINE LEAVES FALLING, STACKING INTO WET O_i LITTER & DECOMPOSING AT SPECIES-SPECIFIC RATES
         for (let i = 0; i < leaves.length; i++) {
           const lf = leaves[i];
           const fallP = Math.max(0, Math.min(1, (p - lf.startT) / lf.fallDur));
           if (fallP <= 0) continue;
           const xBase = lf.xNorm * W;
-          const landY = (xBase > logLeft && xBase < logRight ? logTop + 6 : groundY + 4) + lf.landOffY;
-          const y = -16 + (landY + 16) * (1 - Math.pow(1 - fallP, 2.2));
-          const x = xBase + Math.sin(fallP * Math.PI * lf.swayFreq + i) * lf.swayAmp * (1 - fallP * 0.75);
-          const rot = lf.rotBase + Math.sin(fallP * 6 + i) * 0.8 * (1 - fallP);
-          // Once landed and decomposition ramps up, leaves sink & dissolve gently into humus
-          const sinkY = fallP >= 1 ? decay * 10 : 0;
-          const leafAlpha = fallP >= 1 ? Math.max(0.16, 0.82 - decay * 0.62) : 0.82;
-          drawOneLineLeaf(x, y + sinkY, lf.size * (1 - (fallP >= 1 ? decay * 0.22 : 0)), rot, lf.kind, leafAlpha);
+          const onLog = xBase > logLeft + 10 && xBase < logRight - 10;
+          const restY = (onLog ? logTop + 12 : floorY + 2) - lf.stackLift * (1 - decayGlobal * 0.72);
+          const y = -36 + (restY + 36) * (1 - Math.pow(1 - fallP, 2.2));
+          const x = xBase + Math.sin(fallP * Math.PI * lf.swayFreq + i) * lf.swayAmp * (1 - fallP * 0.78);
+          const rot = lf.rotLand + Math.sin(fallP * 5 + i) * 0.9 * (1 - fallP);
+          // Species-specific differential decay! Birch & Maple skeletonize much faster than Oak & Pine
+          const timeOnGround = Math.max(0, p - (lf.startT + lf.fallDur));
+          const localDecay = fallP >= 1 ? Math.min(1, timeOnGround * lf.decayRate * 1.35) : 0;
+          const sinkY = localDecay * 14;
+          drawMaineLeaf(x, y + sinkY, lf.size * (1 - localDecay * 0.16), rot, lf.kind, localDecay);
         }
 
-        // 5. MUSHROOMS POPPING OUT OF THE TOP OF THE NURSE LOG!
-        for (let i = 0; i < mushrooms.length; i++) {
-          const m = mushrooms[i];
-          const g = Math.max(0, Math.min(1, (p - m.delay) / 0.16));
-          if (g <= 0) continue;
-          const mx = m.xNorm * W;
-          const archOffset = -6 * Math.sin(((m.xNorm - 0.2) / 0.6) * Math.PI);
-          drawOneLineMushroom(mx, logTop + 7 + archOffset, m.stemH, m.capW, m.capH, m.tilt, g);
+        // 6. PRIMORDIA PINNING & FRUITING BODIES STRICTLY FROM MYCELIAL KNOTS!
+        for (let i = 0; i < fruitingSites.length; i++) {
+          const s = fruitingSites[i];
+          const pinP = Math.max(0, Math.min(1, (p - s.arriveT) / 0.06));
+          const fruP = Math.max(0, Math.min(1, (p - (s.arriveT + 0.045)) / 0.16));
+          if (pinP <= 0) continue;
+          drawFruitingMushroom(s.x * W, s.yBase * H, s.stemH, s.capW, s.capH, s.tilt, pinP, fruP);
+        }
+        // Turkey-Tail (Trametes versicolor) shelf brackets erupting on the colonized nurse log side
+        const ttG = Math.max(0, Math.min(1, (p - 0.56) / 0.18));
+        if (ttG > 0) {
+          drawTurkeyTailCluster(logLeft + 24, logTop + 26, 1.0, ttG);
+          drawTurkeyTailCluster(logRight - 28, logTop + 28, 0.88, Math.max(0, (p - 0.60) / 0.18));
         }
 
-        // 6. SPORE DRIFT RISING FROM MATURE CAPS
-        if (p > 0.70) {
+        // 7. BASIDIOSPORE PLUMES RISING FROM MATURE CAPS
+        if (p > 0.73) {
           ctx.save();
           for (let i = 0; i < spores.length; i++) {
             const sp = spores[i];
-            const spP = Math.max(0, Math.min(1, (p - sp.delay) / 0.24));
+            const spP = Math.max(0, Math.min(1, (p - sp.delay) / 0.22));
             if (spP <= 0) continue;
-            const sx = sp.xNorm * W + Math.sin(spP * 5 + i) * 10 + sp.driftX * spP;
-            const sy = logTop - 22 - sp.riseH * spP;
-            const a = Math.sin(spP * Math.PI) * 0.68;
-            ctx.fillStyle = `rgba(74, 44, 21, ${a.toFixed(2)})`;
+            const sx = sp.x0 * W + Math.sin(spP * 5 + i) * 12 + sp.driftX * spP;
+            const sy = sp.y0 * H - sp.stemH - 8 - sp.riseH * spP;
+            const a = Math.sin(spP * Math.PI) * 0.72;
+            ctx.fillStyle = `rgba(58, 24, 13, ${a.toFixed(2)})`;
             ctx.beginPath();
-            ctx.arc(sx, sy, 1.5, 0, Math.PI * 2);
+            ctx.arc(sx, sy, 1.6, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
         }
 
-        ctx.restore();
         requestAnimationFrame(render);
       }
       requestAnimationFrame(render);
