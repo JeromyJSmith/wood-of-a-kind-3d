@@ -148,13 +148,13 @@
     ],
     "dimensions": "54\" W \u00d7 11\" D \u00d7 38\" H",
     "shipping": "Insured Parcel / Freight",
-    "has3d": false,
+    "has3d": true,
     "hasGrain": true,
-    "model": null,
+    "model": "./models/07-branch-wall-shelf.glb",
     "photo": "./photos/07-branch-wall-shelf.webp",
-    "sizeBytes": 0,
-    "sizeLabel": "Carving 3D\u2026",
-    "pipelineLabel": "Unbroken Line Ready"
+    "sizeBytes": 622668,
+    "sizeLabel": "608 KB",
+    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
   },
   {
     "slug": "08-burl-bowl-board",
