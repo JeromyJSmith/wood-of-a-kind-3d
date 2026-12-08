@@ -7,8 +7,8 @@ catalog/previews/
 catalog/previews_more/
 /models/
 *.webp
-!site/assets/*.webp
-!site/photos/*.webp
+!docs/assets/*.webp
+!docs/photos/*.webp
 .DS_Store
 __pycache__/
 *.log

@@ -68,7 +68,7 @@ def main():
         wanted = set(args.slugs)
         curated = [c for c in curated if c["slug"] in wanted]
 
-    site_models = ROOT / "site/models"
+    site_models = ROOT / "docs/models"
     site_models.mkdir(parents=True, exist_ok=True)
 
     # Filter out already-done pieces before loading MLX weights

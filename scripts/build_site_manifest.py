@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path("/Users/jero/tommy-wood-of-a-kind")
 CURATED = json.loads((ROOT / "catalog/curated_pieces.json").read_text())
-SITE_MODELS = ROOT / "site/models"
+SITE_MODELS = ROOT / "docs/models"
 
 
 def main():
@@ -37,7 +37,7 @@ def main():
                 "pipelineLabel": pipe_label,
             }
         )
-    dest = ROOT / "site/pieces.json"
+    dest = ROOT / "docs/pieces.json"
     dest.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"Wrote {len(out)} ready 3D pieces to {dest}")
 
