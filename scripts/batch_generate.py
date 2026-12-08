@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Batch generate, clean, optimize for web, and render turnarounds for curated Wood of a Kind pieces."""
+"""Fast batch TRELLIS.2-4B MLX generator with pre-decimation, PBR cleanup, web GLB export, and immediate git push per piece."""
 
 import argparse
 import gc
@@ -16,6 +16,7 @@ VENV_PY = str(TRELLIS_ROOT / ".venv/bin/python")
 
 sys.path.insert(0, str(TRELLIS_ROOT))
 
+import numpy as np
 import torch
 import trimesh
 from PIL import Image, ImageDraw
@@ -36,6 +37,33 @@ def install_safe_rasterizer():
     pp_cpu._rasterize_uv_gpu = safe_raster
 
 
+def fast_pre_simplify(vertices_t: torch.Tensor, faces_t: torch.Tensor, target_faces: int):
+    """Pre-decimate multi-million face meshes + strip micro-debris BEFORE o_voxel.to_glb so xatlas runs in ~15s."""
+    import o_voxel.postprocess_cpu as pp_cpu
+
+    v_np = vertices_t.detach().cpu().numpy().astype(np.float32)
+    f_np = faces_t.detach().cpu().numpy().astype(np.int64)
+    tm = trimesh.Trimesh(vertices=v_np, faces=f_np, process=False)
+
+    t0 = time.time()
+    if len(tm.faces) > target_faces:
+        tm = pp_cpu._simplify_mesh(tm, target_faces)
+    # Remove tiny disconnected floating crumbs that make xatlas explode
+    parts = tm.split(only_watertight=False)
+    if len(parts) > 1:
+        kept = [p for p in parts if len(p.faces) >= 64]
+        if kept:
+            tm = trimesh.util.concatenate(kept)
+    print(
+        f"  Pre-simplified {len(f_np):,} -> {len(tm.faces):,} faces ({len(tm.vertices):,} verts) in {time.time() - t0:.1f}s",
+        flush=True,
+    )
+    return (
+        torch.from_numpy(np.asarray(tm.vertices, dtype=np.float32)),
+        torch.from_numpy(np.asarray(tm.faces, dtype=np.int64)),
+    )
+
+
 def stitch_turnaround(render_dir: Path):
     files = sorted(render_dir.glob("0*.png"))
     if not files:
@@ -52,12 +80,33 @@ def stitch_turnaround(render_dir: Path):
     sheet.save(render_dir / "turntable_clean_sheet.png")
 
 
+def push_piece_live(slug: str, title: str):
+    """Rebuild manifest, commit newly finished GLB, push main, and trigger GitHub Pages refresh."""
+    subprocess.run([VENV_PY, str(ROOT / "scripts/build_site_manifest.py")], check=True, cwd=str(ROOT))
+    subprocess.run(["git", "add", f"docs/models/{slug}.glb", "docs/pieces.json"], check=True, cwd=str(ROOT))
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(ROOT))
+    if diff.returncode != 0:
+        ready_count = len(list((ROOT / "docs/models").glob("*.glb")))
+        msg = f"Add interactive 3D model: {title} ({ready_count}/12 live)"
+        subprocess.run(["git", "commit", "-m", msg], check=True, cwd=str(ROOT))
+        # Pull rebase cleanly in case another edit pushed while generating
+        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], check=True, cwd=str(ROOT))
+        subprocess.run(["git", "push", "origin", "main"], check=True, cwd=str(ROOT))
+        subprocess.run(
+            ["gh", "api", "-X", "POST", "repos/JeromyJSmith/wood-of-a-kind-3d/pages/builds"],
+            cwd=str(ROOT),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        print(f"  [LIVE] Pushed {slug}.glb ({ready_count}/12) -> https://jeromyjsmith.github.io/wood-of-a-kind-3d/", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slugs", nargs="*", help="Optional subset of slugs to process")
     ap.add_argument("--pipeline-type", default=None, choices=["512", "1024_cascade"])
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--decimation-target", type=int, default=45000)
+    ap.add_argument("--decimation-target", type=int, default=42000)
     ap.add_argument("--texture-size", type=int, default=1024)
     ap.add_argument("--web-tex-size", type=int, default=1024)
     ap.add_argument("--force", action="store_true")
@@ -71,14 +120,11 @@ def main():
     site_models = ROOT / "docs/models"
     site_models.mkdir(parents=True, exist_ok=True)
 
-    # Filter out already-done pieces before loading MLX weights
     todo = []
     for item in curated:
         slug = item["slug"]
         ptype = args.pipeline_type or item.get("pipeline", "512")
         out_dir = ROOT / "pieces" / slug / "output"
-        clean_glb = out_dir / f"{slug}-{ptype}-seed{args.seed}-clean.glb"
-        # Also recognize any existing *-clean.glb (e.g. piece 01's 1024_cascade)
         existing_cleans = sorted(out_dir.glob("*-clean.glb")) if out_dir.exists() else []
         if not args.force and existing_cleans:
             print(f"[skip] {slug} already has {existing_cleans[0].name}", flush=True)
@@ -88,6 +134,7 @@ def main():
                     [str(ROOT / "scripts/optimize_web_glb.sh"), str(existing_cleans[0]), str(web_glb), str(args.web_tex_size)],
                     check=True,
                 )
+                push_piece_live(slug, item["title"])
             continue
         todo.append((item, ptype))
 
@@ -118,25 +165,21 @@ def main():
         cutout = pipe.preprocess_image(raw_img)
         cutout_path = out_dir / f"{slug}-cutout.png"
         cutout.save(cutout_path)
-        print(f"  Cutout saved -> {cutout_path} ({cutout.size})", flush=True)
+        print(f"  Cutout saved -> {cutout_path.name} ({cutout.size})", flush=True)
 
         t_gen = time.time()
         mesh = pipe.run(cutout, seed=args.seed, pipeline_type=ptype, preprocess_image=False)[0]
-        print(f"  Generated in {time.time() - t_gen:.1f}s: {len(mesh.vertices)} verts, {len(mesh.faces)} faces", flush=True)
+        print(f"  Generated in {time.time() - t_gen:.1f}s: {len(mesh.vertices):,} verts, {len(mesh.faces):,} faces", flush=True)
 
-        raw_glb = out_dir / f"{slug}-{ptype}-seed{args.seed}-raw.glb"
-        trimesh.Trimesh(
-            vertices=mesh.vertices.detach().cpu().numpy(),
-            faces=mesh.faces.detach().cpu().numpy(),
-            process=False,
-        ).export(str(raw_glb))
+        # Pre-simplify BEFORE o_voxel.to_glb to avoid 30-min trimesh/xatlas stalls on multi-million face outputs
+        sim_verts, sim_faces = fast_pre_simplify(mesh.vertices, mesh.faces, args.decimation_target)
 
         baking_mode = "dense_mps" if ptype == "512" else "sparse_mps"
         t_bake = time.time()
         try:
             glb = o_voxel.postprocess.to_glb(
-                vertices=mesh.vertices,
-                faces=mesh.faces,
+                vertices=sim_verts,
+                faces=sim_faces,
                 attr_volume=mesh.attrs,
                 coords=mesh.coords,
                 attr_layout=mesh.layout,
@@ -146,14 +189,14 @@ def main():
                 texture_size=args.texture_size,
                 texture_baking_mode=baking_mode,
                 alpha_mode="OPAQUE",
-                mesh_repair_mode="basic",
-                verbose=False,
+                mesh_repair_mode="fast",
+                verbose=True,
             )
         except Exception as e:
             print(f"  [warn] {baking_mode} failed ({e}); retrying dense_cpu...", flush=True)
             glb = o_voxel.postprocess.to_glb(
-                vertices=mesh.vertices,
-                faces=mesh.faces,
+                vertices=sim_verts,
+                faces=sim_faces,
                 attr_volume=mesh.attrs,
                 coords=mesh.coords,
                 attr_layout=mesh.layout,
@@ -163,16 +206,15 @@ def main():
                 texture_size=args.texture_size,
                 texture_baking_mode="dense_cpu",
                 alpha_mode="OPAQUE",
-                mesh_repair_mode="basic",
-                verbose=False,
+                mesh_repair_mode="fast",
+                verbose=True,
             )
 
         pbr_glb = out_dir / f"{slug}-{ptype}-seed{args.seed}-pbr.glb"
         glb.export(str(pbr_glb))
         print(f"  Baked PBR GLB in {time.time() - t_bake:.1f}s -> {pbr_glb.name}", flush=True)
 
-        # Free memory before subprocesses
-        del mesh, glb
+        del mesh, glb, sim_verts, sim_faces
         gc.collect()
         if torch.backends.mps.is_available():
             torch.mps.empty_cache()
@@ -198,6 +240,9 @@ def main():
             stdout=subprocess.DEVNULL,
         )
         stitch_turnaround(render_dir)
+
+        # IMMEDIATELY commit & push this piece live to GitHub Pages!
+        push_piece_live(slug, item["title"])
         print(f"  COMPLETE {slug} in {time.time() - t0:.1f}s | web={web_glb.stat().st_size / 1024:.0f} KB", flush=True)
 
 
