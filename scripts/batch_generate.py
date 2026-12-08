@@ -38,7 +38,7 @@ def install_safe_rasterizer():
 
 
 def fast_pre_simplify(vertices_t: torch.Tensor, faces_t: torch.Tensor, target_faces: int):
-    """Pre-decimate multi-million face meshes + strip micro-debris BEFORE o_voxel.to_glb so xatlas runs in ~15s."""
+    """Single-pass quadric decimation BEFORE o_voxel.to_glb (NO component deletion — preserves 100% solid geometry)."""
     import o_voxel.postprocess_cpu as pp_cpu
 
     v_np = vertices_t.detach().cpu().numpy().astype(np.float32)
@@ -46,14 +46,11 @@ def fast_pre_simplify(vertices_t: torch.Tensor, faces_t: torch.Tensor, target_fa
     tm = trimesh.Trimesh(vertices=v_np, faces=f_np, process=False)
 
     t0 = time.time()
+    # Gentle two-step quadric decimation ONLY if raw mesh is huge (> 250k faces) — never strips faces/components!
+    if len(tm.faces) > max(target_faces * 2, 250000):
+        tm = pp_cpu._simplify_mesh(tm, max(target_faces * 2, 160000))
     if len(tm.faces) > target_faces:
         tm = pp_cpu._simplify_mesh(tm, target_faces)
-    # Remove tiny disconnected floating crumbs that make xatlas explode
-    parts = tm.split(only_watertight=False)
-    if len(parts) > 1:
-        kept = [p for p in parts if len(p.faces) >= 64]
-        if kept:
-            tm = trimesh.util.concatenate(kept)
     print(
         f"  Pre-simplified {len(f_np):,} -> {len(tm.faces):,} faces ({len(tm.vertices):,} verts) in {time.time() - t0:.1f}s",
         flush=True,
@@ -189,7 +186,7 @@ def main():
                 texture_size=args.texture_size,
                 texture_baking_mode=baking_mode,
                 alpha_mode="OPAQUE",
-                mesh_repair_mode="fast",
+                mesh_repair_mode="basic",
                 verbose=True,
             )
         except Exception as e:
@@ -206,7 +203,7 @@ def main():
                 texture_size=args.texture_size,
                 texture_baking_mode="dense_cpu",
                 alpha_mode="OPAQUE",
-                mesh_repair_mode="fast",
+                mesh_repair_mode="basic",
                 verbose=True,
             )
 
