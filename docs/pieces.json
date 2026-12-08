@@ -126,13 +126,13 @@
     ],
     "dimensions": "68\" W \u00d7 18\" D \u00d7 18\" H",
     "shipping": "White-Glove Blanket Wrap",
-    "has3d": false,
+    "has3d": true,
     "hasGrain": true,
-    "model": null,
+    "model": "./models/06-live-edge-bench-set.glb",
     "photo": "./photos/06-live-edge-bench-set.webp",
-    "sizeBytes": 0,
-    "sizeLabel": "Carving 3D\u2026",
-    "pipelineLabel": "Unbroken Line Ready"
+    "sizeBytes": 1259600,
+    "sizeLabel": "1.2 MB",
+    "pipelineLabel": "TRELLIS.2 512 \u00b7 PBR"
   },
   {
     "slug": "07-branch-wall-shelf",
