@@ -1049,12 +1049,24 @@
       elSpecs.textContent = `${piece.sizeLabel} · ${piece.pipelineLabel}`;
       elPhoto.src = piece.photo;
       elPhoto.alt = `${piece.title} — handcrafted woodwork by Tommy Lyle`;
-      elDownload.href = piece.model;
-      elDownload.download = `${piece.slug}.glb`;
 
-      if (changed) {
+      const has3d = piece.has3d !== false && Boolean(piece.model);
+      elDownload.style.display = has3d ? "" : "none";
+      if (has3d) {
+        elDownload.href = piece.model;
+        elDownload.download = `${piece.slug}.glb`;
+      }
+
+      // If piece doesn't have its 3D GLB finished yet, smoothly show One-Line Grain!
+      if (!has3d && (currentViewMode === "model-only" || currentViewMode === "split-mode")) {
+        setViewMode("grain-only");
+      } else if (has3d && changed) {
         showLoader();
         viewer.src = piece.model;
+        if (currentViewMode === "grain-only") {
+          startGrainForActivePiece(true);
+        }
+      } else if (!has3d) {
         if (currentViewMode === "grain-only") {
           startGrainForActivePiece(true);
         }
@@ -1101,6 +1113,7 @@
         card.type = "button";
         card.className = "work-card" + (piece.slug === activeSlug ? " selected" : "");
         card.dataset.slug = piece.slug;
+        const badgeText = (piece.has3d !== false && piece.model) ? "3D · 1-LINE" : "1-LINE · CARVING 3D";
         card.innerHTML = `
           <div class="work-caption">
             <span class="work-title">${piece.title}</span>
@@ -1108,7 +1121,7 @@
           </div>
           <div class="work-thumb-wrap">
             <img src="${piece.photo}" alt="${piece.title}" loading="lazy" />
-            <span class="badge-3d">3D</span>
+            <span class="badge-3d">${badgeText}</span>
           </div>
         `;
         card.onclick = () => selectPiece(piece.slug, true);
@@ -1118,22 +1131,28 @@
 
     // View mode pills
     let currentViewMode = "model-only";
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      document.querySelectorAll(".mode-pill").forEach(p => {
+        const isAct = p.dataset.mode === mode;
+        p.classList.toggle("active", isAct);
+        p.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+      viewport.classList.remove("model-only", "split-mode", "photo-only", "grain-only");
+      viewport.classList.add(currentViewMode);
+      if (currentViewMode === "grain-only") {
+        startGrainForActivePiece();
+      } else {
+        stopGrainAnim();
+      }
+    }
     document.querySelectorAll(".mode-pill").forEach(pill => {
       pill.addEventListener("click", () => {
-        document.querySelectorAll(".mode-pill").forEach(p => {
-          p.classList.remove("active");
-          p.setAttribute("aria-selected", "false");
-        });
-        pill.classList.add("active");
-        pill.setAttribute("aria-selected", "true");
-        currentViewMode = pill.dataset.mode;
-        viewport.classList.remove("model-only", "split-mode", "photo-only", "grain-only");
-        viewport.classList.add(currentViewMode);
-        if (currentViewMode === "grain-only") {
-          startGrainForActivePiece();
-        } else {
-          stopGrainAnim();
+        const piece = pieces.find(p => p.slug === activeSlug);
+        if (piece && piece.has3d === false && (pill.dataset.mode === "model-only" || pill.dataset.mode === "split-mode")) {
+          return;
         }
+        setViewMode(pill.dataset.mode);
       });
     });
 
